@@ -1,7 +1,5 @@
 """Golden-тесты трансляции: листинги обязательных примеров."""
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import pytest
@@ -17,7 +15,6 @@ _EXAMPLE_PATHS = sorted(_EXAMPLES.glob("*.ps"))
 
 # equality.ps намеренно содержит семантическую ошибку и не транслируется
 _GOLDEN_EXAMPLES = [path for path in _EXAMPLE_PATHS if path.name != "equality.ps"]
-
 
 @pytest.mark.parametrize("path", _GOLDEN_EXAMPLES, ids=[path.stem for path in _GOLDEN_EXAMPLES])
 def test_listing_matches_golden(path: Path) -> None:

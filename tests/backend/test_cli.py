@@ -1,7 +1,5 @@
 """Тесты консольного интерфейса транслятора."""
 
-from __future__ import annotations
-
 import os
 import re
 import stat
@@ -17,7 +15,6 @@ _ROOT = Path(__file__).resolve().parents[2]
 _GOLDEN = _ROOT / "tests" / "backend" / "golden" / "listing"
 _INSTRUCTION_LINE = re.compile(r"^\d+ - [0-9a-f]{8} - ")
 
-
 def _golden_layout(text: str) -> tuple[int, int]:
     """Размер статики и число инструкций из golden-файла."""
     static_part, _, listing = text.partition("---\n")
@@ -27,7 +24,6 @@ def _golden_layout(text: str) -> tuple[int, int]:
         1 for line in listing.splitlines() if _INSTRUCTION_LINE.match(line)
     )
     return static_size, instructions
-
 
 def test_cli_writes_bin_and_listing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -48,7 +44,6 @@ def test_cli_writes_bin_and_listing(
     assert int.from_bytes(binary[:4], "little") == static_size
     assert len(binary) == 4 + static_size + 4 * instructions
 
-
 def test_cli_defaults_to_source_directory(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -60,7 +55,6 @@ def test_cli_defaults_to_source_directory(
 
     assert (tmp_path / "tiny.bin").exists()
     assert not (tmp_path / "tiny.lst").exists()
-
 
 def test_cli_creates_output_directory(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -74,7 +68,6 @@ def test_cli_creates_output_directory(
 
     assert (outdir / "tiny.bin").exists()
 
-
 def test_cli_reports_semantic_errors(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -86,7 +79,6 @@ def test_cli_reports_semantic_errors(
     captured = capsys.readouterr()
     assert captured.err.count(":1:") == 1
     assert not (tmp_path / "bad.bin").exists()
-
 
 def test_cli_reports_parse_error(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -100,14 +92,12 @@ def test_cli_reports_parse_error(
     assert ":1:" in captured.err
     assert not (tmp_path / "broken.bin").exists()
 
-
 def test_cli_reports_missing_file(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert main([str(tmp_path / "nope.ps"), "-o", str(tmp_path)]) == 1
 
     assert "не удалось открыть файл" in capsys.readouterr().err
-
 
 def test_cli_rejects_non_ps_source(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -118,7 +108,6 @@ def test_cli_rejects_non_ps_source(
     assert main([str(source), "-o", str(tmp_path)]) == 1
 
     assert "ожидался файл с расширением .ps" in capsys.readouterr().err
-
 
 def test_cli_reports_codegen_error(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -136,7 +125,6 @@ def test_cli_reports_codegen_error(
     captured = capsys.readouterr()
     assert "статика превышает" in captured.err
     assert not (tmp_path / "huge.bin").exists()
-
 
 def test_cli_reports_write_error(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -158,7 +146,6 @@ def test_cli_reports_write_error(
     # на Windows read-only файл неудаляем и переживает откат, на Linux -- нет
     if stale.exists():
         os.chmod(stale, stat.S_IRUSR | stat.S_IWUSR)
-
 
 def test_python_dash_m_entry_point(tmp_path: Path) -> None:
     outdir = tmp_path / "out"

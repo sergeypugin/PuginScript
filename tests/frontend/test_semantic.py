@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from src.translator.parser import parse_text
 from src.translator.semantic import check
 
