@@ -23,11 +23,15 @@ from dataclasses import dataclass
 
 from src.machine.config import MAX_STATIC_SIZE, RAM_SIZE
 from src.machine.isa import (
+    TRAP_BOUNDS,
+    TRAP_HEAP,
+    TRAP_NEGATIVE_ALLOC,
     B as InsB,
     Halt as InsHalt,
     I as InsI,
     In as InsIn,
     Instruction,
+    ISAError,
     J as InsJ,
     Jr as InsJr,
     Out as InsOut,
@@ -668,7 +672,7 @@ class Codegen:
             self._emit_slt(flag, index_reg, length_reg)
             self._emit_bne(flag, ZERO, ok)
         self._define_label(trap)
-        self._emit_trap(4)
+        self._emit_trap(TRAP_BOUNDS)
         self._define_label(ok)
         self._free_temp(negative)
         self._free_temp(flag)
@@ -1016,14 +1020,10 @@ class Codegen:
             self._emit_mv(result_reg, RESULT_REG)
             return result_reg
 
-        # Неизвестный встроенный вызов -- трапаем
-        for arg in args:
-            r = self._compile_expr(arg)
-            self._free_temp(r)
-        self._emit_trap(0)
-        result_reg = self._alloc_temp()
-        self._emit_mv(result_reg, ZERO)
-        return result_reg
+        # Недостижимо: semantic допускает вызовы только встроенных из
+        # _BUILTINS, а все они разобраны выше; срабатывание -- рассинхрон
+        # списков встроенных, ошибка трансляции, а не trap в рантайме
+        raise ISAError(f"встроенная функция '{name}' не обработана в codegen")
 
     def _compile_unary(self, e: Unary) -> int:
         operand = self._compile_expr(e.operand)
@@ -1150,7 +1150,7 @@ class Codegen:
         self._emit_slt(neg, size_reg, ZERO)
         ok = self._new_label("new_ok")
         self._emit_beq(neg, ZERO, ok)
-        self._emit_trap(10)
+        self._emit_trap(TRAP_NEGATIVE_ALLOC)
         self._define_label(ok)
 
         max_size = self._alloc_temp()
@@ -1170,16 +1170,16 @@ class Codegen:
         allocation_ok = self._new_label("new_allocation_ok")
         self._emit_jmp(allocation_ok)
         self._define_label(too_large)
-        self._emit_trap(3)
+        self._emit_trap(TRAP_HEAP)
         self._define_label(wrapped)
-        self._emit_trap(3)
+        self._emit_trap(TRAP_HEAP)
         self._define_label(allocation_ok)
 
         coll = self._alloc_temp()
         self._emit_slt(coll, SP, HP)
         safe = self._new_label("heap_safe")
         self._emit_beq(coll, ZERO, safe)
-        self._emit_trap(3)
+        self._emit_trap(TRAP_HEAP)
         self._define_label(safe)
 
         self._emit_sw(size_reg, result_reg, 0)

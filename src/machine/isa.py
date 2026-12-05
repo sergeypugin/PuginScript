@@ -9,6 +9,21 @@ REGISTER_COUNT = 32
 OPCODE_SHIFT = 26
 HALT_WORD = 0xFC000000
 
+# Trap-коды -- таблица в docs/ISA.md, раздел Trap-коды.
+# Коды 1, 2, 5, 6 поднимает сама модель (датапас и CU),
+# остальные codegen командой trap;
+# коды 0 и 11-65535 -- резерв
+TRAP_DIV_ZERO = 1
+TRAP_RAM = 2
+TRAP_HEAP = 3
+TRAP_BOUNDS = 4
+TRAP_PORT = 5
+TRAP_UNKNOWN_OPCODE = 6
+TRAP_INPUT_INT = 7
+TRAP_INPUT_STRING = 8
+TRAP_NEGATIVE_POWER = 9
+TRAP_NEGATIVE_ALLOC = 10
+
 OPCODE: dict[str, int] = {
     # R-класс
     "add": 0,

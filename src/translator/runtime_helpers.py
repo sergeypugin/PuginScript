@@ -4,6 +4,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from src.machine.config import INPUT_BUFFER_SIZE
+from src.machine.isa import TRAP_HEAP, TRAP_INPUT_INT, TRAP_INPUT_STRING, TRAP_NEGATIVE_POWER
 
 if TYPE_CHECKING:
     from src.translator.codegen import Codegen
@@ -272,7 +273,7 @@ class RuntimeEmitter:
         self._emit_slt(ch, SP, HP)
         ok = self._new_label("in_mem_ok")
         self._emit_beq(ch, ZERO, ok)
-        self._emit_trap(3)
+        self._emit_trap(TRAP_HEAP)
         self._define_label(ok)
         self._emit_mv(ptr, RESULT_REG)
         self._emit_addi(count, ZERO, 0)
@@ -294,7 +295,7 @@ class RuntimeEmitter:
         self._emit_addi(count, count, 1)
         self._emit_jmp(loop)
         self._define_label(too_long)
-        self._emit_trap(8)
+        self._emit_trap(TRAP_INPUT_STRING)
         self._define_label(done)
         self._emit_sb(ZERO, ptr, 0)
         for r in (buf, ptr, ch, count, limit):
@@ -377,7 +378,7 @@ class RuntimeEmitter:
         self._define_label(bad)
         self._emit_jmp(do_trap)
         self._define_label(do_trap)
-        self._emit_trap(7)
+        self._emit_trap(TRAP_INPUT_INT)
         self._define_label(done)
         self._emit_beq(got_digit, ZERO, do_trap)
         one = self._new_label("ii_pos")
@@ -406,7 +407,7 @@ class RuntimeEmitter:
         self._emit_mv(exp, ARG_REGS[1])
         self._emit_slt(tmp, exp, ZERO)
         self._emit_beq(tmp, ZERO, ok)
-        self._emit_trap(9)
+        self._emit_trap(TRAP_NEGATIVE_POWER)
         self._define_label(ok)
         self._emit_addi(res, ZERO, 1)
         self._define_label(loop)
@@ -479,7 +480,7 @@ class RuntimeEmitter:
         self._emit_slt(tmp, SP, HP)
         ok = self._new_label("cat_ok")
         self._emit_beq(tmp, ZERO, ok)
-        self._emit_trap(3)
+        self._emit_trap(TRAP_HEAP)
         self._define_label(ok)
 
         self._emit_mv(ptr, dst)

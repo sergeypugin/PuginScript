@@ -41,7 +41,7 @@
 | size | RAM, Ext 8/32->32 | слово / байт; знак для lb |
 | zero_flag | ALU -> CU | обратный провод: результат сравнения для beq/bne |
 | busy | hazard | уровень: EX занят микропрограммой (transition != dispatch) -- столл PC/IF/ID/ID-EX |
-| redirect | hazard, MUX next-mPC | импульс на строках с перезаписью PC: flush конвейера + форс NOP-строки |
+| redirect | hazard, MUX mPC | импульс на строках с перезаписью PC: flush конвейера + force NOP-строки |
 
 ## Control Unit
 
