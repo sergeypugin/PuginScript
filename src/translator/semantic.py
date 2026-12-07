@@ -787,7 +787,20 @@ class _Checker:
 
 
 def check(program: Program) -> SemResult:
-    return _Checker().run(program)
+    checker = _Checker()
+    try:
+        result = checker.run(program)
+    except RecursionError:
+        # парсер отсекает свои 64 уровня, но плоские цепочки (a+b+c+...)
+        # он разбирает циклом; их глубину видит только семантика
+        checker.errors.append(
+            TranslatorError(
+                SourceLocation("", 0, 0),
+                "выражение слишком глубокое или длинное для проверки -- упростите его",
+            )
+        )
+        result = SemResult(checker.errors, checker.globals, checker.script, None)
+    return result
 
 
 if __name__ == "__main__":
