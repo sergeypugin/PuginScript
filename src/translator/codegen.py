@@ -19,13 +19,27 @@ codegen() возвращает Translation:
 - Локальные переменные -- в кадре со смещениями от FP (отрицательные).
 """
 
+import os
+from collections.abc import Generator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
-from src.machine.config import MAX_STATIC_SIZE, RAM_SIZE
+from src.machine.config import MAX_ARRAY_ELEMENTS, MAX_STATIC_SIZE
 from src.machine.isa import (
+    ARG_REGISTERS as ARG_REGS,
+    FP_REGISTER as FP,
+    HP_REGISTER as HP,
+    INPUT_PORT,
+    INT32_MIN_WORD,
+    OUTPUT_PORT,
+    RA_REGISTER as RA,
+    RESULT_REGISTER as RESULT_REG,
+    SP_REGISTER as SP,
     TRAP_BOUNDS,
     TRAP_HEAP,
     TRAP_NEGATIVE_ALLOC,
+    ZERO_REGISTER as ZERO,
     B as InsB,
     Halt as InsHalt,
     I as InsI,
@@ -38,10 +52,11 @@ from src.machine.isa import (
     R as InsR,
     S as InsS,
     Trap as InsTrap,
+    fits_imm16,
     listing_line,
     pack_bin,
 )
-from src.translator.runtime_helpers import RuntimeEmitter, RuntimeHelpers
+from src.translator.runtime_helpers import NEWLINE_CODE, RuntimeEmitter, RuntimeHelpers
 from src.translator.semantic import ConstSymbol, FuncSymbol, SemResult, VarSymbol
 from src.translator.syntax_tree import (
     ArrayLiteral,
@@ -63,6 +78,7 @@ from src.translator.syntax_tree import (
     Param,
     Program,
     ReturnStmt,
+    SourceLocation,
     Stmt,
     StringLiteral,
     Type,
@@ -71,15 +87,7 @@ from src.translator.syntax_tree import (
     WhileStmt,
 )
 
-# Регистры по docs/ISA.md
-ZERO = 0
-RA = 1
-SP = 2
-FP = 3
-RESULT_REG = 4
-HP = 8
-
-ARG_REGS = (4, 5, 6, 7)
+# Регистры -- из спецификации ISA; TEMP_REGS -- политика кодогенератора
 TEMP_REGS = tuple(range(9, 32))
 
 
@@ -87,10 +95,6 @@ TEMP_REGS = tuple(range(9, 32))
 class _Slot:
     offset: int
     type: Type
-
-
-def _is_small_int(value: int) -> bool:
-    return -0x8000 <= value <= 0x7FFF
 
 
 class CodegenError(Exception):
@@ -105,6 +109,7 @@ class Translation:
     code: tuple[Instruction, ...]
     listing: str
     binary: bytes
+    source_map: tuple[str | None, ...] = ()  # происхождение слова: "файл:строка"
 
 
 class Codegen:
@@ -116,6 +121,7 @@ class Codegen:
         self.data: bytearray = bytearray(4)
         self.strings: dict[str, int] = {"": 0}
         self.words: dict[int, int] = {}
+        self._sources: list[str | None] = []
 
         self._label_counter = 0
         self._labels: dict[str, int] = {}
@@ -124,14 +130,22 @@ class Codegen:
         self._in_use: set[int] = set()
         self._func_slots: dict[int, dict[int, _Slot]] = {}
 
+        self._origin: str | None = None  # происхождение эмитнутых слов: "файл:строка"
+        self._source_root = (
+            Path(program.source_root).parent if program.source_root is not None else None
+        )
         self._env: list[dict[str, _Slot]] = []
         self._current_func_id: int = 0
         self._return_labels: list[str] = []
         self._runtime_emitter = RuntimeEmitter(self)
-        self._runtime_helpers = RuntimeHelpers(self._runtime_emitter.emit)
+        self._runtime_helpers = RuntimeHelpers(self._emit_runtime_helper)
 
     def _use_runtime_helper(self, name: str) -> None:
         self._runtime_helpers.use(name)
+
+    def _emit_runtime_helper(self, name: str) -> None:
+        with self._scoped_origin(f"rt:{name}"):
+            self._runtime_emitter.emit(name)
 
     def _emit_runtime_helpers(self) -> None:
         self._runtime_helpers.emit_needed()
@@ -183,8 +197,8 @@ class Codegen:
         """Предварительный обход литералов, которые должны попасть в статическую память."""
         self._add_string("true")
         self._add_string("false")
-        self._add_word(0x80000000)
-        self._add_string("2147483648")
+        self._add_word(INT32_MIN_WORD)
+        self._add_string(str(INT32_MIN_WORD))
 
         for item in self.program.items:
             if isinstance(item, ConstDecl):
@@ -210,7 +224,7 @@ class Codegen:
             self._add_string(value)
         elif isinstance(value, bool):
             return
-        elif not _is_small_int(value):
+        elif not fits_imm16(value):
             self._add_word(value)
 
     def _layout_stmt(self, stmt: Stmt) -> None:
@@ -239,7 +253,7 @@ class Codegen:
                 self._layout_stmt(child)
 
     def _layout_expr(self, expr: Expr) -> None:
-        if isinstance(expr, IntegerLiteral) and not _is_small_int(expr.value):
+        if isinstance(expr, IntegerLiteral) and not fits_imm16(expr.value):
             self._add_word(expr.value)
         elif isinstance(expr, StringLiteral):
             self._add_string(expr.value)
@@ -291,7 +305,18 @@ class Codegen:
     def _emit(self, ins: Instruction) -> int:
         idx = len(self.code)
         self.code.append(ins)
+        self._sources.append(self._origin)
         return idx
+
+    @contextmanager
+    def _scoped_origin(self, origin: str | None) -> Generator[None]:
+        """Origin на время генерации фрагмента (statement, runtime-хелпер)."""
+        saved = self._origin
+        self._origin = origin
+        try:
+            yield
+        finally:
+            self._origin = saved
 
     def _emit_addi(self, rd: int, rs1: int, imm: int) -> int:
         return self._emit(InsI("addi", rd, rs1, imm))
@@ -384,12 +409,13 @@ class Codegen:
     def _emit_in(self, rd: int, port: int) -> int:
         return self._emit(InsIn(rd, port))
 
-    def _load_address(self, reg: int, addr: int) -> None:
-        if _is_small_int(addr):
-            self._emit_mvi(reg, addr)
+    def _load_const(self, reg: int, value: int) -> None:
+        """32-битная константа в регистр: imm16 или пара lui+ori."""
+        if fits_imm16(value):
+            self._emit_mvi(reg, value)
         else:
-            self._emit_lui(reg, (addr >> 16) & 0xFFFF)
-            lo = addr & 0xFFFF
+            self._emit_lui(reg, (value >> 16) & 0xFFFF)
+            lo = value & 0xFFFF
             if lo:
                 self._emit_ori(reg, reg, lo)
 
@@ -435,13 +461,14 @@ class Codegen:
         self._patch_labels()
         # имена меток в ветвлениях берутся из fixups
         # после патча остаются только числовые смещения
-        listing = render_listing(self.code, self._labels, self._fixups)
+        listing = render_listing(self.code, self._labels, self._fixups, self._sources)
         static = self._static_bytes()
         return Translation(
             static=static,
             code=tuple(self.code),
             listing=listing,
             binary=pack_bin(static, self.code),
+            source_map=tuple(self._sources),
         )
 
     # script mode
@@ -583,23 +610,24 @@ class Codegen:
             self._env.pop()
 
     def _compile_stmt(self, stmt: Stmt) -> None:
-        if isinstance(stmt, Block):
-            self._compile_block(stmt)
-        elif isinstance(stmt, VarDecl):
-            self._compile_var_decl(stmt)
-        elif isinstance(stmt, Assignment):
-            self._compile_assignment(stmt)
-        elif isinstance(stmt, IfStmt):
-            self._compile_if(stmt)
-        elif isinstance(stmt, WhileStmt):
-            self._compile_while(stmt)
-        elif isinstance(stmt, ReturnStmt):
-            self._compile_return(stmt)
-        elif isinstance(stmt, ExprStmt):
-            reg = self._compile_expr(stmt.expr)
-            self._free_temp(reg)
-        else:
-            raise CodegenError(f"неизвестный оператор: {type(stmt).__name__}")
+        with self._scoped_origin(_origin_of(stmt.location, self._source_root)):
+            if isinstance(stmt, Block):
+                self._compile_block(stmt)
+            elif isinstance(stmt, VarDecl):
+                self._compile_var_decl(stmt)
+            elif isinstance(stmt, Assignment):
+                self._compile_assignment(stmt)
+            elif isinstance(stmt, IfStmt):
+                self._compile_if(stmt)
+            elif isinstance(stmt, WhileStmt):
+                self._compile_while(stmt)
+            elif isinstance(stmt, ReturnStmt):
+                self._compile_return(stmt)
+            elif isinstance(stmt, ExprStmt):
+                reg = self._compile_expr(stmt.expr)
+                self._free_temp(reg)
+            else:
+                raise CodegenError(f"неизвестный оператор: {type(stmt).__name__}")
 
     def _compile_var_decl(self, d: VarDecl) -> None:
         slot = self._func_slots[self._current_func_id][id(d)]
@@ -811,7 +839,7 @@ class Codegen:
 
     def _compile_int_lit(self, value: int) -> int:
         reg = self._alloc_temp()
-        if _is_small_int(value):
+        if fits_imm16(value):
             self._emit_mvi(reg, value)
         else:
             addr = self._add_word(value)
@@ -821,7 +849,7 @@ class Codegen:
     def _compile_str_lit(self, value: str) -> int:
         reg = self._alloc_temp()
         addr = self._add_string(value)
-        self._load_address(reg, addr)
+        self._load_const(reg, addr)
         return reg
 
     def _compile_char_lit(self, code: int) -> int:
@@ -849,14 +877,14 @@ class Codegen:
             if isinstance(value, bool):
                 self._emit_mvi(reg, 1 if value else 0)
             elif isinstance(value, int):
-                if _is_small_int(value):
+                if fits_imm16(value):
                     self._emit_mvi(reg, value)
                 else:
                     addr = self._add_word(value)
                     self._emit_lw(reg, ZERO, addr)
             else:
                 addr = self._add_string(value)
-                self._load_address(reg, addr)
+                self._load_const(reg, addr)
             return reg
 
         raise CodegenError(f"переменная {name} не найдена")
@@ -948,7 +976,7 @@ class Codegen:
                 self._emit_mv(result_reg, ZERO)
                 return result_reg
             reg = self._compile_expr(args[0])
-            self._emit_out(reg, 1)
+            self._emit_out(reg, OUTPUT_PORT)
             self._free_temp(reg)
             result_reg = self._alloc_temp()
             self._emit_mv(result_reg, ZERO)
@@ -956,7 +984,7 @@ class Codegen:
 
         if name == "input_char":
             result_reg = self._alloc_temp()
-            self._emit_in(result_reg, 0)
+            self._emit_in(result_reg, INPUT_PORT)
             return result_reg
 
         if name == "len":
@@ -982,8 +1010,8 @@ class Codegen:
             if not args:
                 if name == "println":
                     newline = self._alloc_temp()
-                    self._emit_addi(newline, ZERO, 10)
-                    self._emit_out(newline, 1)
+                    self._emit_addi(newline, ZERO, NEWLINE_CODE)
+                    self._emit_out(newline, OUTPUT_PORT)
                     self._free_temp(newline)
                 result_reg = self._alloc_temp()
                 self._emit_mv(result_reg, ZERO)
@@ -1154,8 +1182,7 @@ class Codegen:
         self._define_label(ok)
 
         max_size = self._alloc_temp()
-        max_array_elements = (RAM_SIZE - 4) // 4
-        self._load_address(max_size, max_array_elements)
+        self._load_const(max_size, MAX_ARRAY_ELEMENTS)
         too_large = self._new_label("new_too_large")
         self._emit_slt(tmp, max_size, size_reg)
         self._emit_bne(tmp, ZERO, too_large)
@@ -1228,6 +1255,7 @@ def render_listing(
     code: list[Instruction],
     labels: dict[str, int],
     fixups: list[tuple[int, str]],
+    sources: Sequence[str | None] | None = None,
 ) -> str:
     """Строит листинг: слова из code, имена меток из labels и fixups.
 
@@ -1235,6 +1263,13 @@ def render_listing(
     после патча имена в disp уже не сохранились. Определение метки
     печатается отдельной строкой <имя>: перед своей инструкцией;
     метки за концом кода попадают в конец листинга.
+
+    Колонка источника помечает происхождение слова:
+    файл:строка -- оператор исходника,
+    rt:имя -- runtime-хелпер,
+    gen -- код без привязки к оператору (пролог эпилог);
+
+    без списка источников колонка из дефисов.
     """
     labels_at: dict[int, list[str]] = {}
     for name, index in labels.items():
@@ -1245,7 +1280,8 @@ def render_listing(
     for index, ins in enumerate(code):
         for name in labels_at.pop(index, []):
             lines.append(f"{name}:")
-        lines.append(listing_line(index, ins, names_at.get(index)))
+        source = "-" if sources is None else (sources[index] or "gen")
+        lines.append(f"{listing_line(index, ins, names_at.get(index))} - {source}")
     for index in sorted(labels_at):
         for name in labels_at[index]:
             lines.append(f"{name}:")
@@ -1268,6 +1304,17 @@ def listing(translation: Translation) -> str:
     return "\n".join(
         [f"static {len(translation.static)}", *rows, "---", translation.listing]
     )
+
+
+def _origin_of(location: SourceLocation, source_root: Path | None = None) -> str:
+    """Метка происхождения слова: путь от корня исходников и номер строки."""
+    path = Path(location.file)
+    if source_root is not None and path.is_absolute():
+        try:
+            path = Path(os.path.relpath(path, source_root))
+        except ValueError:
+            pass
+    return f"{path.as_posix()}:{location.line}"
 
 
 def codegen(program: Program, result: SemResult) -> Translation:

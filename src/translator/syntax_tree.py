@@ -171,6 +171,7 @@ class FunctionDecl(Decl):
 @dataclass
 class Program:
     items: list[Decl | Stmt]
+    source_root: str | None = field(default=None, compare=False, repr=False)
 
 
 def _quote_string(text: str) -> str:

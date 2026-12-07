@@ -3,12 +3,16 @@
 Include подставляется на месте директивы: вложенный файл лексируется и
 разбирается рекурсивно, его элементы вставляются в общий список программы.
 Повторное включение и цикл -- ошибка; путь include должен быть
-относительным (без ..) и оканчиваться на `.ps` или `.h`. Первая синтаксическая
-ошибка останавливает трансляцию.
+относительным (без ..) и оканчиваться на `.ps` или `.h`.
+
+`stdlib.h` доступен как встроенный заголовок,
+если рядом с исходником нет одноимённого файла.
+Первая синтаксическая ошибка останавливает трансляцию.
 """
 
 import os
 from collections.abc import Callable
+from importlib.resources import files
 from typing import NoReturn
 
 from .errors import TranslatorError
@@ -166,11 +170,28 @@ class _FileParser:
             raise TranslatorError(path_token.location, "путь include не может содержать ..")
         if os.path.splitext(raw)[1].lower() not in (".ps", ".h"):
             raise TranslatorError(path_token.location, "путь include должен заканчиваться на .ps или .h")
-        target = os.path.normcase(os.path.abspath(os.path.join(os.path.dirname(self._path), raw)))
-        if target in self._included:
-            raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
-        self._included.add(target)
-        text = _read_source(target, path_token.location)
+        local_path = os.path.normcase(
+            os.path.abspath(os.path.join(os.path.dirname(self._path), raw))
+        )
+        if os.path.exists(local_path):
+            target = local_path
+            if target in self._included:
+                raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
+            self._included.add(target)
+            text = _read_source(target, path_token.location)
+        elif raw == "stdlib.h":
+            target = f"<system>/{raw}"
+            if target in self._included:
+                raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
+            self._included.add(target)
+            text = files("src.translator").joinpath(raw).read_text(encoding="utf-8")
+            target = raw
+        else:
+            if local_path in self._included:
+                raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
+            self._included.add(local_path)
+            text = _read_source(local_path, path_token.location)
+            target = local_path
         nested = _FileParser(lex(text, target), target, self._included)
         return nested.parse_program().items
 
@@ -516,7 +537,9 @@ def parse(file_path: str) -> Program:
     text = _read_source(path, SourceLocation(file_path, 1, 0))
     included = {path}
     try:
-        return _FileParser(lex(text, path), path, included).parse_program()
+        program = _FileParser(lex(text, path), path, included).parse_program()
+        program.source_root = path
+        return program
     except RecursionError:
         raise TranslatorError(
             SourceLocation(file_path, 1, 0),
@@ -527,7 +550,9 @@ def parse(file_path: str) -> Program:
 def parse_text(text: str, file_name: str) -> Program:
     path = os.path.normcase(os.path.abspath(file_name))
     try:
-        return _FileParser(lex(text, path), path, {path}).parse_program()
+        program = _FileParser(lex(text, path), path, {path}).parse_program()
+        program.source_root = path
+        return program
     except RecursionError:
         raise TranslatorError(
             SourceLocation(file_name, 1, 0),

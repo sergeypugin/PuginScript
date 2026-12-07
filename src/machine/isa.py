@@ -7,6 +7,9 @@ from dataclasses import dataclass
 
 REGISTER_COUNT = 32
 OPCODE_SHIFT = 26
+WORD_MASK = 0xFFFFFFFF  # ширина машинного слова
+DISP26_MASK = 0x03FFFFFF  # Disp:26 у jmp/jal и PC: знак от бита 25
+INT32_MIN_WORD = 0x80000000
 HALT_WORD = 0xFC000000
 
 # Trap-коды -- таблица в docs/ISA.md, раздел Trap-коды.
@@ -57,6 +60,20 @@ OPCODE: dict[str, int] = {
     "halt": 63,
 }
 
+# Опкоды с Disp:26: расширение imm16 у них идёт от бита 25
+JUMP_OPCODES = frozenset((OPCODE["jmp"], OPCODE["jal"]))
+
+# Роли регистров и порты -- соглашение docs/ISA.md (разделы "Регистры", "Ввод-вывод")
+ZERO_REGISTER = 0
+RA_REGISTER = 1
+SP_REGISTER = 2
+FP_REGISTER = 3
+RESULT_REGISTER = 4
+ARG_REGISTERS = (4, 5, 6, 7)
+HP_REGISTER = 8
+INPUT_PORT = 0
+OUTPUT_PORT = 1
+
 
 class ISAError(Exception):
     """Ошибка кодирования инструкции ISA (регистр, immediate или смещение за диапазоном)."""
@@ -75,9 +92,26 @@ def _reg(value: int) -> int:
     return value
 
 
-def _imm16(value: int, unsigned: bool = False) -> int:
+def signed(value: int, bits: int = 32) -> int:
+    """Знаковое чтение сколько-то битного шаблона."""
+    value &= (1 << bits) - 1
+    return value - (1 << bits) if value >= 1 << (bits - 1) else value
+
+
+def sext(value: int, bits: int) -> int:
+    """Знаковое расширение сколько-то битного значения до 32-битного шаблона."""
+    return signed(value, bits) & WORD_MASK
+
+
+def fits_imm16(value: int, unsigned: bool = False) -> bool:
+    """Помещается ли значение в 16-битное поле imm."""
     below, above = (0, 0xFFFF) if unsigned else (-0x8000, 0x7FFF)
-    if not below <= value <= above:
+    return below <= value <= above
+
+
+def _imm16(value: int, unsigned: bool = False) -> int:
+    if not fits_imm16(value, unsigned):
+        below, above = (0, 0xFFFF) if unsigned else (-0x8000, 0x7FFF)
         raise ISAError(f"imm16 выходит за диапазон [{below}; {above}]: {value}")
     return value & 0xFFFF
 
@@ -158,6 +192,8 @@ Instruction = R | I | S | B | J | Jr | In | Out | Trap | Halt
 
 
 def encode(ins: Instruction) -> int:
+    if isinstance(ins, int):
+        raise ISAError("encode получает инструкцию, а не закодированное слово")
     if isinstance(ins, R):
         op = _opcode(ins.mnemonic)
         return (
@@ -193,7 +229,7 @@ def encode(ins: Instruction) -> int:
             | _imm16(ins.disp)
         )
     if isinstance(ins, J):
-        return (OPCODE[ins.mnemonic] << OPCODE_SHIFT) | _imm26(ins.disp)
+        return (_opcode(ins.mnemonic) << OPCODE_SHIFT) | _imm26(ins.disp)
     if isinstance(ins, Jr):
         return (OPCODE["jr"] << OPCODE_SHIFT) | (_reg(ins.rs) << 16)
     if isinstance(ins, In):
@@ -206,7 +242,9 @@ def encode(ins: Instruction) -> int:
         )
     if isinstance(ins, Trap):
         return (OPCODE["trap"] << OPCODE_SHIFT) | _imm16(ins.code, unsigned=True)
-    return HALT_WORD  # Halt
+    if type(ins) is Halt:  # не isinstance: чужой класс не должен молча стать halt
+        return HALT_WORD
+    raise ISAError(f"encode не знает инструкцию {type(ins).__name__}")
 
 
 def mnemonic(ins: Instruction) -> str:
@@ -237,6 +275,64 @@ def mnemonic(ins: Instruction) -> str:
     return "halt"  # Halt
 
 
+_OPCODE_NAMES: dict[int, str] = {code: name for name, code in OPCODE.items()}
+
+
+def decode(word: int) -> Instruction:
+    """Обратное к encode: машинное слово -> инструкция (дамп и журнал)."""
+    name = _OPCODE_NAMES.get((word >> OPCODE_SHIFT) & 0x3F)
+    if name is None:
+        raise ISAError(f"неизвестный опкод в слове {word:08x}")
+    if name == "jr":
+        return Jr(rs=(word >> 16) & 0x1F)
+    if name == "in":
+        return In(rd=(word >> 21) & 0x1F, port=word & 0xFFFF)
+    if name == "out":
+        return Out(rs=(word >> 21) & 0x1F, port=word & 0xFFFF)
+    if name in ("beq", "bne"):
+        return B(
+            mnemonic=name,
+            rs1=(word >> 21) & 0x1F,
+            rs2=(word >> 16) & 0x1F,
+            disp=signed(word, 16),
+        )
+    if name in ("jmp", "jal"):
+        return J(mnemonic=name, disp=signed(word, 26))
+    if name == "trap":
+        return Trap(code=word & 0xFFFF)
+    if name == "halt":
+        return Halt()
+    if name in ("sw", "sb"):
+        return S(
+            mnemonic=name,
+            rs2=(word >> 21) & 0x1F,
+            base=(word >> 16) & 0x1F,
+            off=signed(word, 16),
+        )
+    if name in ("addi", "lui", "ori", "lw", "lb", "lbu"):
+        imm = word & 0xFFFF if name in ("lui", "ori") else signed(word, 16)
+        return I(
+            mnemonic=name,
+            rd=(word >> 21) & 0x1F,
+            rs1=(word >> 16) & 0x1F,
+            imm=imm,
+        )
+    return R(
+        mnemonic=name,
+        rd=(word >> 21) & 0x1F,
+        rs1=(word >> 16) & 0x1F,
+        rs2=(word >> 11) & 0x1F,
+    )
+
+
+def word_mnemonic(word: int) -> str:
+    """Мнемоника машинного слова для журнала; запасной опкод -- заглушка."""
+    try:
+        return mnemonic(decode(word))
+    except ISAError:
+        return f"слово 0x{word:08x} (неизвестный опкод)"
+
+
 def listing_line(address: int, ins: Instruction, label: str | None = None) -> str:
     """Строка листинга; label заменяет смещение ветвления именем метки."""
     text = mnemonic(ins)
@@ -257,3 +353,24 @@ def pack_bin(static: bytes, code: list[Instruction]) -> bytes:
     for ins in code:
         out += encode(ins).to_bytes(4, "little")
     return bytes(out)
+
+
+def unpack_bin(data: bytes) -> tuple[bytes, list[int]]:
+    """Разбирает загрузочный `.bin` (формат -- в pack_bin).
+
+    Возвращает (образ статики, слова кода); размер образа не проверяется --
+    границы статики проверяет загрузчик машины.
+    """
+    if len(data) < 4:
+        raise ValueError(".bin короче заголовка: нет static_size")
+    static_size = int.from_bytes(data[:4], "little")
+    if static_size % 4 != 0:
+        raise ValueError(f"static_size не кратен 4: {static_size}")
+    if len(data) < 4 + static_size:
+        raise ValueError(".bin обрезан: статика меньше заявленного размера")
+    static = bytes(data[4:4 + static_size])
+    rest = data[4 + static_size:]
+    if len(rest) % 4 != 0:
+        raise ValueError("хвост .bin не кратен 4: слова кода битые")
+    words = [int.from_bytes(rest[i:i + 4], "little") for i in range(0, len(rest), 4)]
+    return static, words

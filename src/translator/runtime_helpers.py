@@ -4,18 +4,28 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 from src.machine.config import INPUT_BUFFER_SIZE
-from src.machine.isa import TRAP_HEAP, TRAP_INPUT_INT, TRAP_INPUT_STRING, TRAP_NEGATIVE_POWER
+from src.machine.isa import (
+    ARG_REGISTERS as ARG_REGS,
+    FP_REGISTER as FP,
+    HP_REGISTER as HP,
+    INPUT_PORT,
+    INT32_MIN_WORD,
+    OUTPUT_PORT,
+    RA_REGISTER as RA,
+    RESULT_REGISTER as RESULT_REG,
+    SP_REGISTER as SP,
+    TRAP_HEAP,
+    TRAP_INPUT_INT,
+    TRAP_INPUT_STRING,
+    TRAP_NEGATIVE_POWER,
+    ZERO_REGISTER as ZERO,
+)
+
+NEWLINE_CODE = 10  # байт перевода строки в выходном потоке
+CARRIAGE_RETURN_CODE = 13  # байт возврата каретки: тоже заканчивает строку ввода
 
 if TYPE_CHECKING:
     from src.translator.codegen import Codegen
-
-ZERO = 0
-RA = 1
-SP = 2
-FP = 3
-RESULT_REG = 4
-HP = 8
-ARG_REGS = (4, 5, 6, 7)
 
 
 class RuntimeEmitter:
@@ -52,7 +62,7 @@ class RuntimeEmitter:
     def _rt_print_char(self) -> None:
         """Выводит символ из регистра результата."""
         self._helper_prologue("rt_print_char")
-        self._emit_out(RESULT_REG, 1)
+        self._emit_out(RESULT_REG, OUTPUT_PORT)
         self._emit_mv(RESULT_REG, ZERO)
         self._helper_epilogue()
 
@@ -67,7 +77,7 @@ class RuntimeEmitter:
         self._define_label(loop)
         self._emit_lbu(ch, ptr, 0)
         self._emit_beq(ch, ZERO, done)
-        self._emit_out(ch, 1)
+        self._emit_out(ch, OUTPUT_PORT)
         self._emit_addi(ptr, ptr, 1)
         self._emit_jmp(loop)
         self._define_label(done)
@@ -83,8 +93,8 @@ class RuntimeEmitter:
         self._emit_jal("rt_print_str")
         self._restore_temps(saved)
         nl = self._alloc_temp()
-        self._emit_addi(nl, ZERO, 10)
-        self._emit_out(nl, 1)
+        self._emit_addi(nl, ZERO, NEWLINE_CODE)
+        self._emit_out(nl, OUTPUT_PORT)
         self._free_temp(nl)
         self._emit_mv(RESULT_REG, ZERO)
         self._helper_epilogue()
@@ -109,16 +119,16 @@ class RuntimeEmitter:
         self._emit_slt(tmp, val, ZERO)
         self._emit_beq(tmp, ZERO, nonneg)
         self._emit_addi(tmp, ZERO, 45)
-        self._emit_out(tmp, 1)
+        self._emit_out(tmp, OUTPUT_PORT)
         int_min_val = self._alloc_temp()
-        self._load_address(int_min_val, self._add_word(0x80000000))
+        self._load_const(int_min_val, self._add_word(INT32_MIN_WORD))
         self._emit_lw(int_min_val, int_min_val, 0)
         is_int_min = self._alloc_temp()
         self._emit_seq(is_int_min, val, int_min_val)
         self._emit_beq(is_int_min, ZERO, not_int_min)
         self._free_temp(int_min_val)
         self._free_temp(is_int_min)
-        self._load_address(tmp, self._add_string("2147483648"))
+        self._load_const(tmp, self._add_string(str(INT32_MIN_WORD)))
         ptr2 = self._alloc_temp()
         self._emit_mv(ptr2, tmp)
         loop_min = self._new_label("pi_min_loop")
@@ -127,7 +137,7 @@ class RuntimeEmitter:
         ch = self._alloc_temp()
         self._emit_lbu(ch, ptr2, 0)
         self._emit_beq(ch, ZERO, done_min)
-        self._emit_out(ch, 1)
+        self._emit_out(ch, OUTPUT_PORT)
         self._emit_addi(ptr2, ptr2, 1)
         self._emit_jmp(loop_min)
         self._define_label(done_min)
@@ -140,7 +150,7 @@ class RuntimeEmitter:
         self._emit_bne(val, ZERO, loop_div)
         self._define_label(zero_case)
         self._emit_addi(tmp, ZERO, 48)
-        self._emit_out(tmp, 1)
+        self._emit_out(tmp, OUTPUT_PORT)
         self._emit_jmp(done)
         self._define_label(loop_div)
         # val > 0, поэтому digit 0-9, abs не нужен
@@ -155,7 +165,7 @@ class RuntimeEmitter:
         self._emit_lw(digit, SP, 0)
         self._emit_addi(SP, SP, 4)
         self._emit_addi(digit, digit, 48)
-        self._emit_out(digit, 1)
+        self._emit_out(digit, OUTPUT_PORT)
         self._emit_addi(count, count, -1)
         self._emit_bne(count, ZERO, loop_out)
         self._define_label(done)
@@ -171,8 +181,8 @@ class RuntimeEmitter:
         self._emit_jal("rt_print_int")
         self._restore_temps(saved)
         nl = self._alloc_temp()
-        self._emit_addi(nl, ZERO, 10)
-        self._emit_out(nl, 1)
+        self._emit_addi(nl, ZERO, NEWLINE_CODE)
+        self._emit_out(nl, OUTPUT_PORT)
         self._free_temp(nl)
         self._emit_mv(RESULT_REG, ZERO)
         self._helper_epilogue()
@@ -188,14 +198,14 @@ class RuntimeEmitter:
         self._emit_mv(val, RESULT_REG)
         self._emit_seq(is_false, val, ZERO)
         self._emit_beq(is_false, ZERO, true_label)
-        self._load_address(ptr, self._add_string("false"))
+        self._load_const(ptr, self._add_string("false"))
         saved = self._save_temps()
         self._emit_mv(RESULT_REG, ptr)
         self._emit_jal("rt_print_str")
         self._restore_temps(saved)
         self._emit_jmp(done)
         self._define_label(true_label)
-        self._load_address(ptr, self._add_string("true"))
+        self._load_const(ptr, self._add_string("true"))
         saved = self._save_temps()
         self._emit_mv(RESULT_REG, ptr)
         self._emit_jal("rt_print_str")
@@ -214,8 +224,8 @@ class RuntimeEmitter:
         self._emit_jal("rt_print_bool")
         self._restore_temps(saved)
         nl = self._alloc_temp()
-        self._emit_addi(nl, ZERO, 10)
-        self._emit_out(nl, 1)
+        self._emit_addi(nl, ZERO, NEWLINE_CODE)
+        self._emit_out(nl, OUTPUT_PORT)
         self._free_temp(nl)
         self._emit_mv(RESULT_REG, ZERO)
         self._helper_epilogue()
@@ -252,7 +262,7 @@ class RuntimeEmitter:
     def _rt_input_char(self) -> None:
         """Читает один символ."""
         self._helper_prologue("rt_input_char")
-        self._emit_in(RESULT_REG, 0)
+        self._emit_in(RESULT_REG, INPUT_PORT)
         self._helper_epilogue()
 
     def _rt_input(self) -> None:
@@ -279,12 +289,12 @@ class RuntimeEmitter:
         self._emit_addi(count, ZERO, 0)
         self._emit_addi(limit, ZERO, INPUT_BUFFER_SIZE - 1)
         self._define_label(loop)
-        self._emit_in(ch, 0)
+        self._emit_in(ch, INPUT_PORT)
         nl = self._alloc_temp()
-        self._emit_addi(nl, ZERO, 10)
+        self._emit_addi(nl, ZERO, NEWLINE_CODE)
         self._emit_seq(nl, ch, nl)
         self._emit_bne(nl, ZERO, done)
-        self._emit_addi(nl, ZERO, 13)
+        self._emit_addi(nl, ZERO, CARRIAGE_RETURN_CODE)
         self._emit_seq(nl, ch, nl)
         self._emit_bne(nl, ZERO, done)
         self._emit_slt(nl, count, limit)
@@ -323,12 +333,12 @@ class RuntimeEmitter:
         self._emit_addi(ten, ZERO, 10)
         self._emit_addi(got_digit, ZERO, 0)
 
-        self._emit_in(ch, 0)
+        self._emit_in(ch, INPUT_PORT)
         self._emit_addi(tmp, ZERO, 45)
         self._emit_seq(tmp, ch, tmp)
         self._emit_beq(tmp, ZERO, not_neg)
         self._emit_addi(sign, ZERO, -1)
-        self._emit_in(ch, 0)
+        self._emit_in(ch, INPUT_PORT)
         self._define_label(not_neg)
         self._define_label(loop)
         self._emit_addi(tmp, ZERO, 10)
@@ -350,7 +360,7 @@ class RuntimeEmitter:
         self._emit_bne(tmp, ZERO, do_trap)
 
         limit = self._alloc_temp()
-        self._load_address(limit, self._add_word(214748364))
+        self._load_const(limit, self._add_word(214748364))
         self._emit_lw(limit, limit, 0)
         self._emit_slt(tmp, limit, val)
         self._emit_bne(tmp, ZERO, do_trap)
@@ -373,7 +383,7 @@ class RuntimeEmitter:
         self._free_temp(limit)
         self._emit_mul(val, val, ten)
         self._emit_add(val, val, digit)
-        self._emit_in(ch, 0)
+        self._emit_in(ch, INPUT_PORT)
         self._emit_jmp(loop)
         self._define_label(bad)
         self._emit_jmp(do_trap)
@@ -584,7 +594,7 @@ class RuntimeEmitter:
         self._emit_mv(tval, val)
         # INT_MIN не представим положительным числом: обходим его отдельным путём
         int_min = self._alloc_temp()
-        self._load_address(int_min, self._add_word(0x80000000))
+        self._load_const(int_min, self._add_word(INT32_MIN_WORD))
         self._emit_lw(int_min, int_min, 0)
         self._emit_seq(tmp, val, int_min)
         self._free_temp(int_min)
@@ -666,7 +676,7 @@ class RuntimeEmitter:
         self._emit_add(HP, HP, tmp)
         self._emit_addi(tmp, ZERO, 45)
         self._emit_sb(tmp, str_start, 0)
-        self._load_address(tval, self._add_string("2147483648"))
+        self._load_const(tval, self._add_string(str(INT32_MIN_WORD)))
         self._emit_mv(ptr, str_start)
         self._emit_addi(ptr, ptr, 1)
         self._define_label(min_copy)
@@ -701,11 +711,11 @@ class RuntimeEmitter:
         self._emit_seq(tmp, val, tmp)
         self._emit_beq(tmp, ZERO, is_false)
 
-        self._load_address(str_start, self._add_string("true"))
+        self._load_const(str_start, self._add_string("true"))
         self._emit_jmp(done)
 
         self._define_label(is_false)
-        self._load_address(str_start, self._add_string("false"))
+        self._load_const(str_start, self._add_string("false"))
 
         self._define_label(done)
         self._emit_mv(RESULT_REG, str_start)

@@ -27,7 +27,7 @@
 | Сигнал | Куда | Что делает |
 | --- | --- | --- |
 | ps_sel | MUX PC | источник PC: PC+1 / цель перехода (ALU) / регистр (jr); в конвейере PC+1 на всех строках, кроме redirect-строк |
-| l_sel | MUX L | регистр 20--16 / 25--21 / PC+1 |
+| l_sel | MUX L | регистр 20-16 / 25-21 / PC+1 |
 | r_sel | MUX R | регистр 15-11 (Rs2 у R) / регистр 20-16 (Rs2 у B) / imm от Ext |
 | alu_op | ALU | выполнение операции |
 | ext_op | Ext | знаковое расширение / нулевое / старшая половина (для `lui`) |
@@ -58,7 +58,7 @@
 
 [Pipeline.drawio](Pipeline.drawio) | [Pipeline.svg](Pipeline.svg)
 
-> Очень полезно было изучить MIPS. Немало в pipline было взято именно оттуда. [Скачанный svg архитектуры MIPS](MIPS_Architecture_(Pipelined).svg)
+> Очень полезно было изучить MIPS. Немало в pipeline было взято именно оттуда. [Скачанный svg архитектуры MIPS](MIPS_Architecture_(Pipelined).svg)
 
 ![](Pipeline.svg)
 
@@ -73,7 +73,7 @@
 | Вход (от CU) | Выход | Действие |
 | --- | --- | --- |
 | busy (уровень) | stall | запрет записи в PC, IF/ID, ID/EX -- заморозка без пузыря; mPC не замораживается |
-| redirect (импульс) | flush | NOP (нулевое слово) в IF/ID и ID/EX; PC в этот же фронт получает цель через MUX PC (ps_sel/pc_we) |
+| redirect (импульс) | flush | NOP (нулевое слово) в IF/ID и ID/EX; PC в этот же такт получает цель через MUX PC (ps_sel/pc_we) |
 
 > [!important]
 > - сигнал busy живёт на промежуточных строках микропрограммы, redirect -- только на последней
