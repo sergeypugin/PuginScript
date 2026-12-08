@@ -99,6 +99,21 @@ def test_cli_reports_missing_file(
 
     assert "не удалось открыть файл" in capsys.readouterr().err
 
+def test_cli_diagnostics_use_relative_path(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Диагностика показывает путь так, как его назвали, а не абсолютный."""
+    (tmp_path / "bad.ps").write_text("int x = ;", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    assert main(["bad.ps", "-o", "out"]) == 1
+
+    err = capsys.readouterr().err
+    assert err.startswith("bad.ps:"), err
+    assert str(tmp_path) not in err
+
 def test_cli_rejects_non_ps_source(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

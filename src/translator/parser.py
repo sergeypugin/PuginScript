@@ -131,9 +131,10 @@ def _read_source(path: str, location: SourceLocation) -> str:
 
 
 class _FileParser:
-    def __init__(self, tokens: list[Token], path: str, included: set[str]) -> None:
+    def __init__(self, tokens: list[Token], path: str, included: set[str], display: str) -> None:
         self._tokens = tokens
         self._path = path
+        self._display = display
         self._included = included
         self._pos = 0
         self._depth = 0
@@ -179,6 +180,7 @@ class _FileParser:
                 raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
             self._included.add(target)
             text = _read_source(target, path_token.location)
+            nested_display = os.path.join(os.path.dirname(self._display), raw)
         elif raw == "stdlib.h":
             target = f"<system>/{raw}"
             if target in self._included:
@@ -186,13 +188,15 @@ class _FileParser:
             self._included.add(target)
             text = files("src.translator").joinpath(raw).read_text(encoding="utf-8")
             target = raw
+            nested_display = raw
         else:
             if local_path in self._included:
                 raise TranslatorError(path_token.location, f"файл {raw!r} уже включён")
             self._included.add(local_path)
             text = _read_source(local_path, path_token.location)
             target = local_path
-        nested = _FileParser(lex(text, target), target, self._included)
+            nested_display = os.path.join(os.path.dirname(self._display), raw)
+        nested = _FileParser(lex(text, nested_display), target, self._included, nested_display)
         return nested.parse_program().items
 
     def _const_decl(self) -> ConstDecl:
@@ -533,29 +537,33 @@ class _FileParser:
 
 
 def parse(file_path: str) -> Program:
+    # путь доступа абсолютный (открытие файлов, дедуп include),
+    # путь показа -- как файл назвал пользователь: его видит диагностика
     path = os.path.normcase(os.path.abspath(file_path))
-    text = _read_source(path, SourceLocation(file_path, 1, 0))
+    display = os.path.normpath(file_path)
+    text = _read_source(path, SourceLocation(display, 1, 0))
     included = {path}
     try:
-        program = _FileParser(lex(text, path), path, included).parse_program()
+        program = _FileParser(lex(text, display), path, included, display).parse_program()
         program.source_root = path
         return program
     except RecursionError:
         raise TranslatorError(
-            SourceLocation(file_path, 1, 0),
+            SourceLocation(display, 1, 0),
             f"превышена максимальная глубина вложенности ({MAX_PARSE_DEPTH})",
         ) from None
 
 
 def parse_text(text: str, file_name: str) -> Program:
     path = os.path.normcase(os.path.abspath(file_name))
+    display = os.path.normpath(file_name)
     try:
-        program = _FileParser(lex(text, path), path, {path}).parse_program()
+        program = _FileParser(lex(text, display), path, {path}, display).parse_program()
         program.source_root = path
         return program
     except RecursionError:
         raise TranslatorError(
-            SourceLocation(file_name, 1, 0),
+            SourceLocation(display, 1, 0),
             f"превышена максимальная глубина вложенности ({MAX_PARSE_DEPTH})",
         ) from None
 

@@ -1307,7 +1307,12 @@ def listing(translation: Translation) -> str:
 
 
 def _origin_of(location: SourceLocation, source_root: Path | None = None) -> str:
-    """Метка происхождения слова: путь от корня исходников и номер строки."""
+    """Метка происхождения слова: путь от корня исходников и номер строки.
+
+    Путь показа может быть относительным (так файл назвал пользователь):
+    абсолютные пути релативятся к корню исходников, относительные
+    (включая stdlib.h) идут как есть.
+    """
     path = Path(location.file)
     if source_root is not None and path.is_absolute():
         try:
