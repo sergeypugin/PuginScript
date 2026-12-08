@@ -2,9 +2,10 @@
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
-from src.isa import REGISTER_COUNT, SP_REGISTER
+from src.isa import OPCODE, OPCODE_SHIFT, REGISTER_COUNT, SP_REGISTER, unpack_bin
 from src.machine.config import RAM_SIZE
 from src.machine.machine import Machine, StopKind
 from src.machine.pipeline import PipelineMachine
@@ -37,10 +38,13 @@ def _run_to_stop(machine: Machine | PipelineMachine, max_ticks: int | None) -> b
     return not machine.stopped
 
 
-def _read_input(path: Path | None) -> bytes:
-    if path is None:
-        return sys.stdin.buffer.read()
-    return path.read_bytes()
+def _reads_input(code: Sequence[int]) -> bool:
+    """Истинно, если среди слов кода есть команда in: иначе stdin не трогаем.
+
+    Память команд неизменяема (гарвардская архитектура), поэтому статичный
+    просмотр опкодов точен: команда in вне кода появиться не может.
+    """
+    return any(word >> OPCODE_SHIFT == OPCODE["in"] for word in code)
 
 
 def _write_journal(machine: Machine | PipelineMachine, path: Path) -> None:
@@ -104,7 +108,29 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         data = options.image.read_bytes()
-        tokens = list(_read_input(options.input))
+    except OSError as error:
+        print(f"не удалось прочитать вход: {error}", file=sys.stderr)
+        return _USAGE_ERROR
+    try:
+        _, code = unpack_bin(data)
+    except ValueError as error:  # битый .bin: разбор образа или граница статики
+        print(f"не удалось загрузить образ: {error}", file=sys.stderr)
+        return _USAGE_ERROR
+    try:
+        if options.input is not None:
+            stream = options.input.read_bytes()
+        elif _reads_input(code):
+            if sys.stdin.isatty():
+                print(
+                    "ожидание ввода с stdin: завершите ввод Ctrl+Z и Enter (Windows) "
+                    "или Ctrl+D (unix), либо подайте файл --input",
+                    file=sys.stderr,
+                )
+            stream = sys.stdin.buffer.read()
+        else:
+            # в коде нет команды in: программе ввод недоступен, stdin не читаем
+            stream = b""
+        tokens = list(stream)
     except OSError as error:
         print(f"не удалось прочитать вход: {error}", file=sys.stderr)
         return _USAGE_ERROR
