@@ -1,0 +1,20 @@
+include "stdlib.h";
+
+int[] original = [1, 2, 3];
+int[] alias = original;
+int[] independent = new int[len(original)];
+
+println(copy_int_array(original, independent));
+int[] cloned = clone_int_array(original);
+alias[0] = 9;
+println(original[0]);
+println(independent[0]);
+println(cloned[0]);
+
+bool[] flags = [true, false];
+bool[] flags_copy = new bool[len(flags)];
+println(copy_bool_array(flags, flags_copy));
+bool[] flags_clone = clone_bool_array(flags);
+flags[0] = false;
+println(flags_copy[0]);
+println(flags_clone[0]);

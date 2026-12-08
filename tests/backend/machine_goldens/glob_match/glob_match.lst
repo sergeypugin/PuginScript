@@ -1,0 +1,527 @@
+static 36
+00000000 74727565 00000000 66616c73 65000000 00000080 32313437 34383336
+34380000
+---
+0 - 41000024 - addi R8, R0, 36 - gen
+1 - d4000001 - jal script_func - gen
+2 - fc000000 - halt - gen
+script_func:
+3 - 4042fff8 - addi R2, R2, -8 - gen
+4 - 80620004 - sw R3, 4(R2) - gen
+5 - 80220000 - sw R1, 0(R2) - gen
+6 - 40620004 - addi R3, R2, 4 - gen
+7 - 4042fff8 - addi R2, R2, -8 - gen
+8 - d40001ad - jal rt_input - glob_match.ps:21
+9 - 01240000 - add R9, R4, R0 - glob_match.ps:21
+10 - 8123fff8 - sw R9, -8(R3) - glob_match.ps:21
+11 - d40001aa - jal rt_input - glob_match.ps:22
+12 - 01240000 - add R9, R4, R0 - glob_match.ps:22
+13 - 8123fff4 - sw R9, -12(R3) - glob_match.ps:22
+14 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:24
+15 - 4d43fff4 - lw R10, -12(R3) - glob_match.ps:24
+16 - 41600000 - addi R11, R0, 0 - glob_match.ps:24
+17 - 41800000 - addi R12, R0, 0 - glob_match.ps:24
+18 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:24
+19 - 81220000 - sw R9, 0(R2) - glob_match.ps:24
+20 - 81420004 - sw R10, 4(R2) - glob_match.ps:24
+21 - 81620008 - sw R11, 8(R2) - glob_match.ps:24
+22 - 8182000c - sw R12, 12(R2) - glob_match.ps:24
+23 - 00890000 - add R4, R9, R0 - glob_match.ps:24
+24 - 00aa0000 - add R5, R10, R0 - glob_match.ps:24
+25 - 00cb0000 - add R6, R11, R0 - glob_match.ps:24
+26 - 00ec0000 - add R7, R12, R0 - glob_match.ps:24
+27 - d400001e - jal func_match - glob_match.ps:24
+28 - 4d220000 - lw R9, 0(R2) - glob_match.ps:24
+29 - 4d420004 - lw R10, 4(R2) - glob_match.ps:24
+30 - 4d620008 - lw R11, 8(R2) - glob_match.ps:24
+31 - 4d82000c - lw R12, 12(R2) - glob_match.ps:24
+32 - 40420010 - addi R2, R2, 16 - glob_match.ps:24
+33 - 01240000 - add R9, R4, R0 - glob_match.ps:24
+34 - c1200009 - beq R9, R0, else2 - glob_match.ps:24
+35 - 41200001 - addi R9, R0, 1 - glob_match.ps:25
+36 - 00890000 - add R4, R9, R0 - glob_match.ps:25
+37 - 4042fffc - addi R2, R2, -4 - glob_match.ps:25
+38 - 81220000 - sw R9, 0(R2) - glob_match.ps:25
+39 - d4000170 - jal rt_println_int - glob_match.ps:25
+40 - 4d220000 - lw R9, 0(R2) - glob_match.ps:25
+41 - 40420004 - addi R2, R2, 4 - glob_match.ps:25
+42 - 01200000 - add R9, R0, R0 - glob_match.ps:25
+43 - d0000008 - jmp endif3 - glob_match.ps:24
+else2:
+44 - 41200000 - addi R9, R0, 0 - glob_match.ps:27
+45 - 00890000 - add R4, R9, R0 - glob_match.ps:27
+46 - 4042fffc - addi R2, R2, -4 - glob_match.ps:27
+47 - 81220000 - sw R9, 0(R2) - glob_match.ps:27
+48 - d4000167 - jal rt_println_int - glob_match.ps:27
+49 - 4d220000 - lw R9, 0(R2) - glob_match.ps:27
+50 - 40420004 - addi R2, R2, 4 - glob_match.ps:27
+51 - 01200000 - add R9, R0, R0 - glob_match.ps:27
+endif3:
+52 - 00800000 - add R4, R0, R0 - gen
+return_script1:
+53 - 4c23fffc - lw R1, -4(R3) - gen
+54 - 4d230000 - lw R9, 0(R3) - gen
+55 - 40430004 - addi R2, R3, 4 - gen
+56 - 00690000 - add R3, R9, R0 - gen
+57 - 58010000 - jr R1 - gen
+func_match:
+58 - 4042fff8 - addi R2, R2, -8 - gen
+59 - 80620004 - sw R3, 4(R2) - gen
+60 - 80220000 - sw R1, 0(R2) - gen
+61 - 40620004 - addi R3, R2, 4 - gen
+62 - 4042ffec - addi R2, R2, -20 - gen
+63 - 8083fff8 - sw R4, -8(R3) - gen
+64 - 80a3fff4 - sw R5, -12(R3) - gen
+65 - 80c3fff0 - sw R6, -16(R3) - gen
+66 - 80e3ffec - sw R7, -20(R3) - gen
+67 - 41200000 - addi R9, R0, 0 - glob_match.ps:2
+68 - 8123ffe8 - sw R9, -24(R3) - glob_match.ps:2
+69 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:4
+70 - 4d43fff0 - lw R10, -16(R3) - glob_match.ps:4
+71 - 00890000 - add R4, R9, R0 - glob_match.ps:4
+72 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:4
+73 - 81220000 - sw R9, 0(R2) - glob_match.ps:4
+74 - 81420004 - sw R10, 4(R2) - glob_match.ps:4
+75 - 81620008 - sw R11, 8(R2) - glob_match.ps:4
+76 - 8182000c - sw R12, 12(R2) - glob_match.ps:4
+77 - d4000157 - jal rt_len_str - glob_match.ps:4
+78 - 4d220000 - lw R9, 0(R2) - glob_match.ps:4
+79 - 4d420004 - lw R10, 4(R2) - glob_match.ps:4
+80 - 4d620008 - lw R11, 8(R2) - glob_match.ps:4
+81 - 4d82000c - lw R12, 12(R2) - glob_match.ps:4
+82 - 40420010 - addi R2, R2, 16 - glob_match.ps:4
+83 - 01840000 - add R12, R4, R0 - glob_match.ps:4
+84 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:4
+85 - c5a00002 - bne R13, R0, index_trap6 - glob_match.ps:4
+86 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:4
+87 - c1c00001 - beq R14, R0, index_ok5 - glob_match.ps:4
+index_trap6:
+88 - f8000004 - trap 4 - glob_match.ps:4
+index_ok5:
+89 - 01895000 - add R12, R9, R10 - glob_match.ps:4
+90 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:4
+91 - 41200000 - addi R9, R0, 0 - glob_match.ps:4
+92 - 214b4800 - seq R10, R11, R9 - glob_match.ps:4
+93 - c140001a - beq R10, R0, else7 - glob_match.ps:4
+94 - 4d23fff4 - lw R9, -12(R3) - glob_match.ps:5
+95 - 4d43ffec - lw R10, -20(R3) - glob_match.ps:5
+96 - 00890000 - add R4, R9, R0 - glob_match.ps:5
+97 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:5
+98 - 81220000 - sw R9, 0(R2) - glob_match.ps:5
+99 - 81420004 - sw R10, 4(R2) - glob_match.ps:5
+100 - 81620008 - sw R11, 8(R2) - glob_match.ps:5
+101 - 8182000c - sw R12, 12(R2) - glob_match.ps:5
+102 - d400013e - jal rt_len_str - glob_match.ps:5
+103 - 4d220000 - lw R9, 0(R2) - glob_match.ps:5
+104 - 4d420004 - lw R10, 4(R2) - glob_match.ps:5
+105 - 4d620008 - lw R11, 8(R2) - glob_match.ps:5
+106 - 4d82000c - lw R12, 12(R2) - glob_match.ps:5
+107 - 40420010 - addi R2, R2, 16 - glob_match.ps:5
+108 - 01840000 - add R12, R4, R0 - glob_match.ps:5
+109 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:5
+110 - c5a00002 - bne R13, R0, index_trap10 - glob_match.ps:5
+111 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:5
+112 - c1c00001 - beq R14, R0, index_ok9 - glob_match.ps:5
+index_trap10:
+113 - f8000004 - trap 4 - glob_match.ps:5
+index_ok9:
+114 - 01895000 - add R12, R9, R10 - glob_match.ps:5
+115 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:5
+116 - 41200000 - addi R9, R0, 0 - glob_match.ps:5
+117 - 214b4800 - seq R10, R11, R9 - glob_match.ps:5
+118 - 8143ffe8 - sw R10, -24(R3) - glob_match.ps:5
+119 - d00000ea - jmp endif8 - glob_match.ps:4
+else7:
+120 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:4
+121 - 4d43fff0 - lw R10, -16(R3) - glob_match.ps:4
+122 - 00890000 - add R4, R9, R0 - glob_match.ps:4
+123 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:4
+124 - 81220000 - sw R9, 0(R2) - glob_match.ps:4
+125 - 81420004 - sw R10, 4(R2) - glob_match.ps:4
+126 - 81620008 - sw R11, 8(R2) - glob_match.ps:4
+127 - 8182000c - sw R12, 12(R2) - glob_match.ps:4
+128 - d4000124 - jal rt_len_str - glob_match.ps:4
+129 - 4d220000 - lw R9, 0(R2) - glob_match.ps:4
+130 - 4d420004 - lw R10, 4(R2) - glob_match.ps:4
+131 - 4d620008 - lw R11, 8(R2) - glob_match.ps:4
+132 - 4d82000c - lw R12, 12(R2) - glob_match.ps:4
+133 - 40420010 - addi R2, R2, 16 - glob_match.ps:4
+134 - 01840000 - add R12, R4, R0 - glob_match.ps:4
+135 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:4
+136 - c5a00002 - bne R13, R0, index_trap12 - glob_match.ps:4
+137 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:4
+138 - c1c00001 - beq R14, R0, index_ok11 - glob_match.ps:4
+index_trap12:
+139 - f8000004 - trap 4 - glob_match.ps:4
+index_ok11:
+140 - 01895000 - add R12, R9, R10 - glob_match.ps:4
+141 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:4
+142 - 4120002a - addi R9, R0, 42 - glob_match.ps:4
+143 - 214b4800 - seq R10, R11, R9 - glob_match.ps:4
+144 - c140004e - beq R10, R0, else13 - glob_match.ps:4
+145 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:7
+146 - 4d43fff4 - lw R10, -12(R3) - glob_match.ps:7
+147 - 4d63fff0 - lw R11, -16(R3) - glob_match.ps:7
+148 - 41800001 - addi R12, R0, 1 - glob_match.ps:7
+149 - 01ab6000 - add R13, R11, R12 - glob_match.ps:7
+150 - 4d63ffec - lw R11, -20(R3) - glob_match.ps:7
+151 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:7
+152 - 81220000 - sw R9, 0(R2) - glob_match.ps:7
+153 - 81420004 - sw R10, 4(R2) - glob_match.ps:7
+154 - 81620008 - sw R11, 8(R2) - glob_match.ps:7
+155 - 81a2000c - sw R13, 12(R2) - glob_match.ps:7
+156 - 00890000 - add R4, R9, R0 - glob_match.ps:7
+157 - 00aa0000 - add R5, R10, R0 - glob_match.ps:7
+158 - 00cd0000 - add R6, R13, R0 - glob_match.ps:7
+159 - 00eb0000 - add R7, R11, R0 - glob_match.ps:7
+160 - d7ffff99 - jal func_match - glob_match.ps:7
+161 - 4d220000 - lw R9, 0(R2) - glob_match.ps:7
+162 - 4d420004 - lw R10, 4(R2) - glob_match.ps:7
+163 - 4d620008 - lw R11, 8(R2) - glob_match.ps:7
+164 - 4da2000c - lw R13, 12(R2) - glob_match.ps:7
+165 - 40420010 - addi R2, R2, 16 - glob_match.ps:7
+166 - 01240000 - add R9, R4, R0 - glob_match.ps:7
+167 - c1200003 - beq R9, R0, else15 - glob_match.ps:7
+168 - 41200001 - addi R9, R0, 1 - glob_match.ps:8
+169 - 8123ffe8 - sw R9, -24(R3) - glob_match.ps:8
+170 - d0000033 - jmp endif16 - glob_match.ps:7
+else15:
+171 - 4d23fff4 - lw R9, -12(R3) - glob_match.ps:7
+172 - 4d43ffec - lw R10, -20(R3) - glob_match.ps:7
+173 - 00890000 - add R4, R9, R0 - glob_match.ps:7
+174 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:7
+175 - 81220000 - sw R9, 0(R2) - glob_match.ps:7
+176 - 81420004 - sw R10, 4(R2) - glob_match.ps:7
+177 - 81620008 - sw R11, 8(R2) - glob_match.ps:7
+178 - 8182000c - sw R12, 12(R2) - glob_match.ps:7
+179 - d40000f1 - jal rt_len_str - glob_match.ps:7
+180 - 4d220000 - lw R9, 0(R2) - glob_match.ps:7
+181 - 4d420004 - lw R10, 4(R2) - glob_match.ps:7
+182 - 4d620008 - lw R11, 8(R2) - glob_match.ps:7
+183 - 4d82000c - lw R12, 12(R2) - glob_match.ps:7
+184 - 40420010 - addi R2, R2, 16 - glob_match.ps:7
+185 - 01840000 - add R12, R4, R0 - glob_match.ps:7
+186 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:7
+187 - c5a00002 - bne R13, R0, index_trap18 - glob_match.ps:7
+188 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:7
+189 - c1c00001 - beq R14, R0, index_ok17 - glob_match.ps:7
+index_trap18:
+190 - f8000004 - trap 4 - glob_match.ps:7
+index_ok17:
+191 - 01895000 - add R12, R9, R10 - glob_match.ps:7
+192 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:7
+193 - 41200000 - addi R9, R0, 0 - glob_match.ps:7
+194 - 214b4800 - seq R10, R11, R9 - glob_match.ps:7
+195 - 41800001 - addi R12, R0, 1 - glob_match.ps:7
+196 - 054c5000 - sub R10, R12, R10 - glob_match.ps:7
+197 - c1400018 - beq R10, R0, else19 - glob_match.ps:7
+198 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:10
+199 - 4d43fff4 - lw R10, -12(R3) - glob_match.ps:10
+200 - 4d63fff0 - lw R11, -16(R3) - glob_match.ps:10
+201 - 4d83ffec - lw R12, -20(R3) - glob_match.ps:10
+202 - 41a00001 - addi R13, R0, 1 - glob_match.ps:10
+203 - 01cc6800 - add R14, R12, R13 - glob_match.ps:10
+204 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:10
+205 - 81220000 - sw R9, 0(R2) - glob_match.ps:10
+206 - 81420004 - sw R10, 4(R2) - glob_match.ps:10
+207 - 81620008 - sw R11, 8(R2) - glob_match.ps:10
+208 - 81c2000c - sw R14, 12(R2) - glob_match.ps:10
+209 - 00890000 - add R4, R9, R0 - glob_match.ps:10
+210 - 00aa0000 - add R5, R10, R0 - glob_match.ps:10
+211 - 00cb0000 - add R6, R11, R0 - glob_match.ps:10
+212 - 00ee0000 - add R7, R14, R0 - glob_match.ps:10
+213 - d7ffff64 - jal func_match - glob_match.ps:10
+214 - 4d220000 - lw R9, 0(R2) - glob_match.ps:10
+215 - 4d420004 - lw R10, 4(R2) - glob_match.ps:10
+216 - 4d620008 - lw R11, 8(R2) - glob_match.ps:10
+217 - 4dc2000c - lw R14, 12(R2) - glob_match.ps:10
+218 - 40420010 - addi R2, R2, 16 - glob_match.ps:10
+219 - 01240000 - add R9, R4, R0 - glob_match.ps:10
+220 - 8123ffe8 - sw R9, -24(R3) - glob_match.ps:10
+221 - d0000000 - jmp endif20 - glob_match.ps:7
+else19:
+endif20:
+endif16:
+222 - d0000083 - jmp endif14 - glob_match.ps:4
+else13:
+223 - 4d23fff4 - lw R9, -12(R3) - glob_match.ps:4
+224 - 4d43ffec - lw R10, -20(R3) - glob_match.ps:4
+225 - 00890000 - add R4, R9, R0 - glob_match.ps:4
+226 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:4
+227 - 81220000 - sw R9, 0(R2) - glob_match.ps:4
+228 - 81420004 - sw R10, 4(R2) - glob_match.ps:4
+229 - 81620008 - sw R11, 8(R2) - glob_match.ps:4
+230 - 8182000c - sw R12, 12(R2) - glob_match.ps:4
+231 - d40000bd - jal rt_len_str - glob_match.ps:4
+232 - 4d220000 - lw R9, 0(R2) - glob_match.ps:4
+233 - 4d420004 - lw R10, 4(R2) - glob_match.ps:4
+234 - 4d620008 - lw R11, 8(R2) - glob_match.ps:4
+235 - 4d82000c - lw R12, 12(R2) - glob_match.ps:4
+236 - 40420010 - addi R2, R2, 16 - glob_match.ps:4
+237 - 01840000 - add R12, R4, R0 - glob_match.ps:4
+238 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:4
+239 - c5a00002 - bne R13, R0, index_trap22 - glob_match.ps:4
+240 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:4
+241 - c1c00001 - beq R14, R0, index_ok21 - glob_match.ps:4
+index_trap22:
+242 - f8000004 - trap 4 - glob_match.ps:4
+index_ok21:
+243 - 01895000 - add R12, R9, R10 - glob_match.ps:4
+244 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:4
+245 - 41200000 - addi R9, R0, 0 - glob_match.ps:4
+246 - 214b4800 - seq R10, R11, R9 - glob_match.ps:4
+247 - 41800001 - addi R12, R0, 1 - glob_match.ps:4
+248 - 054c5000 - sub R10, R12, R10 - glob_match.ps:4
+249 - c1400068 - beq R10, R0, else23 - glob_match.ps:4
+250 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:13
+251 - 4d43fff0 - lw R10, -16(R3) - glob_match.ps:13
+252 - 00890000 - add R4, R9, R0 - glob_match.ps:13
+253 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:13
+254 - 81220000 - sw R9, 0(R2) - glob_match.ps:13
+255 - 81420004 - sw R10, 4(R2) - glob_match.ps:13
+256 - 81620008 - sw R11, 8(R2) - glob_match.ps:13
+257 - 8182000c - sw R12, 12(R2) - glob_match.ps:13
+258 - d40000a2 - jal rt_len_str - glob_match.ps:13
+259 - 4d220000 - lw R9, 0(R2) - glob_match.ps:13
+260 - 4d420004 - lw R10, 4(R2) - glob_match.ps:13
+261 - 4d620008 - lw R11, 8(R2) - glob_match.ps:13
+262 - 4d82000c - lw R12, 12(R2) - glob_match.ps:13
+263 - 40420010 - addi R2, R2, 16 - glob_match.ps:13
+264 - 01840000 - add R12, R4, R0 - glob_match.ps:13
+265 - 1daa0000 - slt R13, R10, R0 - glob_match.ps:13
+266 - c5a00002 - bne R13, R0, index_trap26 - glob_match.ps:13
+267 - 1dcc5000 - slt R14, R12, R10 - glob_match.ps:13
+268 - c1c00001 - beq R14, R0, index_ok25 - glob_match.ps:13
+index_trap26:
+269 - f8000004 - trap 4 - glob_match.ps:13
+index_ok25:
+270 - 01895000 - add R12, R9, R10 - glob_match.ps:13
+271 - 556c0000 - lbu R11, 0(R12) - glob_match.ps:13
+272 - 4120003f - addi R9, R0, 63 - glob_match.ps:13
+273 - 214b4800 - seq R10, R11, R9 - glob_match.ps:13
+274 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:13
+275 - 4d63fff0 - lw R11, -16(R3) - glob_match.ps:13
+276 - 00890000 - add R4, R9, R0 - glob_match.ps:13
+277 - 4042ffec - addi R2, R2, -20 - glob_match.ps:13
+278 - 81220000 - sw R9, 0(R2) - glob_match.ps:13
+279 - 81420004 - sw R10, 4(R2) - glob_match.ps:13
+280 - 81620008 - sw R11, 8(R2) - glob_match.ps:13
+281 - 8182000c - sw R12, 12(R2) - glob_match.ps:13
+282 - 81a20010 - sw R13, 16(R2) - glob_match.ps:13
+283 - d4000089 - jal rt_len_str - glob_match.ps:13
+284 - 4d220000 - lw R9, 0(R2) - glob_match.ps:13
+285 - 4d420004 - lw R10, 4(R2) - glob_match.ps:13
+286 - 4d620008 - lw R11, 8(R2) - glob_match.ps:13
+287 - 4d82000c - lw R12, 12(R2) - glob_match.ps:13
+288 - 4da20010 - lw R13, 16(R2) - glob_match.ps:13
+289 - 40420014 - addi R2, R2, 20 - glob_match.ps:13
+290 - 01a40000 - add R13, R4, R0 - glob_match.ps:13
+291 - 1dcb0000 - slt R14, R11, R0 - glob_match.ps:13
+292 - c5c00002 - bne R14, R0, index_trap28 - glob_match.ps:13
+293 - 1ded5800 - slt R15, R13, R11 - glob_match.ps:13
+294 - c1e00001 - beq R15, R0, index_ok27 - glob_match.ps:13
+index_trap28:
+295 - f8000004 - trap 4 - glob_match.ps:13
+index_ok27:
+296 - 01a95800 - add R13, R9, R11 - glob_match.ps:13
+297 - 558d0000 - lbu R12, 0(R13) - glob_match.ps:13
+298 - 4d23fff4 - lw R9, -12(R3) - glob_match.ps:13
+299 - 4d63ffec - lw R11, -20(R3) - glob_match.ps:13
+300 - 00890000 - add R4, R9, R0 - glob_match.ps:13
+301 - 4042ffe8 - addi R2, R2, -24 - glob_match.ps:13
+302 - 81220000 - sw R9, 0(R2) - glob_match.ps:13
+303 - 81420004 - sw R10, 4(R2) - glob_match.ps:13
+304 - 81620008 - sw R11, 8(R2) - glob_match.ps:13
+305 - 8182000c - sw R12, 12(R2) - glob_match.ps:13
+306 - 81a20010 - sw R13, 16(R2) - glob_match.ps:13
+307 - 81c20014 - sw R14, 20(R2) - glob_match.ps:13
+308 - d4000070 - jal rt_len_str - glob_match.ps:13
+309 - 4d220000 - lw R9, 0(R2) - glob_match.ps:13
+310 - 4d420004 - lw R10, 4(R2) - glob_match.ps:13
+311 - 4d620008 - lw R11, 8(R2) - glob_match.ps:13
+312 - 4d82000c - lw R12, 12(R2) - glob_match.ps:13
+313 - 4da20010 - lw R13, 16(R2) - glob_match.ps:13
+314 - 4dc20014 - lw R14, 20(R2) - glob_match.ps:13
+315 - 40420018 - addi R2, R2, 24 - glob_match.ps:13
+316 - 01c40000 - add R14, R4, R0 - glob_match.ps:13
+317 - 1deb0000 - slt R15, R11, R0 - glob_match.ps:13
+318 - c5e00002 - bne R15, R0, index_trap30 - glob_match.ps:13
+319 - 1e0e5800 - slt R16, R14, R11 - glob_match.ps:13
+320 - c2000001 - beq R16, R0, index_ok29 - glob_match.ps:13
+index_trap30:
+321 - f8000004 - trap 4 - glob_match.ps:13
+index_ok29:
+322 - 01c95800 - add R14, R9, R11 - glob_match.ps:13
+323 - 55ae0000 - lbu R13, 0(R14) - glob_match.ps:13
+324 - 212c6800 - seq R9, R12, R13 - glob_match.ps:13
+325 - 196a4800 - or R11, R10, R9 - glob_match.ps:13
+326 - c160001a - beq R11, R0, else31 - glob_match.ps:13
+327 - 4d23fff8 - lw R9, -8(R3) - glob_match.ps:14
+328 - 4d43fff4 - lw R10, -12(R3) - glob_match.ps:14
+329 - 4d63fff0 - lw R11, -16(R3) - glob_match.ps:14
+330 - 41800001 - addi R12, R0, 1 - glob_match.ps:14
+331 - 01ab6000 - add R13, R11, R12 - glob_match.ps:14
+332 - 4d63ffec - lw R11, -20(R3) - glob_match.ps:14
+333 - 41800001 - addi R12, R0, 1 - glob_match.ps:14
+334 - 01cb6000 - add R14, R11, R12 - glob_match.ps:14
+335 - 4042fff0 - addi R2, R2, -16 - glob_match.ps:14
+336 - 81220000 - sw R9, 0(R2) - glob_match.ps:14
+337 - 81420004 - sw R10, 4(R2) - glob_match.ps:14
+338 - 81a20008 - sw R13, 8(R2) - glob_match.ps:14
+339 - 81c2000c - sw R14, 12(R2) - glob_match.ps:14
+340 - 00890000 - add R4, R9, R0 - glob_match.ps:14
+341 - 00aa0000 - add R5, R10, R0 - glob_match.ps:14
+342 - 00cd0000 - add R6, R13, R0 - glob_match.ps:14
+343 - 00ee0000 - add R7, R14, R0 - glob_match.ps:14
+344 - d7fffee1 - jal func_match - glob_match.ps:14
+345 - 4d220000 - lw R9, 0(R2) - glob_match.ps:14
+346 - 4d420004 - lw R10, 4(R2) - glob_match.ps:14
+347 - 4da20008 - lw R13, 8(R2) - glob_match.ps:14
+348 - 4dc2000c - lw R14, 12(R2) - glob_match.ps:14
+349 - 40420010 - addi R2, R2, 16 - glob_match.ps:14
+350 - 01240000 - add R9, R4, R0 - glob_match.ps:14
+351 - 8123ffe8 - sw R9, -24(R3) - glob_match.ps:14
+352 - d0000000 - jmp endif32 - glob_match.ps:13
+else31:
+endif32:
+353 - d0000000 - jmp endif24 - glob_match.ps:4
+else23:
+endif24:
+endif14:
+endif8:
+354 - 4d23ffe8 - lw R9, -24(R3) - glob_match.ps:18
+355 - 00890000 - add R4, R9, R0 - glob_match.ps:18
+356 - d0000000 - jmp return_match4 - glob_match.ps:18
+return_match4:
+357 - 4c23fffc - lw R1, -4(R3) - gen
+358 - 4d230000 - lw R9, 0(R3) - gen
+359 - 40430004 - addi R2, R3, 4 - gen
+360 - 00690000 - add R3, R9, R0 - gen
+361 - 58010000 - jr R1 - gen
+rt_print_int:
+362 - 4042fff8 - addi R2, R2, -8 - rt:rt_print_int
+363 - 80620004 - sw R3, 4(R2) - rt:rt_print_int
+364 - 80220000 - sw R1, 0(R2) - rt:rt_print_int
+365 - 40620004 - addi R3, R2, 4 - rt:rt_print_int
+366 - 01240000 - add R9, R4, R0 - rt:rt_print_int
+367 - 41600000 - addi R11, R0, 0 - rt:rt_print_int
+368 - 4180000a - addi R12, R0, 10 - rt:rt_print_int
+369 - 1d490000 - slt R10, R9, R0 - rt:rt_print_int
+370 - c140000f - beq R10, R0, pi_nonneg33 - rt:rt_print_int
+371 - 4140002d - addi R10, R0, 45 - rt:rt_print_int
+372 - 89400001 - out R10, 1 - rt:rt_print_int
+373 - 41c00014 - addi R14, R0, 20 - rt:rt_print_int
+374 - 4dce0000 - lw R14, 0(R14) - rt:rt_print_int
+375 - 21e97000 - seq R15, R9, R14 - rt:rt_print_int
+376 - c1e00008 - beq R15, R0, pi_notintmin37 - rt:rt_print_int
+377 - 41400018 - addi R10, R0, 24 - rt:rt_print_int
+378 - 01ca0000 - add R14, R10, R0 - rt:rt_print_int
+pi_min_loop38:
+379 - 55ee0000 - lbu R15, 0(R14) - rt:rt_print_int
+380 - c1e00003 - beq R15, R0, pi_min_done39 - rt:rt_print_int
+381 - 89e00001 - out R15, 1 - rt:rt_print_int
+382 - 41ce0001 - addi R14, R14, 1 - rt:rt_print_int
+383 - d3fffffb - jmp pi_min_loop38 - rt:rt_print_int
+pi_min_done39:
+384 - d0000011 - jmp pi_done35 - rt:rt_print_int
+pi_notintmin37:
+385 - 05204800 - sub R9, R0, R9 - rt:rt_print_int
+pi_nonneg33:
+386 - c5200003 - bne R9, R0, pi_div34 - rt:rt_print_int
+pi_zero36:
+387 - 41400030 - addi R10, R0, 48 - rt:rt_print_int
+388 - 89400001 - out R10, 1 - rt:rt_print_int
+389 - d000000c - jmp pi_done35 - rt:rt_print_int
+pi_div34:
+390 - 11a96000 - mod R13, R9, R12 - rt:rt_print_int
+391 - 4042fffc - addi R2, R2, -4 - rt:rt_print_int
+392 - 81a20000 - sw R13, 0(R2) - rt:rt_print_int
+393 - 416b0001 - addi R11, R11, 1 - rt:rt_print_int
+394 - 0d296000 - div R9, R9, R12 - rt:rt_print_int
+395 - c520fffa - bne R9, R0, pi_div34 - rt:rt_print_int
+pi_out40:
+396 - 4da20000 - lw R13, 0(R2) - rt:rt_print_int
+397 - 40420004 - addi R2, R2, 4 - rt:rt_print_int
+398 - 41ad0030 - addi R13, R13, 48 - rt:rt_print_int
+399 - 89a00001 - out R13, 1 - rt:rt_print_int
+400 - 416bffff - addi R11, R11, -1 - rt:rt_print_int
+401 - c560fffa - bne R11, R0, pi_out40 - rt:rt_print_int
+pi_done35:
+402 - 00800000 - add R4, R0, R0 - rt:rt_print_int
+403 - 4c23fffc - lw R1, -4(R3) - rt:rt_print_int
+404 - 4d230000 - lw R9, 0(R3) - rt:rt_print_int
+405 - 40430004 - addi R2, R3, 4 - rt:rt_print_int
+406 - 00690000 - add R3, R9, R0 - rt:rt_print_int
+407 - 58010000 - jr R1 - rt:rt_print_int
+rt_println_int:
+408 - 4042fff8 - addi R2, R2, -8 - rt:rt_println_int
+409 - 80620004 - sw R3, 4(R2) - rt:rt_println_int
+410 - 80220000 - sw R1, 0(R2) - rt:rt_println_int
+411 - 40620004 - addi R3, R2, 4 - rt:rt_println_int
+412 - d7ffffcd - jal rt_print_int - rt:rt_println_int
+413 - 4120000a - addi R9, R0, 10 - rt:rt_println_int
+414 - 89200001 - out R9, 1 - rt:rt_println_int
+415 - 00800000 - add R4, R0, R0 - rt:rt_println_int
+416 - 4c23fffc - lw R1, -4(R3) - rt:rt_println_int
+417 - 4d230000 - lw R9, 0(R3) - rt:rt_println_int
+418 - 40430004 - addi R2, R3, 4 - rt:rt_println_int
+419 - 00690000 - add R3, R9, R0 - rt:rt_println_int
+420 - 58010000 - jr R1 - rt:rt_println_int
+rt_len_str:
+421 - 4042fff8 - addi R2, R2, -8 - rt:rt_len_str
+422 - 80620004 - sw R3, 4(R2) - rt:rt_len_str
+423 - 80220000 - sw R1, 0(R2) - rt:rt_len_str
+424 - 40620004 - addi R3, R2, 4 - rt:rt_len_str
+425 - 01240000 - add R9, R4, R0 - rt:rt_len_str
+426 - 41600000 - addi R11, R0, 0 - rt:rt_len_str
+len_loop41:
+427 - 55490000 - lbu R10, 0(R9) - rt:rt_len_str
+428 - c1400003 - beq R10, R0, len_done42 - rt:rt_len_str
+429 - 416b0001 - addi R11, R11, 1 - rt:rt_len_str
+430 - 41290001 - addi R9, R9, 1 - rt:rt_len_str
+431 - d3fffffb - jmp len_loop41 - rt:rt_len_str
+len_done42:
+432 - 008b0000 - add R4, R11, R0 - rt:rt_len_str
+433 - 4c23fffc - lw R1, -4(R3) - rt:rt_len_str
+434 - 4d230000 - lw R9, 0(R3) - rt:rt_len_str
+435 - 40430004 - addi R2, R3, 4 - rt:rt_len_str
+436 - 00690000 - add R3, R9, R0 - rt:rt_len_str
+437 - 58010000 - jr R1 - rt:rt_len_str
+rt_input:
+438 - 4042fff8 - addi R2, R2, -8 - rt:rt_input
+439 - 80620004 - sw R3, 4(R2) - rt:rt_input
+440 - 80220000 - sw R1, 0(R2) - rt:rt_input
+441 - 40620004 - addi R3, R2, 4 - rt:rt_input
+442 - 41200400 - addi R9, R0, 1024 - rt:rt_input
+443 - 00880000 - add R4, R8, R0 - rt:rt_input
+444 - 01084800 - add R8, R8, R9 - rt:rt_input
+445 - 1d624000 - slt R11, R2, R8 - rt:rt_input
+446 - c1600001 - beq R11, R0, in_mem_ok46 - rt:rt_input
+447 - f8000003 - trap 3 - rt:rt_input
+in_mem_ok46:
+448 - 01440000 - add R10, R4, R0 - rt:rt_input
+449 - 41800000 - addi R12, R0, 0 - rt:rt_input
+450 - 41a003ff - addi R13, R0, 1023 - rt:rt_input
+in_loop43:
+451 - 5d600000 - in R11, 0 - rt:rt_input
+452 - 41c0000a - addi R14, R0, 10 - rt:rt_input
+453 - 21cb7000 - seq R14, R11, R14 - rt:rt_input
+454 - c5c0000a - bne R14, R0, in_done44 - rt:rt_input
+455 - 41c0000d - addi R14, R0, 13 - rt:rt_input
+456 - 21cb7000 - seq R14, R11, R14 - rt:rt_input
+457 - c5c00007 - bne R14, R0, in_done44 - rt:rt_input
+458 - 1dcc6800 - slt R14, R12, R13 - rt:rt_input
+459 - c1c00004 - beq R14, R0, in_long45 - rt:rt_input
+460 - 856a0000 - sb R11, 0(R10) - rt:rt_input
+461 - 414a0001 - addi R10, R10, 1 - rt:rt_input
+462 - 418c0001 - addi R12, R12, 1 - rt:rt_input
+463 - d3fffff3 - jmp in_loop43 - rt:rt_input
+in_long45:
+464 - f8000008 - trap 8 - rt:rt_input
+in_done44:
+465 - 840a0000 - sb R0, 0(R10) - rt:rt_input
+466 - 4c23fffc - lw R1, -4(R3) - rt:rt_input
+467 - 4d230000 - lw R9, 0(R3) - rt:rt_input
+468 - 40430004 - addi R2, R3, 4 - rt:rt_input
+469 - 00690000 - add R3, R9, R0 - rt:rt_input
+470 - 58010000 - jr R1 - rt:rt_input

@@ -1,0 +1,1202 @@
+static 264
+00000000 74727565 00000000 66616c73 65000000 00000080 32313437 34383336
+34380000 36342d62 69742061 72697468 6d657469 63206578 616d706c 650a0000
+33322d62 69742072 616e6765 3a202d32 5f313437 5f343833 5f363438 20746f20
+325f3134 375f3438 335f3634 37000000 36342d62 69742072 616e6765 3a202d39
+5f323233 5f333732 5f303336 5f383534 5f373735 5f383038 20746f20 395f3232
+335f3337 325f3033 365f3835 345f3737 355f3830 37000000 456e7465 72204120
+28686967 68207468 656e206c 6f77293a 00000000 456e7465 72204220 28686967
+68207468 656e206c 6f77293a 00000000 53756d3a 20000000 44696666 3a200000
+20000000 cccccc0c
+---
+0 - 41000108 - addi R8, R0, 264 - gen
+1 - d4000241 - jal func_main - gen
+2 - fc000000 - halt - gen
+func_print64:
+3 - 4042fff8 - addi R2, R2, -8 - gen
+4 - 80620004 - sw R3, 4(R2) - gen
+5 - 80220000 - sw R1, 0(R2) - gen
+6 - 40620004 - addi R3, R2, 4 - gen
+7 - 4042fff8 - addi R2, R2, -8 - gen
+8 - 8083fff8 - sw R4, -8(R3) - gen
+9 - 80a3fff4 - sw R5, -12(R3) - gen
+10 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:11
+11 - 4d43fff4 - lw R10, -12(R3) - double_precision.ps:11
+12 - 41600000 - addi R11, R0, 0 - double_precision.ps:11
+13 - 4daa0000 - lw R13, 0(R10) - double_precision.ps:11
+14 - 1dcb0000 - slt R14, R11, R0 - double_precision.ps:11
+15 - c5c00002 - bne R14, R0, index_trap3 - double_precision.ps:11
+16 - 1deb6800 - slt R15, R11, R13 - double_precision.ps:11
+17 - c5e00001 - bne R15, R0, index_ok2 - double_precision.ps:11
+index_trap3:
+18 - f8000004 - trap 4 - double_precision.ps:11
+index_ok2:
+19 - 41a00004 - addi R13, R0, 4 - double_precision.ps:11
+20 - 09ad5800 - mul R13, R13, R11 - double_precision.ps:11
+21 - 01ca6800 - add R14, R10, R13 - double_precision.ps:11
+22 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:11
+23 - 00806000 - add R4, R0, R12 - double_precision.ps:11
+24 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:11
+25 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+26 - 81420004 - sw R10, 4(R2) - double_precision.ps:11
+27 - 81820008 - sw R12, 8(R2) - double_precision.ps:11
+28 - d4000395 - jal rt_int_to_str - double_precision.ps:11
+29 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+30 - 4d420004 - lw R10, 4(R2) - double_precision.ps:11
+31 - 4d820008 - lw R12, 8(R2) - double_precision.ps:11
+32 - 4042000c - addi R2, R2, 12 - double_precision.ps:11
+33 - 01602000 - add R11, R0, R4 - double_precision.ps:11
+34 - 00804800 - add R4, R0, R9 - double_precision.ps:11
+35 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:11
+36 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+37 - 81420004 - sw R10, 4(R2) - double_precision.ps:11
+38 - 81620008 - sw R11, 8(R2) - double_precision.ps:11
+39 - 00a05800 - add R5, R0, R11 - double_precision.ps:11
+40 - d4000353 - jal rt_concat - double_precision.ps:11
+41 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+42 - 4d420004 - lw R10, 4(R2) - double_precision.ps:11
+43 - 4d620008 - lw R11, 8(R2) - double_precision.ps:11
+44 - 4042000c - addi R2, R2, 12 - double_precision.ps:11
+45 - 01402000 - add R10, R0, R4 - double_precision.ps:11
+46 - 41200100 - addi R9, R0, 256 - double_precision.ps:11
+47 - 00805000 - add R4, R0, R10 - double_precision.ps:11
+48 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:11
+49 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+50 - 81420004 - sw R10, 4(R2) - double_precision.ps:11
+51 - 81620008 - sw R11, 8(R2) - double_precision.ps:11
+52 - 00a04800 - add R5, R0, R9 - double_precision.ps:11
+53 - d4000346 - jal rt_concat - double_precision.ps:11
+54 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+55 - 4d420004 - lw R10, 4(R2) - double_precision.ps:11
+56 - 4d620008 - lw R11, 8(R2) - double_precision.ps:11
+57 - 4042000c - addi R2, R2, 12 - double_precision.ps:11
+58 - 01602000 - add R11, R0, R4 - double_precision.ps:11
+59 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:11
+60 - 41400001 - addi R10, R0, 1 - double_precision.ps:11
+61 - 4da90000 - lw R13, 0(R9) - double_precision.ps:11
+62 - 1dca0000 - slt R14, R10, R0 - double_precision.ps:11
+63 - c5c00002 - bne R14, R0, index_trap5 - double_precision.ps:11
+64 - 1dea6800 - slt R15, R10, R13 - double_precision.ps:11
+65 - c5e00001 - bne R15, R0, index_ok4 - double_precision.ps:11
+index_trap5:
+66 - f8000004 - trap 4 - double_precision.ps:11
+index_ok4:
+67 - 41a00004 - addi R13, R0, 4 - double_precision.ps:11
+68 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:11
+69 - 01c96800 - add R14, R9, R13 - double_precision.ps:11
+70 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:11
+71 - 00806000 - add R4, R0, R12 - double_precision.ps:11
+72 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:11
+73 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+74 - 81620004 - sw R11, 4(R2) - double_precision.ps:11
+75 - 81820008 - sw R12, 8(R2) - double_precision.ps:11
+76 - d4000365 - jal rt_int_to_str - double_precision.ps:11
+77 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+78 - 4d620004 - lw R11, 4(R2) - double_precision.ps:11
+79 - 4d820008 - lw R12, 8(R2) - double_precision.ps:11
+80 - 4042000c - addi R2, R2, 12 - double_precision.ps:11
+81 - 01402000 - add R10, R0, R4 - double_precision.ps:11
+82 - 00805800 - add R4, R0, R11 - double_precision.ps:11
+83 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:11
+84 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+85 - 81420004 - sw R10, 4(R2) - double_precision.ps:11
+86 - 81620008 - sw R11, 8(R2) - double_precision.ps:11
+87 - 00a05000 - add R5, R0, R10 - double_precision.ps:11
+88 - d4000323 - jal rt_concat - double_precision.ps:11
+89 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+90 - 4d420004 - lw R10, 4(R2) - double_precision.ps:11
+91 - 4d620008 - lw R11, 8(R2) - double_precision.ps:11
+92 - 4042000c - addi R2, R2, 12 - double_precision.ps:11
+93 - 01202000 - add R9, R0, R4 - double_precision.ps:11
+94 - 00890000 - add R4, R9, R0 - double_precision.ps:11
+95 - 4042fffc - addi R2, R2, -4 - double_precision.ps:11
+96 - 81220000 - sw R9, 0(R2) - double_precision.ps:11
+97 - d40002cf - jal rt_println_str - double_precision.ps:11
+98 - 4d220000 - lw R9, 0(R2) - double_precision.ps:11
+99 - 40420004 - addi R2, R2, 4 - double_precision.ps:11
+100 - 01200000 - add R9, R0, R0 - double_precision.ps:11
+101 - 00800000 - add R4, R0, R0 - gen
+return_print641:
+102 - 4c23fffc - lw R1, -4(R3) - gen
+103 - 4d230000 - lw R9, 0(R3) - gen
+104 - 40430004 - addi R2, R3, 4 - gen
+105 - 00690000 - add R3, R9, R0 - gen
+106 - 58010000 - jr R1 - gen
+func_add64:
+107 - 4042fff8 - addi R2, R2, -8 - gen
+108 - 80620004 - sw R3, 4(R2) - gen
+109 - 80220000 - sw R1, 0(R2) - gen
+110 - 40620004 - addi R3, R2, 4 - gen
+111 - 4042fff0 - addi R2, R2, -16 - gen
+112 - 8083fff8 - sw R4, -8(R3) - gen
+113 - 80a3fff4 - sw R5, -12(R3) - gen
+114 - 41200002 - addi R9, R0, 2 - double_precision.ps:15
+115 - 01480000 - add R10, R8, R0 - double_precision.ps:15
+116 - 1d890000 - slt R12, R9, R0 - double_precision.ps:15
+117 - c1800001 - beq R12, R0, new_ok7 - double_precision.ps:15
+118 - f800000a - trap 10 - double_precision.ps:15
+new_ok7:
+119 - 45a00003 - lui R13, 3 - double_precision.ps:15
+120 - 49adffff - ori R13, 65535 - double_precision.ps:15
+121 - 1d6d4800 - slt R11, R13, R9 - double_precision.ps:15
+122 - c5600007 - bne R11, R0, new_too_large8 - double_precision.ps:15
+123 - 41600004 - addi R11, R0, 4 - double_precision.ps:15
+124 - 096b4800 - mul R11, R11, R9 - double_precision.ps:15
+125 - 416b0004 - addi R11, R11, 4 - double_precision.ps:15
+126 - 01085800 - add R8, R8, R11 - double_precision.ps:15
+127 - 1d685000 - slt R11, R8, R10 - double_precision.ps:15
+128 - c5600002 - bne R11, R0, new_wrapped9 - double_precision.ps:15
+129 - d0000002 - jmp new_allocation_ok10 - double_precision.ps:15
+new_too_large8:
+130 - f8000003 - trap 3 - double_precision.ps:15
+new_wrapped9:
+131 - f8000003 - trap 3 - double_precision.ps:15
+new_allocation_ok10:
+132 - 1dc24000 - slt R14, R2, R8 - double_precision.ps:15
+133 - c1c00001 - beq R14, R0, heap_safe11 - double_precision.ps:15
+134 - f8000003 - trap 3 - double_precision.ps:15
+heap_safe11:
+135 - 812a0000 - sw R9, 0(R10) - double_precision.ps:15
+136 - 41e00000 - addi R15, R0, 0 - double_precision.ps:15
+137 - 420a0004 - addi R16, R10, 4 - double_precision.ps:15
+new_zero_loop12:
+138 - 1d6f4800 - slt R11, R15, R9 - double_precision.ps:15
+139 - c1600004 - beq R11, R0, new_zero_done13 - double_precision.ps:15
+140 - 80100000 - sw R0, 0(R16) - double_precision.ps:15
+141 - 42100004 - addi R16, R16, 4 - double_precision.ps:15
+142 - 41ef0001 - addi R15, R15, 1 - double_precision.ps:15
+143 - d3fffffa - jmp new_zero_loop12 - double_precision.ps:15
+new_zero_done13:
+144 - 8143fff0 - sw R10, -16(R3) - double_precision.ps:15
+145 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:16
+146 - 41400001 - addi R10, R0, 1 - double_precision.ps:16
+147 - 4d890000 - lw R12, 0(R9) - double_precision.ps:16
+148 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:16
+149 - c5a00002 - bne R13, R0, index_trap15 - double_precision.ps:16
+150 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:16
+151 - c5c00001 - bne R14, R0, index_ok14 - double_precision.ps:16
+index_trap15:
+152 - f8000004 - trap 4 - double_precision.ps:16
+index_ok14:
+153 - 41800004 - addi R12, R0, 4 - double_precision.ps:16
+154 - 098c5000 - mul R12, R12, R10 - double_precision.ps:16
+155 - 01a96000 - add R13, R9, R12 - double_precision.ps:16
+156 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:16
+157 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:16
+158 - 41400001 - addi R10, R0, 1 - double_precision.ps:16
+159 - 4da90000 - lw R13, 0(R9) - double_precision.ps:16
+160 - 1dca0000 - slt R14, R10, R0 - double_precision.ps:16
+161 - c5c00002 - bne R14, R0, index_trap17 - double_precision.ps:16
+162 - 1dea6800 - slt R15, R10, R13 - double_precision.ps:16
+163 - c5e00001 - bne R15, R0, index_ok16 - double_precision.ps:16
+index_trap17:
+164 - f8000004 - trap 4 - double_precision.ps:16
+index_ok16:
+165 - 41a00004 - addi R13, R0, 4 - double_precision.ps:16
+166 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:16
+167 - 01c96800 - add R14, R9, R13 - double_precision.ps:16
+168 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:16
+169 - 012b6000 - add R9, R11, R12 - double_precision.ps:16
+170 - 41400001 - addi R10, R0, 1 - double_precision.ps:16
+171 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:16
+172 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:16
+173 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:16
+174 - c5a00002 - bne R13, R0, index_trap19 - double_precision.ps:16
+175 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:16
+176 - c5c00001 - bne R14, R0, index_ok18 - double_precision.ps:16
+index_trap19:
+177 - f8000004 - trap 4 - double_precision.ps:16
+index_ok18:
+178 - 41a00004 - addi R13, R0, 4 - double_precision.ps:16
+179 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:16
+180 - 01ab6800 - add R13, R11, R13 - double_precision.ps:16
+181 - 812d0004 - sw R9, 4(R13) - double_precision.ps:16
+182 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:17
+183 - 41400000 - addi R10, R0, 0 - double_precision.ps:17
+184 - 4d890000 - lw R12, 0(R9) - double_precision.ps:17
+185 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:17
+186 - c5a00002 - bne R13, R0, index_trap21 - double_precision.ps:17
+187 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:17
+188 - c5c00001 - bne R14, R0, index_ok20 - double_precision.ps:17
+index_trap21:
+189 - f8000004 - trap 4 - double_precision.ps:17
+index_ok20:
+190 - 41800004 - addi R12, R0, 4 - double_precision.ps:17
+191 - 098c5000 - mul R12, R12, R10 - double_precision.ps:17
+192 - 01a96000 - add R13, R9, R12 - double_precision.ps:17
+193 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:17
+194 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:17
+195 - 41400000 - addi R10, R0, 0 - double_precision.ps:17
+196 - 4da90000 - lw R13, 0(R9) - double_precision.ps:17
+197 - 1dca0000 - slt R14, R10, R0 - double_precision.ps:17
+198 - c5c00002 - bne R14, R0, index_trap23 - double_precision.ps:17
+199 - 1dea6800 - slt R15, R10, R13 - double_precision.ps:17
+200 - c5e00001 - bne R15, R0, index_ok22 - double_precision.ps:17
+index_trap23:
+201 - f8000004 - trap 4 - double_precision.ps:17
+index_ok22:
+202 - 41a00004 - addi R13, R0, 4 - double_precision.ps:17
+203 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:17
+204 - 01c96800 - add R14, R9, R13 - double_precision.ps:17
+205 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:17
+206 - 012b6000 - add R9, R11, R12 - double_precision.ps:17
+207 - 41400000 - addi R10, R0, 0 - double_precision.ps:17
+208 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:17
+209 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:17
+210 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:17
+211 - c5a00002 - bne R13, R0, index_trap25 - double_precision.ps:17
+212 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:17
+213 - c5c00001 - bne R14, R0, index_ok24 - double_precision.ps:17
+index_trap25:
+214 - f8000004 - trap 4 - double_precision.ps:17
+index_ok24:
+215 - 41a00004 - addi R13, R0, 4 - double_precision.ps:17
+216 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:17
+217 - 01ab6800 - add R13, R11, R13 - double_precision.ps:17
+218 - 812d0004 - sw R9, 4(R13) - double_precision.ps:17
+219 - 41200000 - addi R9, R0, 0 - double_precision.ps:19
+220 - 8123ffec - sw R9, -20(R3) - double_precision.ps:19
+221 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:20
+222 - 41400001 - addi R10, R0, 1 - double_precision.ps:20
+223 - 4d890000 - lw R12, 0(R9) - double_precision.ps:20
+224 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:20
+225 - c5a00002 - bne R13, R0, index_trap27 - double_precision.ps:20
+226 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:20
+227 - c5c00001 - bne R14, R0, index_ok26 - double_precision.ps:20
+index_trap27:
+228 - f8000004 - trap 4 - double_precision.ps:20
+index_ok26:
+229 - 41800004 - addi R12, R0, 4 - double_precision.ps:20
+230 - 098c5000 - mul R12, R12, R10 - double_precision.ps:20
+231 - 01a96000 - add R13, R9, R12 - double_precision.ps:20
+232 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:20
+233 - 41200000 - addi R9, R0, 0 - double_precision.ps:20
+234 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:20
+235 - c1400024 - beq R10, R0, else28 - double_precision.ps:20
+236 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:21
+237 - 41400001 - addi R10, R0, 1 - double_precision.ps:21
+238 - 4d890000 - lw R12, 0(R9) - double_precision.ps:21
+239 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:21
+240 - c5a00002 - bne R13, R0, index_trap31 - double_precision.ps:21
+241 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:21
+242 - c5c00001 - bne R14, R0, index_ok30 - double_precision.ps:21
+index_trap31:
+243 - f8000004 - trap 4 - double_precision.ps:21
+index_ok30:
+244 - 41800004 - addi R12, R0, 4 - double_precision.ps:21
+245 - 098c5000 - mul R12, R12, R10 - double_precision.ps:21
+246 - 01a96000 - add R13, R9, R12 - double_precision.ps:21
+247 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:21
+248 - 41200000 - addi R9, R0, 0 - double_precision.ps:21
+249 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:21
+250 - 4d23fff0 - lw R9, -16(R3) - double_precision.ps:21
+251 - 41600001 - addi R11, R0, 1 - double_precision.ps:21
+252 - 4da90000 - lw R13, 0(R9) - double_precision.ps:21
+253 - 1dcb0000 - slt R14, R11, R0 - double_precision.ps:21
+254 - c5c00002 - bne R14, R0, index_trap33 - double_precision.ps:21
+255 - 1deb6800 - slt R15, R11, R13 - double_precision.ps:21
+256 - c5e00001 - bne R15, R0, index_ok32 - double_precision.ps:21
+index_trap33:
+257 - f8000004 - trap 4 - double_precision.ps:21
+index_ok32:
+258 - 41a00004 - addi R13, R0, 4 - double_precision.ps:21
+259 - 09ad5800 - mul R13, R13, R11 - double_precision.ps:21
+260 - 01c96800 - add R14, R9, R13 - double_precision.ps:21
+261 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:21
+262 - 41200000 - addi R9, R0, 0 - double_precision.ps:21
+263 - 1d6c4800 - slt R11, R12, R9 - double_precision.ps:21
+264 - 41a00001 - addi R13, R0, 1 - double_precision.ps:21
+265 - 056d5800 - sub R11, R13, R11 - double_precision.ps:21
+266 - 192a5800 - or R9, R10, R11 - double_precision.ps:21
+267 - c1200003 - beq R9, R0, else34 - double_precision.ps:21
+268 - 41200001 - addi R9, R0, 1 - double_precision.ps:21
+269 - 8123ffec - sw R9, -20(R3) - double_precision.ps:21
+270 - d0000000 - jmp endif35 - double_precision.ps:21
+else34:
+endif35:
+271 - d0000023 - jmp endif29 - double_precision.ps:20
+else28:
+272 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:20
+273 - 41400001 - addi R10, R0, 1 - double_precision.ps:20
+274 - 4d890000 - lw R12, 0(R9) - double_precision.ps:20
+275 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:20
+276 - c5a00002 - bne R13, R0, index_trap37 - double_precision.ps:20
+277 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:20
+278 - c5c00001 - bne R14, R0, index_ok36 - double_precision.ps:20
+index_trap37:
+279 - f8000004 - trap 4 - double_precision.ps:20
+index_ok36:
+280 - 41800004 - addi R12, R0, 4 - double_precision.ps:20
+281 - 098c5000 - mul R12, R12, R10 - double_precision.ps:20
+282 - 01a96000 - add R13, R9, R12 - double_precision.ps:20
+283 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:20
+284 - 41200000 - addi R9, R0, 0 - double_precision.ps:20
+285 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:20
+286 - 4d23fff0 - lw R9, -16(R3) - double_precision.ps:20
+287 - 41600001 - addi R11, R0, 1 - double_precision.ps:20
+288 - 4da90000 - lw R13, 0(R9) - double_precision.ps:20
+289 - 1dcb0000 - slt R14, R11, R0 - double_precision.ps:20
+290 - c5c00002 - bne R14, R0, index_trap39 - double_precision.ps:20
+291 - 1deb6800 - slt R15, R11, R13 - double_precision.ps:20
+292 - c5e00001 - bne R15, R0, index_ok38 - double_precision.ps:20
+index_trap39:
+293 - f8000004 - trap 4 - double_precision.ps:20
+index_ok38:
+294 - 41a00004 - addi R13, R0, 4 - double_precision.ps:20
+295 - 09ad5800 - mul R13, R13, R11 - double_precision.ps:20
+296 - 01c96800 - add R14, R9, R13 - double_precision.ps:20
+297 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:20
+298 - 41200000 - addi R9, R0, 0 - double_precision.ps:20
+299 - 1d6c4800 - slt R11, R12, R9 - double_precision.ps:20
+300 - 41a00001 - addi R13, R0, 1 - double_precision.ps:20
+301 - 056d5800 - sub R11, R13, R11 - double_precision.ps:20
+302 - 152a5800 - and R9, R10, R11 - double_precision.ps:20
+303 - c1200003 - beq R9, R0, else40 - double_precision.ps:20
+304 - 41200001 - addi R9, R0, 1 - double_precision.ps:23
+305 - 8123ffec - sw R9, -20(R3) - double_precision.ps:23
+306 - d0000000 - jmp endif41 - double_precision.ps:20
+else40:
+endif41:
+endif29:
+307 - 4d23ffec - lw R9, -20(R3) - double_precision.ps:26
+308 - c1200010 - beq R9, R0, else42 - double_precision.ps:26
+309 - 41200001 - addi R9, R0, 1 - double_precision.ps:26
+310 - 41400000 - addi R10, R0, 0 - double_precision.ps:26
+311 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:26
+312 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:26
+313 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:26
+314 - c5a00002 - bne R13, R0, index_trap45 - double_precision.ps:26
+315 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:26
+316 - c5c00001 - bne R14, R0, index_ok44 - double_precision.ps:26
+index_trap45:
+317 - f8000004 - trap 4 - double_precision.ps:26
+index_ok44:
+318 - 41a00004 - addi R13, R0, 4 - double_precision.ps:26
+319 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:26
+320 - 01ab6800 - add R13, R11, R13 - double_precision.ps:26
+321 - 4dcd0004 - lw R14, 4(R13) - double_precision.ps:26
+322 - 01ee4800 - add R15, R14, R9 - double_precision.ps:26
+323 - 81ed0004 - sw R15, 4(R13) - double_precision.ps:26
+324 - d0000000 - jmp endif43 - double_precision.ps:26
+else42:
+endif43:
+325 - 4d23fff0 - lw R9, -16(R3) - double_precision.ps:27
+326 - 00890000 - add R4, R9, R0 - double_precision.ps:27
+327 - d0000000 - jmp return_add646 - double_precision.ps:27
+return_add646:
+328 - 4c23fffc - lw R1, -4(R3) - gen
+329 - 4d230000 - lw R9, 0(R3) - gen
+330 - 40430004 - addi R2, R3, 4 - gen
+331 - 00690000 - add R3, R9, R0 - gen
+332 - 58010000 - jr R1 - gen
+func_sub64:
+333 - 4042fff8 - addi R2, R2, -8 - gen
+334 - 80620004 - sw R3, 4(R2) - gen
+335 - 80220000 - sw R1, 0(R2) - gen
+336 - 40620004 - addi R3, R2, 4 - gen
+337 - 4042fff0 - addi R2, R2, -16 - gen
+338 - 8083fff8 - sw R4, -8(R3) - gen
+339 - 80a3fff4 - sw R5, -12(R3) - gen
+340 - 41200002 - addi R9, R0, 2 - double_precision.ps:31
+341 - 01480000 - add R10, R8, R0 - double_precision.ps:31
+342 - 1d890000 - slt R12, R9, R0 - double_precision.ps:31
+343 - c1800001 - beq R12, R0, new_ok47 - double_precision.ps:31
+344 - f800000a - trap 10 - double_precision.ps:31
+new_ok47:
+345 - 45a00003 - lui R13, 3 - double_precision.ps:31
+346 - 49adffff - ori R13, 65535 - double_precision.ps:31
+347 - 1d6d4800 - slt R11, R13, R9 - double_precision.ps:31
+348 - c5600007 - bne R11, R0, new_too_large48 - double_precision.ps:31
+349 - 41600004 - addi R11, R0, 4 - double_precision.ps:31
+350 - 096b4800 - mul R11, R11, R9 - double_precision.ps:31
+351 - 416b0004 - addi R11, R11, 4 - double_precision.ps:31
+352 - 01085800 - add R8, R8, R11 - double_precision.ps:31
+353 - 1d685000 - slt R11, R8, R10 - double_precision.ps:31
+354 - c5600002 - bne R11, R0, new_wrapped49 - double_precision.ps:31
+355 - d0000002 - jmp new_allocation_ok50 - double_precision.ps:31
+new_too_large48:
+356 - f8000003 - trap 3 - double_precision.ps:31
+new_wrapped49:
+357 - f8000003 - trap 3 - double_precision.ps:31
+new_allocation_ok50:
+358 - 1dc24000 - slt R14, R2, R8 - double_precision.ps:31
+359 - c1c00001 - beq R14, R0, heap_safe51 - double_precision.ps:31
+360 - f8000003 - trap 3 - double_precision.ps:31
+heap_safe51:
+361 - 812a0000 - sw R9, 0(R10) - double_precision.ps:31
+362 - 41e00000 - addi R15, R0, 0 - double_precision.ps:31
+363 - 420a0004 - addi R16, R10, 4 - double_precision.ps:31
+new_zero_loop52:
+364 - 1d6f4800 - slt R11, R15, R9 - double_precision.ps:31
+365 - c1600004 - beq R11, R0, new_zero_done53 - double_precision.ps:31
+366 - 80100000 - sw R0, 0(R16) - double_precision.ps:31
+367 - 42100004 - addi R16, R16, 4 - double_precision.ps:31
+368 - 41ef0001 - addi R15, R15, 1 - double_precision.ps:31
+369 - d3fffffa - jmp new_zero_loop52 - double_precision.ps:31
+new_zero_done53:
+370 - 8143fff0 - sw R10, -16(R3) - double_precision.ps:31
+371 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:32
+372 - 41400001 - addi R10, R0, 1 - double_precision.ps:32
+373 - 4d890000 - lw R12, 0(R9) - double_precision.ps:32
+374 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:32
+375 - c5a00002 - bne R13, R0, index_trap55 - double_precision.ps:32
+376 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:32
+377 - c5c00001 - bne R14, R0, index_ok54 - double_precision.ps:32
+index_trap55:
+378 - f8000004 - trap 4 - double_precision.ps:32
+index_ok54:
+379 - 41800004 - addi R12, R0, 4 - double_precision.ps:32
+380 - 098c5000 - mul R12, R12, R10 - double_precision.ps:32
+381 - 01a96000 - add R13, R9, R12 - double_precision.ps:32
+382 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:32
+383 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:32
+384 - 41400001 - addi R10, R0, 1 - double_precision.ps:32
+385 - 4da90000 - lw R13, 0(R9) - double_precision.ps:32
+386 - 1dca0000 - slt R14, R10, R0 - double_precision.ps:32
+387 - c5c00002 - bne R14, R0, index_trap57 - double_precision.ps:32
+388 - 1dea6800 - slt R15, R10, R13 - double_precision.ps:32
+389 - c5e00001 - bne R15, R0, index_ok56 - double_precision.ps:32
+index_trap57:
+390 - f8000004 - trap 4 - double_precision.ps:32
+index_ok56:
+391 - 41a00004 - addi R13, R0, 4 - double_precision.ps:32
+392 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:32
+393 - 01c96800 - add R14, R9, R13 - double_precision.ps:32
+394 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:32
+395 - 052b6000 - sub R9, R11, R12 - double_precision.ps:32
+396 - 41400001 - addi R10, R0, 1 - double_precision.ps:32
+397 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:32
+398 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:32
+399 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:32
+400 - c5a00002 - bne R13, R0, index_trap59 - double_precision.ps:32
+401 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:32
+402 - c5c00001 - bne R14, R0, index_ok58 - double_precision.ps:32
+index_trap59:
+403 - f8000004 - trap 4 - double_precision.ps:32
+index_ok58:
+404 - 41a00004 - addi R13, R0, 4 - double_precision.ps:32
+405 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:32
+406 - 01ab6800 - add R13, R11, R13 - double_precision.ps:32
+407 - 812d0004 - sw R9, 4(R13) - double_precision.ps:32
+408 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:33
+409 - 41400000 - addi R10, R0, 0 - double_precision.ps:33
+410 - 4d890000 - lw R12, 0(R9) - double_precision.ps:33
+411 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:33
+412 - c5a00002 - bne R13, R0, index_trap61 - double_precision.ps:33
+413 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:33
+414 - c5c00001 - bne R14, R0, index_ok60 - double_precision.ps:33
+index_trap61:
+415 - f8000004 - trap 4 - double_precision.ps:33
+index_ok60:
+416 - 41800004 - addi R12, R0, 4 - double_precision.ps:33
+417 - 098c5000 - mul R12, R12, R10 - double_precision.ps:33
+418 - 01a96000 - add R13, R9, R12 - double_precision.ps:33
+419 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:33
+420 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:33
+421 - 41400000 - addi R10, R0, 0 - double_precision.ps:33
+422 - 4da90000 - lw R13, 0(R9) - double_precision.ps:33
+423 - 1dca0000 - slt R14, R10, R0 - double_precision.ps:33
+424 - c5c00002 - bne R14, R0, index_trap63 - double_precision.ps:33
+425 - 1dea6800 - slt R15, R10, R13 - double_precision.ps:33
+426 - c5e00001 - bne R15, R0, index_ok62 - double_precision.ps:33
+index_trap63:
+427 - f8000004 - trap 4 - double_precision.ps:33
+index_ok62:
+428 - 41a00004 - addi R13, R0, 4 - double_precision.ps:33
+429 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:33
+430 - 01c96800 - add R14, R9, R13 - double_precision.ps:33
+431 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:33
+432 - 052b6000 - sub R9, R11, R12 - double_precision.ps:33
+433 - 41400000 - addi R10, R0, 0 - double_precision.ps:33
+434 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:33
+435 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:33
+436 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:33
+437 - c5a00002 - bne R13, R0, index_trap65 - double_precision.ps:33
+438 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:33
+439 - c5c00001 - bne R14, R0, index_ok64 - double_precision.ps:33
+index_trap65:
+440 - f8000004 - trap 4 - double_precision.ps:33
+index_ok64:
+441 - 41a00004 - addi R13, R0, 4 - double_precision.ps:33
+442 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:33
+443 - 01ab6800 - add R13, R11, R13 - double_precision.ps:33
+444 - 812d0004 - sw R9, 4(R13) - double_precision.ps:33
+445 - 41200000 - addi R9, R0, 0 - double_precision.ps:35
+446 - 8123ffec - sw R9, -20(R3) - double_precision.ps:35
+447 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:36
+448 - 41400001 - addi R10, R0, 1 - double_precision.ps:36
+449 - 4d890000 - lw R12, 0(R9) - double_precision.ps:36
+450 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:36
+451 - c5a00002 - bne R13, R0, index_trap67 - double_precision.ps:36
+452 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:36
+453 - c5c00001 - bne R14, R0, index_ok66 - double_precision.ps:36
+index_trap67:
+454 - f8000004 - trap 4 - double_precision.ps:36
+index_ok66:
+455 - 41800004 - addi R12, R0, 4 - double_precision.ps:36
+456 - 098c5000 - mul R12, R12, R10 - double_precision.ps:36
+457 - 01a96000 - add R13, R9, R12 - double_precision.ps:36
+458 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:36
+459 - 41200000 - addi R9, R0, 0 - double_precision.ps:36
+460 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:36
+461 - 41800001 - addi R12, R0, 1 - double_precision.ps:36
+462 - 054c5000 - sub R10, R12, R10 - double_precision.ps:36
+463 - c140002d - beq R10, R0, else68 - double_precision.ps:36
+464 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:37
+465 - 41400001 - addi R10, R0, 1 - double_precision.ps:37
+466 - 4d890000 - lw R12, 0(R9) - double_precision.ps:37
+467 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:37
+468 - c5a00002 - bne R13, R0, index_trap71 - double_precision.ps:37
+469 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:37
+470 - c5c00001 - bne R14, R0, index_ok70 - double_precision.ps:37
+index_trap71:
+471 - f8000004 - trap 4 - double_precision.ps:37
+index_ok70:
+472 - 41800004 - addi R12, R0, 4 - double_precision.ps:37
+473 - 098c5000 - mul R12, R12, R10 - double_precision.ps:37
+474 - 01a96000 - add R13, R9, R12 - double_precision.ps:37
+475 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:37
+476 - 41200000 - addi R9, R0, 0 - double_precision.ps:37
+477 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:37
+478 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:37
+479 - 41600001 - addi R11, R0, 1 - double_precision.ps:37
+480 - 4da90000 - lw R13, 0(R9) - double_precision.ps:37
+481 - 1dcb0000 - slt R14, R11, R0 - double_precision.ps:37
+482 - c5c00002 - bne R14, R0, index_trap73 - double_precision.ps:37
+483 - 1deb6800 - slt R15, R11, R13 - double_precision.ps:37
+484 - c5e00001 - bne R15, R0, index_ok72 - double_precision.ps:37
+index_trap73:
+485 - f8000004 - trap 4 - double_precision.ps:37
+index_ok72:
+486 - 41a00004 - addi R13, R0, 4 - double_precision.ps:37
+487 - 09ad5800 - mul R13, R13, R11 - double_precision.ps:37
+488 - 01c96800 - add R14, R9, R13 - double_precision.ps:37
+489 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:37
+490 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:37
+491 - 41600001 - addi R11, R0, 1 - double_precision.ps:37
+492 - 4dc90000 - lw R14, 0(R9) - double_precision.ps:37
+493 - 1deb0000 - slt R15, R11, R0 - double_precision.ps:37
+494 - c5e00002 - bne R15, R0, index_trap75 - double_precision.ps:37
+495 - 1e0b7000 - slt R16, R11, R14 - double_precision.ps:37
+496 - c6000001 - bne R16, R0, index_ok74 - double_precision.ps:37
+index_trap75:
+497 - f8000004 - trap 4 - double_precision.ps:37
+index_ok74:
+498 - 41c00004 - addi R14, R0, 4 - double_precision.ps:37
+499 - 09ce5800 - mul R14, R14, R11 - double_precision.ps:37
+500 - 01e97000 - add R15, R9, R14 - double_precision.ps:37
+501 - 4daf0004 - lw R13, 4(R15) - double_precision.ps:37
+502 - 1d2c6800 - slt R9, R12, R13 - double_precision.ps:37
+503 - 196a4800 - or R11, R10, R9 - double_precision.ps:37
+504 - c1600003 - beq R11, R0, else76 - double_precision.ps:37
+505 - 41200001 - addi R9, R0, 1 - double_precision.ps:37
+506 - 8123ffec - sw R9, -20(R3) - double_precision.ps:37
+507 - d0000000 - jmp endif77 - double_precision.ps:37
+else76:
+endif77:
+508 - d000002c - jmp endif69 - double_precision.ps:36
+else68:
+509 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:36
+510 - 41400001 - addi R10, R0, 1 - double_precision.ps:36
+511 - 4d890000 - lw R12, 0(R9) - double_precision.ps:36
+512 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:36
+513 - c5a00002 - bne R13, R0, index_trap79 - double_precision.ps:36
+514 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:36
+515 - c5c00001 - bne R14, R0, index_ok78 - double_precision.ps:36
+index_trap79:
+516 - f8000004 - trap 4 - double_precision.ps:36
+index_ok78:
+517 - 41800004 - addi R12, R0, 4 - double_precision.ps:36
+518 - 098c5000 - mul R12, R12, R10 - double_precision.ps:36
+519 - 01a96000 - add R13, R9, R12 - double_precision.ps:36
+520 - 4d6d0004 - lw R11, 4(R13) - double_precision.ps:36
+521 - 41200000 - addi R9, R0, 0 - double_precision.ps:36
+522 - 1d4b4800 - slt R10, R11, R9 - double_precision.ps:36
+523 - 4d23fff8 - lw R9, -8(R3) - double_precision.ps:36
+524 - 41600001 - addi R11, R0, 1 - double_precision.ps:36
+525 - 4da90000 - lw R13, 0(R9) - double_precision.ps:36
+526 - 1dcb0000 - slt R14, R11, R0 - double_precision.ps:36
+527 - c5c00002 - bne R14, R0, index_trap81 - double_precision.ps:36
+528 - 1deb6800 - slt R15, R11, R13 - double_precision.ps:36
+529 - c5e00001 - bne R15, R0, index_ok80 - double_precision.ps:36
+index_trap81:
+530 - f8000004 - trap 4 - double_precision.ps:36
+index_ok80:
+531 - 41a00004 - addi R13, R0, 4 - double_precision.ps:36
+532 - 09ad5800 - mul R13, R13, R11 - double_precision.ps:36
+533 - 01c96800 - add R14, R9, R13 - double_precision.ps:36
+534 - 4d8e0004 - lw R12, 4(R14) - double_precision.ps:36
+535 - 4d23fff4 - lw R9, -12(R3) - double_precision.ps:36
+536 - 41600001 - addi R11, R0, 1 - double_precision.ps:36
+537 - 4dc90000 - lw R14, 0(R9) - double_precision.ps:36
+538 - 1deb0000 - slt R15, R11, R0 - double_precision.ps:36
+539 - c5e00002 - bne R15, R0, index_trap83 - double_precision.ps:36
+540 - 1e0b7000 - slt R16, R11, R14 - double_precision.ps:36
+541 - c6000001 - bne R16, R0, index_ok82 - double_precision.ps:36
+index_trap83:
+542 - f8000004 - trap 4 - double_precision.ps:36
+index_ok82:
+543 - 41c00004 - addi R14, R0, 4 - double_precision.ps:36
+544 - 09ce5800 - mul R14, R14, R11 - double_precision.ps:36
+545 - 01e97000 - add R15, R9, R14 - double_precision.ps:36
+546 - 4daf0004 - lw R13, 4(R15) - double_precision.ps:36
+547 - 1d2c6800 - slt R9, R12, R13 - double_precision.ps:36
+548 - 156a4800 - and R11, R10, R9 - double_precision.ps:36
+549 - c1600003 - beq R11, R0, else84 - double_precision.ps:36
+550 - 41200001 - addi R9, R0, 1 - double_precision.ps:39
+551 - 8123ffec - sw R9, -20(R3) - double_precision.ps:39
+552 - d0000000 - jmp endif85 - double_precision.ps:36
+else84:
+endif85:
+endif69:
+553 - 4d23ffec - lw R9, -20(R3) - double_precision.ps:42
+554 - c1200010 - beq R9, R0, else86 - double_precision.ps:42
+555 - 41200001 - addi R9, R0, 1 - double_precision.ps:42
+556 - 41400000 - addi R10, R0, 0 - double_precision.ps:42
+557 - 4d63fff0 - lw R11, -16(R3) - double_precision.ps:42
+558 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:42
+559 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:42
+560 - c5a00002 - bne R13, R0, index_trap89 - double_precision.ps:42
+561 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:42
+562 - c5c00001 - bne R14, R0, index_ok88 - double_precision.ps:42
+index_trap89:
+563 - f8000004 - trap 4 - double_precision.ps:42
+index_ok88:
+564 - 41a00004 - addi R13, R0, 4 - double_precision.ps:42
+565 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:42
+566 - 01ab6800 - add R13, R11, R13 - double_precision.ps:42
+567 - 4dcd0004 - lw R14, 4(R13) - double_precision.ps:42
+568 - 05ee4800 - sub R15, R14, R9 - double_precision.ps:42
+569 - 81ed0004 - sw R15, 4(R13) - double_precision.ps:42
+570 - d0000000 - jmp endif87 - double_precision.ps:42
+else86:
+endif87:
+571 - 4d23fff0 - lw R9, -16(R3) - double_precision.ps:43
+572 - 00890000 - add R4, R9, R0 - double_precision.ps:43
+573 - d0000000 - jmp return_sub6446 - double_precision.ps:43
+return_sub6446:
+574 - 4c23fffc - lw R1, -4(R3) - gen
+575 - 4d230000 - lw R9, 0(R3) - gen
+576 - 40430004 - addi R2, R3, 4 - gen
+577 - 00690000 - add R3, R9, R0 - gen
+578 - 58010000 - jr R1 - gen
+func_main:
+579 - 4042fff8 - addi R2, R2, -8 - gen
+580 - 80620004 - sw R3, 4(R2) - gen
+581 - 80220000 - sw R1, 0(R2) - gen
+582 - 40620004 - addi R3, R2, 4 - gen
+583 - 4042fff8 - addi R2, R2, -8 - gen
+584 - 41200024 - addi R9, R0, 36 - double_precision.ps:47
+585 - 00890000 - add R4, R9, R0 - double_precision.ps:47
+586 - 4042fffc - addi R2, R2, -4 - double_precision.ps:47
+587 - 81220000 - sw R9, 0(R2) - double_precision.ps:47
+588 - d40000e4 - jal rt_println_str - double_precision.ps:47
+589 - 4d220000 - lw R9, 0(R2) - double_precision.ps:47
+590 - 40420004 - addi R2, R2, 4 - double_precision.ps:47
+591 - 01200000 - add R9, R0, R0 - double_precision.ps:47
+592 - 41200040 - addi R9, R0, 64 - double_precision.ps:48
+593 - 00890000 - add R4, R9, R0 - double_precision.ps:48
+594 - 4042fffc - addi R2, R2, -4 - double_precision.ps:48
+595 - 81220000 - sw R9, 0(R2) - double_precision.ps:48
+596 - d40000dc - jal rt_println_str - double_precision.ps:48
+597 - 4d220000 - lw R9, 0(R2) - double_precision.ps:48
+598 - 40420004 - addi R2, R2, 4 - double_precision.ps:48
+599 - 01200000 - add R9, R0, R0 - double_precision.ps:48
+600 - 41200070 - addi R9, R0, 112 - double_precision.ps:49
+601 - 00890000 - add R4, R9, R0 - double_precision.ps:49
+602 - 4042fffc - addi R2, R2, -4 - double_precision.ps:49
+603 - 81220000 - sw R9, 0(R2) - double_precision.ps:49
+604 - d40000d4 - jal rt_println_str - double_precision.ps:49
+605 - 4d220000 - lw R9, 0(R2) - double_precision.ps:49
+606 - 40420004 - addi R2, R2, 4 - double_precision.ps:49
+607 - 01200000 - add R9, R0, R0 - double_precision.ps:49
+608 - 4120000a - addi R9, R0, 10 - double_precision.ps:50
+609 - 89200001 - out R9, 1 - double_precision.ps:50
+610 - 01200000 - add R9, R0, R0 - double_precision.ps:50
+611 - 41200002 - addi R9, R0, 2 - double_precision.ps:52
+612 - 01480000 - add R10, R8, R0 - double_precision.ps:52
+613 - 1d890000 - slt R12, R9, R0 - double_precision.ps:52
+614 - c1800001 - beq R12, R0, new_ok91 - double_precision.ps:52
+615 - f800000a - trap 10 - double_precision.ps:52
+new_ok91:
+616 - 45a00003 - lui R13, 3 - double_precision.ps:52
+617 - 49adffff - ori R13, 65535 - double_precision.ps:52
+618 - 1d6d4800 - slt R11, R13, R9 - double_precision.ps:52
+619 - c5600007 - bne R11, R0, new_too_large92 - double_precision.ps:52
+620 - 41600004 - addi R11, R0, 4 - double_precision.ps:52
+621 - 096b4800 - mul R11, R11, R9 - double_precision.ps:52
+622 - 416b0004 - addi R11, R11, 4 - double_precision.ps:52
+623 - 01085800 - add R8, R8, R11 - double_precision.ps:52
+624 - 1d685000 - slt R11, R8, R10 - double_precision.ps:52
+625 - c5600002 - bne R11, R0, new_wrapped93 - double_precision.ps:52
+626 - d0000002 - jmp new_allocation_ok94 - double_precision.ps:52
+new_too_large92:
+627 - f8000003 - trap 3 - double_precision.ps:52
+new_wrapped93:
+628 - f8000003 - trap 3 - double_precision.ps:52
+new_allocation_ok94:
+629 - 1dc24000 - slt R14, R2, R8 - double_precision.ps:52
+630 - c1c00001 - beq R14, R0, heap_safe95 - double_precision.ps:52
+631 - f8000003 - trap 3 - double_precision.ps:52
+heap_safe95:
+632 - 812a0000 - sw R9, 0(R10) - double_precision.ps:52
+633 - 41e00000 - addi R15, R0, 0 - double_precision.ps:52
+634 - 420a0004 - addi R16, R10, 4 - double_precision.ps:52
+new_zero_loop96:
+635 - 1d6f4800 - slt R11, R15, R9 - double_precision.ps:52
+636 - c1600004 - beq R11, R0, new_zero_done97 - double_precision.ps:52
+637 - 80100000 - sw R0, 0(R16) - double_precision.ps:52
+638 - 42100004 - addi R16, R16, 4 - double_precision.ps:52
+639 - 41ef0001 - addi R15, R15, 1 - double_precision.ps:52
+640 - d3fffffa - jmp new_zero_loop96 - double_precision.ps:52
+new_zero_done97:
+641 - 8143fff8 - sw R10, -8(R3) - double_precision.ps:52
+642 - 41200002 - addi R9, R0, 2 - double_precision.ps:53
+643 - 01480000 - add R10, R8, R0 - double_precision.ps:53
+644 - 1d890000 - slt R12, R9, R0 - double_precision.ps:53
+645 - c1800001 - beq R12, R0, new_ok98 - double_precision.ps:53
+646 - f800000a - trap 10 - double_precision.ps:53
+new_ok98:
+647 - 45a00003 - lui R13, 3 - double_precision.ps:53
+648 - 49adffff - ori R13, 65535 - double_precision.ps:53
+649 - 1d6d4800 - slt R11, R13, R9 - double_precision.ps:53
+650 - c5600007 - bne R11, R0, new_too_large99 - double_precision.ps:53
+651 - 41600004 - addi R11, R0, 4 - double_precision.ps:53
+652 - 096b4800 - mul R11, R11, R9 - double_precision.ps:53
+653 - 416b0004 - addi R11, R11, 4 - double_precision.ps:53
+654 - 01085800 - add R8, R8, R11 - double_precision.ps:53
+655 - 1d685000 - slt R11, R8, R10 - double_precision.ps:53
+656 - c5600002 - bne R11, R0, new_wrapped100 - double_precision.ps:53
+657 - d0000002 - jmp new_allocation_ok101 - double_precision.ps:53
+new_too_large99:
+658 - f8000003 - trap 3 - double_precision.ps:53
+new_wrapped100:
+659 - f8000003 - trap 3 - double_precision.ps:53
+new_allocation_ok101:
+660 - 1dc24000 - slt R14, R2, R8 - double_precision.ps:53
+661 - c1c00001 - beq R14, R0, heap_safe102 - double_precision.ps:53
+662 - f8000003 - trap 3 - double_precision.ps:53
+heap_safe102:
+663 - 812a0000 - sw R9, 0(R10) - double_precision.ps:53
+664 - 41e00000 - addi R15, R0, 0 - double_precision.ps:53
+665 - 420a0004 - addi R16, R10, 4 - double_precision.ps:53
+new_zero_loop103:
+666 - 1d6f4800 - slt R11, R15, R9 - double_precision.ps:53
+667 - c1600004 - beq R11, R0, new_zero_done104 - double_precision.ps:53
+668 - 80100000 - sw R0, 0(R16) - double_precision.ps:53
+669 - 42100004 - addi R16, R16, 4 - double_precision.ps:53
+670 - 41ef0001 - addi R15, R15, 1 - double_precision.ps:53
+671 - d3fffffa - jmp new_zero_loop103 - double_precision.ps:53
+new_zero_done104:
+672 - 8143fff4 - sw R10, -12(R3) - double_precision.ps:53
+673 - 412000b8 - addi R9, R0, 184 - double_precision.ps:55
+674 - 00890000 - add R4, R9, R0 - double_precision.ps:55
+675 - 4042fffc - addi R2, R2, -4 - double_precision.ps:55
+676 - 81220000 - sw R9, 0(R2) - double_precision.ps:55
+677 - d400008b - jal rt_println_str - double_precision.ps:55
+678 - 4d220000 - lw R9, 0(R2) - double_precision.ps:55
+679 - 40420004 - addi R2, R2, 4 - double_precision.ps:55
+680 - 01200000 - add R9, R0, R0 - double_precision.ps:55
+681 - d4000094 - jal rt_input_int - double_precision.ps:56
+682 - 01240000 - add R9, R4, R0 - double_precision.ps:56
+683 - 41400000 - addi R10, R0, 0 - double_precision.ps:56
+684 - 4d63fff8 - lw R11, -8(R3) - double_precision.ps:56
+685 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:56
+686 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:56
+687 - c5a00002 - bne R13, R0, index_trap106 - double_precision.ps:56
+688 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:56
+689 - c5c00001 - bne R14, R0, index_ok105 - double_precision.ps:56
+index_trap106:
+690 - f8000004 - trap 4 - double_precision.ps:56
+index_ok105:
+691 - 41a00004 - addi R13, R0, 4 - double_precision.ps:56
+692 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:56
+693 - 01ab6800 - add R13, R11, R13 - double_precision.ps:56
+694 - 812d0004 - sw R9, 4(R13) - double_precision.ps:56
+695 - d4000086 - jal rt_input_int - double_precision.ps:57
+696 - 01240000 - add R9, R4, R0 - double_precision.ps:57
+697 - 41400001 - addi R10, R0, 1 - double_precision.ps:57
+698 - 4d63fff8 - lw R11, -8(R3) - double_precision.ps:57
+699 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:57
+700 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:57
+701 - c5a00002 - bne R13, R0, index_trap108 - double_precision.ps:57
+702 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:57
+703 - c5c00001 - bne R14, R0, index_ok107 - double_precision.ps:57
+index_trap108:
+704 - f8000004 - trap 4 - double_precision.ps:57
+index_ok107:
+705 - 41a00004 - addi R13, R0, 4 - double_precision.ps:57
+706 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:57
+707 - 01ab6800 - add R13, R11, R13 - double_precision.ps:57
+708 - 812d0004 - sw R9, 4(R13) - double_precision.ps:57
+709 - 412000d4 - addi R9, R0, 212 - double_precision.ps:58
+710 - 00890000 - add R4, R9, R0 - double_precision.ps:58
+711 - 4042fffc - addi R2, R2, -4 - double_precision.ps:58
+712 - 81220000 - sw R9, 0(R2) - double_precision.ps:58
+713 - d4000067 - jal rt_println_str - double_precision.ps:58
+714 - 4d220000 - lw R9, 0(R2) - double_precision.ps:58
+715 - 40420004 - addi R2, R2, 4 - double_precision.ps:58
+716 - 01200000 - add R9, R0, R0 - double_precision.ps:58
+717 - d4000070 - jal rt_input_int - double_precision.ps:59
+718 - 01240000 - add R9, R4, R0 - double_precision.ps:59
+719 - 41400000 - addi R10, R0, 0 - double_precision.ps:59
+720 - 4d63fff4 - lw R11, -12(R3) - double_precision.ps:59
+721 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:59
+722 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:59
+723 - c5a00002 - bne R13, R0, index_trap110 - double_precision.ps:59
+724 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:59
+725 - c5c00001 - bne R14, R0, index_ok109 - double_precision.ps:59
+index_trap110:
+726 - f8000004 - trap 4 - double_precision.ps:59
+index_ok109:
+727 - 41a00004 - addi R13, R0, 4 - double_precision.ps:59
+728 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:59
+729 - 01ab6800 - add R13, R11, R13 - double_precision.ps:59
+730 - 812d0004 - sw R9, 4(R13) - double_precision.ps:59
+731 - d4000062 - jal rt_input_int - double_precision.ps:60
+732 - 01240000 - add R9, R4, R0 - double_precision.ps:60
+733 - 41400001 - addi R10, R0, 1 - double_precision.ps:60
+734 - 4d63fff4 - lw R11, -12(R3) - double_precision.ps:60
+735 - 4d8b0000 - lw R12, 0(R11) - double_precision.ps:60
+736 - 1daa0000 - slt R13, R10, R0 - double_precision.ps:60
+737 - c5a00002 - bne R13, R0, index_trap112 - double_precision.ps:60
+738 - 1dca6000 - slt R14, R10, R12 - double_precision.ps:60
+739 - c5c00001 - bne R14, R0, index_ok111 - double_precision.ps:60
+index_trap112:
+740 - f8000004 - trap 4 - double_precision.ps:60
+index_ok111:
+741 - 41a00004 - addi R13, R0, 4 - double_precision.ps:60
+742 - 09ad5000 - mul R13, R13, R10 - double_precision.ps:60
+743 - 01ab6800 - add R13, R11, R13 - double_precision.ps:60
+744 - 812d0004 - sw R9, 4(R13) - double_precision.ps:60
+745 - 412000f0 - addi R9, R0, 240 - double_precision.ps:62
+746 - 4d43fff8 - lw R10, -8(R3) - double_precision.ps:62
+747 - 4d63fff4 - lw R11, -12(R3) - double_precision.ps:62
+748 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:62
+749 - 81220000 - sw R9, 0(R2) - double_precision.ps:62
+750 - 81420004 - sw R10, 4(R2) - double_precision.ps:62
+751 - 81620008 - sw R11, 8(R2) - double_precision.ps:62
+752 - 008a0000 - add R4, R10, R0 - double_precision.ps:62
+753 - 00ab0000 - add R5, R11, R0 - double_precision.ps:62
+754 - d7fffd78 - jal func_add64 - double_precision.ps:62
+755 - 4d220000 - lw R9, 0(R2) - double_precision.ps:62
+756 - 4d420004 - lw R10, 4(R2) - double_precision.ps:62
+757 - 4d620008 - lw R11, 8(R2) - double_precision.ps:62
+758 - 4042000c - addi R2, R2, 12 - double_precision.ps:62
+759 - 01440000 - add R10, R4, R0 - double_precision.ps:62
+760 - 4042fff8 - addi R2, R2, -8 - double_precision.ps:62
+761 - 81220000 - sw R9, 0(R2) - double_precision.ps:62
+762 - 81420004 - sw R10, 4(R2) - double_precision.ps:62
+763 - 00890000 - add R4, R9, R0 - double_precision.ps:62
+764 - 00aa0000 - add R5, R10, R0 - double_precision.ps:62
+765 - d7fffd05 - jal func_print64 - double_precision.ps:62
+766 - 4d220000 - lw R9, 0(R2) - double_precision.ps:62
+767 - 4d420004 - lw R10, 4(R2) - double_precision.ps:62
+768 - 40420008 - addi R2, R2, 8 - double_precision.ps:62
+769 - 01240000 - add R9, R4, R0 - double_precision.ps:62
+770 - 412000f8 - addi R9, R0, 248 - double_precision.ps:63
+771 - 4d43fff8 - lw R10, -8(R3) - double_precision.ps:63
+772 - 4d63fff4 - lw R11, -12(R3) - double_precision.ps:63
+773 - 4042fff4 - addi R2, R2, -12 - double_precision.ps:63
+774 - 81220000 - sw R9, 0(R2) - double_precision.ps:63
+775 - 81420004 - sw R10, 4(R2) - double_precision.ps:63
+776 - 81620008 - sw R11, 8(R2) - double_precision.ps:63
+777 - 008a0000 - add R4, R10, R0 - double_precision.ps:63
+778 - 00ab0000 - add R5, R11, R0 - double_precision.ps:63
+779 - d7fffe41 - jal func_sub64 - double_precision.ps:63
+780 - 4d220000 - lw R9, 0(R2) - double_precision.ps:63
+781 - 4d420004 - lw R10, 4(R2) - double_precision.ps:63
+782 - 4d620008 - lw R11, 8(R2) - double_precision.ps:63
+783 - 4042000c - addi R2, R2, 12 - double_precision.ps:63
+784 - 01440000 - add R10, R4, R0 - double_precision.ps:63
+785 - 4042fff8 - addi R2, R2, -8 - double_precision.ps:63
+786 - 81220000 - sw R9, 0(R2) - double_precision.ps:63
+787 - 81420004 - sw R10, 4(R2) - double_precision.ps:63
+788 - 00890000 - add R4, R9, R0 - double_precision.ps:63
+789 - 00aa0000 - add R5, R10, R0 - double_precision.ps:63
+790 - d7fffcec - jal func_print64 - double_precision.ps:63
+791 - 4d220000 - lw R9, 0(R2) - double_precision.ps:63
+792 - 4d420004 - lw R10, 4(R2) - double_precision.ps:63
+793 - 40420008 - addi R2, R2, 8 - double_precision.ps:63
+794 - 01240000 - add R9, R4, R0 - double_precision.ps:63
+795 - 00800000 - add R4, R0, R0 - gen
+return_main90:
+796 - 4c23fffc - lw R1, -4(R3) - gen
+797 - 4d230000 - lw R9, 0(R3) - gen
+798 - 40430004 - addi R2, R3, 4 - gen
+799 - 00690000 - add R3, R9, R0 - gen
+800 - 58010000 - jr R1 - gen
+rt_print_str:
+801 - 4042fff8 - addi R2, R2, -8 - rt:rt_print_str
+802 - 80620004 - sw R3, 4(R2) - rt:rt_print_str
+803 - 80220000 - sw R1, 0(R2) - rt:rt_print_str
+804 - 40620004 - addi R3, R2, 4 - rt:rt_print_str
+805 - 01240000 - add R9, R4, R0 - rt:rt_print_str
+ps_loop113:
+806 - 55490000 - lbu R10, 0(R9) - rt:rt_print_str
+807 - c1400003 - beq R10, R0, ps_done114 - rt:rt_print_str
+808 - 89400001 - out R10, 1 - rt:rt_print_str
+809 - 41290001 - addi R9, R9, 1 - rt:rt_print_str
+810 - d3fffffb - jmp ps_loop113 - rt:rt_print_str
+ps_done114:
+811 - 00800000 - add R4, R0, R0 - rt:rt_print_str
+812 - 4c23fffc - lw R1, -4(R3) - rt:rt_print_str
+813 - 4d230000 - lw R9, 0(R3) - rt:rt_print_str
+814 - 40430004 - addi R2, R3, 4 - rt:rt_print_str
+815 - 00690000 - add R3, R9, R0 - rt:rt_print_str
+816 - 58010000 - jr R1 - rt:rt_print_str
+rt_println_str:
+817 - 4042fff8 - addi R2, R2, -8 - rt:rt_println_str
+818 - 80620004 - sw R3, 4(R2) - rt:rt_println_str
+819 - 80220000 - sw R1, 0(R2) - rt:rt_println_str
+820 - 40620004 - addi R3, R2, 4 - rt:rt_println_str
+821 - d7ffffeb - jal rt_print_str - rt:rt_println_str
+822 - 4120000a - addi R9, R0, 10 - rt:rt_println_str
+823 - 89200001 - out R9, 1 - rt:rt_println_str
+824 - 00800000 - add R4, R0, R0 - rt:rt_println_str
+825 - 4c23fffc - lw R1, -4(R3) - rt:rt_println_str
+826 - 4d230000 - lw R9, 0(R3) - rt:rt_println_str
+827 - 40430004 - addi R2, R3, 4 - rt:rt_println_str
+828 - 00690000 - add R3, R9, R0 - rt:rt_println_str
+829 - 58010000 - jr R1 - rt:rt_println_str
+rt_input_int:
+830 - 4042fff8 - addi R2, R2, -8 - rt:rt_input_int
+831 - 80620004 - sw R3, 4(R2) - rt:rt_input_int
+832 - 80220000 - sw R1, 0(R2) - rt:rt_input_int
+833 - 40620004 - addi R3, R2, 4 - rt:rt_input_int
+834 - 41200000 - addi R9, R0, 0 - rt:rt_input_int
+835 - 41400001 - addi R10, R0, 1 - rt:rt_input_int
+836 - 4180000a - addi R12, R0, 10 - rt:rt_input_int
+837 - 41e00000 - addi R15, R0, 0 - rt:rt_input_int
+838 - 5d600000 - in R11, 0 - rt:rt_input_int
+839 - 41c0002d - addi R14, R0, 45 - rt:rt_input_int
+840 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+841 - c1c00002 - beq R14, R0, ii_notneg117 - rt:rt_input_int
+842 - 4140ffff - addi R10, R0, -1 - rt:rt_input_int
+843 - 5d600000 - in R11, 0 - rt:rt_input_int
+ii_notneg117:
+ii_loop116:
+844 - 41c0000a - addi R14, R0, 10 - rt:rt_input_int
+845 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+846 - c5c00022 - bne R14, R0, ii_done115 - rt:rt_input_int
+847 - 41c0000d - addi R14, R0, 13 - rt:rt_input_int
+848 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+849 - c5c0001f - bne R14, R0, ii_done115 - rt:rt_input_int
+850 - 41c00030 - addi R14, R0, 48 - rt:rt_input_int
+851 - 1dab7000 - slt R13, R11, R14 - rt:rt_input_int
+852 - c5a0001a - bne R13, R0, ii_bad118 - rt:rt_input_int
+853 - 41c0003a - addi R14, R0, 58 - rt:rt_input_int
+854 - 1dab7000 - slt R13, R11, R14 - rt:rt_input_int
+855 - c1a00017 - beq R13, R0, ii_bad118 - rt:rt_input_int
+856 - 41e00001 - addi R15, R0, 1 - rt:rt_input_int
+857 - 41c00030 - addi R14, R0, 48 - rt:rt_input_int
+858 - 05ab7000 - sub R13, R11, R14 - rt:rt_input_int
+859 - 1dc90000 - slt R14, R9, R0 - rt:rt_input_int
+860 - c5c00013 - bne R14, R0, ii_trap119 - rt:rt_input_int
+861 - 42000104 - addi R16, R0, 260 - rt:rt_input_int
+862 - 4e100000 - lw R16, 0(R16) - rt:rt_input_int
+863 - 1dd04800 - slt R14, R16, R9 - rt:rt_input_int
+864 - c5c0000f - bne R14, R0, ii_trap119 - rt:rt_input_int
+865 - 21c98000 - seq R14, R9, R16 - rt:rt_input_int
+866 - c1c00008 - beq R14, R0, ii_below_limit120 - rt:rt_input_int
+867 - 41c00001 - addi R14, R0, 1 - rt:rt_input_int
+868 - 21ca7000 - seq R14, R10, R14 - rt:rt_input_int
+869 - c5c00002 - bne R14, R0, ii_positive121 - rt:rt_input_int
+870 - 41c00008 - addi R14, R0, 8 - rt:rt_input_int
+871 - d0000001 - jmp ii_threshold122 - rt:rt_input_int
+ii_positive121:
+872 - 41c00007 - addi R14, R0, 7 - rt:rt_input_int
+ii_threshold122:
+873 - 1dce6800 - slt R14, R14, R13 - rt:rt_input_int
+874 - c5c00005 - bne R14, R0, ii_trap119 - rt:rt_input_int
+ii_below_limit120:
+875 - 09296000 - mul R9, R9, R12 - rt:rt_input_int
+876 - 01296800 - add R9, R9, R13 - rt:rt_input_int
+877 - 5d600000 - in R11, 0 - rt:rt_input_int
+878 - d3ffffdd - jmp ii_loop116 - rt:rt_input_int
+ii_bad118:
+879 - d0000000 - jmp ii_trap119 - rt:rt_input_int
+ii_trap119:
+880 - f8000007 - trap 7 - rt:rt_input_int
+ii_done115:
+881 - c1e0fffe - beq R15, R0, ii_trap119 - rt:rt_input_int
+882 - 41c00001 - addi R14, R0, 1 - rt:rt_input_int
+883 - 21ca7000 - seq R14, R10, R14 - rt:rt_input_int
+884 - c5c00001 - bne R14, R0, ii_pos123 - rt:rt_input_int
+885 - 05204800 - sub R9, R0, R9 - rt:rt_input_int
+ii_pos123:
+886 - 00890000 - add R4, R9, R0 - rt:rt_input_int
+887 - 4c23fffc - lw R1, -4(R3) - rt:rt_input_int
+888 - 4d230000 - lw R9, 0(R3) - rt:rt_input_int
+889 - 40430004 - addi R2, R3, 4 - rt:rt_input_int
+890 - 00690000 - add R3, R9, R0 - rt:rt_input_int
+891 - 58010000 - jr R1 - rt:rt_input_int
+rt_concat:
+892 - 4042fff8 - addi R2, R2, -8 - rt:rt_concat
+893 - 80620004 - sw R3, 4(R2) - rt:rt_concat
+894 - 80220000 - sw R1, 0(R2) - rt:rt_concat
+895 - 40620004 - addi R3, R2, 4 - rt:rt_concat
+896 - 01240000 - add R9, R4, R0 - rt:rt_concat
+897 - 01450000 - add R10, R5, R0 - rt:rt_concat
+898 - 41600000 - addi R11, R0, 0 - rt:rt_concat
+899 - 01e90000 - add R15, R9, R0 - rt:rt_concat
+cat_l1124:
+900 - 560f0000 - lbu R16, 0(R15) - rt:rt_concat
+901 - c2000003 - beq R16, R0, cat_d1125 - rt:rt_concat
+902 - 416b0001 - addi R11, R11, 1 - rt:rt_concat
+903 - 41ef0001 - addi R15, R15, 1 - rt:rt_concat
+904 - d3fffffb - jmp cat_l1124 - rt:rt_concat
+cat_d1125:
+905 - 41800000 - addi R12, R0, 0 - rt:rt_concat
+906 - 01ea0000 - add R15, R10, R0 - rt:rt_concat
+cat_l2126:
+907 - 560f0000 - lbu R16, 0(R15) - rt:rt_concat
+908 - c2000003 - beq R16, R0, cat_d2127 - rt:rt_concat
+909 - 418c0001 - addi R12, R12, 1 - rt:rt_concat
+910 - 41ef0001 - addi R15, R15, 1 - rt:rt_concat
+911 - d3fffffb - jmp cat_l2126 - rt:rt_concat
+cat_d2127:
+912 - 01ab6000 - add R13, R11, R12 - rt:rt_concat
+913 - 41ad0001 - addi R13, R13, 1 - rt:rt_concat
+914 - 01c80000 - add R14, R8, R0 - rt:rt_concat
+915 - 01086800 - add R8, R8, R13 - rt:rt_concat
+916 - 42400003 - addi R18, R0, 3 - rt:rt_concat
+917 - 01089000 - add R8, R8, R18 - rt:rt_concat
+918 - 4660ffff - lui R19, 65535 - rt:rt_concat
+919 - 4a73fffc - ori R19, 65532 - rt:rt_concat
+920 - 15089800 - and R8, R8, R19 - rt:rt_concat
+921 - 1e224000 - slt R17, R2, R8 - rt:rt_concat
+922 - c2200001 - beq R17, R0, cat_ok128 - rt:rt_concat
+923 - f8000003 - trap 3 - rt:rt_concat
+cat_ok128:
+924 - 01ee0000 - add R15, R14, R0 - rt:rt_concat
+925 - 02490000 - add R18, R9, R0 - rt:rt_concat
+cat_c1129:
+926 - 56120000 - lbu R16, 0(R18) - rt:rt_concat
+927 - c2000004 - beq R16, R0, cat_cd1130 - rt:rt_concat
+928 - 860f0000 - sb R16, 0(R15) - rt:rt_concat
+929 - 42520001 - addi R18, R18, 1 - rt:rt_concat
+930 - 41ef0001 - addi R15, R15, 1 - rt:rt_concat
+931 - d3fffffa - jmp cat_c1129 - rt:rt_concat
+cat_cd1130:
+932 - 024a0000 - add R18, R10, R0 - rt:rt_concat
+cat_c2131:
+933 - 56120000 - lbu R16, 0(R18) - rt:rt_concat
+934 - c2000004 - beq R16, R0, cat_cd2132 - rt:rt_concat
+935 - 860f0000 - sb R16, 0(R15) - rt:rt_concat
+936 - 42520001 - addi R18, R18, 1 - rt:rt_concat
+937 - 41ef0001 - addi R15, R15, 1 - rt:rt_concat
+938 - d3fffffa - jmp cat_c2131 - rt:rt_concat
+cat_cd2132:
+939 - 840f0000 - sb R0, 0(R15) - rt:rt_concat
+940 - 008e0000 - add R4, R14, R0 - rt:rt_concat
+941 - 4c23fffc - lw R1, -4(R3) - rt:rt_concat
+942 - 4d230000 - lw R9, 0(R3) - rt:rt_concat
+943 - 40430004 - addi R2, R3, 4 - rt:rt_concat
+944 - 00690000 - add R3, R9, R0 - rt:rt_concat
+945 - 58010000 - jr R1 - rt:rt_concat
+rt_int_to_str:
+946 - 4042fff8 - addi R2, R2, -8 - rt:rt_int_to_str
+947 - 80620004 - sw R3, 4(R2) - rt:rt_int_to_str
+948 - 80220000 - sw R1, 0(R2) - rt:rt_int_to_str
+949 - 40620004 - addi R3, R2, 4 - rt:rt_int_to_str
+950 - 01240000 - add R9, R4, R0 - rt:rt_int_to_str
+951 - 01490000 - add R10, R9, R0 - rt:rt_int_to_str
+952 - 41800000 - addi R12, R0, 0 - rt:rt_int_to_str
+953 - 41a0000a - addi R13, R0, 10 - rt:rt_int_to_str
+954 - 42200000 - addi R17, R0, 0 - rt:rt_int_to_str
+955 - 1d690000 - slt R11, R9, R0 - rt:rt_int_to_str
+956 - c1600007 - beq R11, R0, its_nonneg133 - rt:rt_int_to_str
+957 - 42200001 - addi R17, R0, 1 - rt:rt_int_to_str
+958 - 05204800 - sub R9, R0, R9 - rt:rt_int_to_str
+959 - 01490000 - add R10, R9, R0 - rt:rt_int_to_str
+960 - 42400014 - addi R18, R0, 20 - rt:rt_int_to_str
+961 - 4e520000 - lw R18, 0(R18) - rt:rt_int_to_str
+962 - 21699000 - seq R11, R9, R18 - rt:rt_int_to_str
+963 - c5600031 - bne R11, R0, its_int_min134 - rt:rt_int_to_str
+its_nonneg133:
+964 - c5400002 - bne R10, R0, its_count137 - rt:rt_int_to_str
+965 - 418c0001 - addi R12, R12, 1 - rt:rt_int_to_str
+966 - d0000003 - jmp its_count_done138 - rt:rt_int_to_str
+its_count137:
+967 - 418c0001 - addi R12, R12, 1 - rt:rt_int_to_str
+968 - 0d4a6800 - div R10, R10, R13 - rt:rt_int_to_str
+969 - c540fffd - bne R10, R0, its_count137 - rt:rt_int_to_str
+its_count_done138:
+970 - 42400000 - addi R18, R0, 0 - rt:rt_int_to_str
+971 - 22510000 - seq R18, R17, R0 - rt:rt_int_to_str
+972 - c6400001 - bne R18, R0, its_no_sign142 - rt:rt_int_to_str
+973 - 418c0001 - addi R12, R12, 1 - rt:rt_int_to_str
+its_no_sign142:
+974 - 416c0001 - addi R11, R12, 1 - rt:rt_int_to_str
+975 - 02080000 - add R16, R8, R0 - rt:rt_int_to_str
+976 - 01085800 - add R8, R8, R11 - rt:rt_int_to_str
+977 - 41400003 - addi R10, R0, 3 - rt:rt_int_to_str
+978 - 01085000 - add R8, R8, R10 - rt:rt_int_to_str
+979 - 4540ffff - lui R10, 65535 - rt:rt_int_to_str
+980 - 494afffc - ori R10, 65532 - rt:rt_int_to_str
+981 - 15085000 - and R8, R8, R10 - rt:rt_int_to_str
+982 - 1d624000 - slt R11, R2, R8 - rt:rt_int_to_str
+983 - c1600001 - beq R11, R0, its_mem_ok143 - rt:rt_int_to_str
+984 - f8000003 - trap 3 - rt:rt_int_to_str
+its_mem_ok143:
+985 - 01f00000 - add R15, R16, R0 - rt:rt_int_to_str
+986 - 01ef6000 - add R15, R15, R12 - rt:rt_int_to_str
+987 - 840f0000 - sb R0, 0(R15) - rt:rt_int_to_str
+988 - 41600000 - addi R11, R0, 0 - rt:rt_int_to_str
+989 - 21715800 - seq R11, R17, R11 - rt:rt_int_to_str
+990 - c5600003 - bne R11, R0, its_fill_digits139 - rt:rt_int_to_str
+991 - 4160002d - addi R11, R0, 45 - rt:rt_int_to_str
+992 - 01f00000 - add R15, R16, R0 - rt:rt_int_to_str
+993 - 856f0000 - sb R11, 0(R15) - rt:rt_int_to_str
+its_fill_digits139:
+994 - 01f00000 - add R15, R16, R0 - rt:rt_int_to_str
+995 - 01ef6000 - add R15, R15, R12 - rt:rt_int_to_str
+996 - 41efffff - addi R15, R15, -1 - rt:rt_int_to_str
+997 - 41600000 - addi R11, R0, 0 - rt:rt_int_to_str
+998 - 21695800 - seq R11, R9, R11 - rt:rt_int_to_str
+999 - c1600004 - beq R11, R0, its_fill140 - rt:rt_int_to_str
+1000 - 41600030 - addi R11, R0, 48 - rt:rt_int_to_str
+1001 - 01f00000 - add R15, R16, R0 - rt:rt_int_to_str
+1002 - 856f0000 - sb R11, 0(R15) - rt:rt_int_to_str
+1003 - d000001c - jmp its_fill_done141 - rt:rt_int_to_str
+its_fill140:
+1004 - 1d604800 - slt R11, R0, R9 - rt:rt_int_to_str
+1005 - c160001a - beq R11, R0, its_fill_done141 - rt:rt_int_to_str
+1006 - 11c96800 - mod R14, R9, R13 - rt:rt_int_to_str
+1007 - 41600030 - addi R11, R0, 48 - rt:rt_int_to_str
+1008 - 016b7000 - add R11, R11, R14 - rt:rt_int_to_str
+1009 - 856f0000 - sb R11, 0(R15) - rt:rt_int_to_str
+1010 - 41efffff - addi R15, R15, -1 - rt:rt_int_to_str
+1011 - 0d296800 - div R9, R9, R13 - rt:rt_int_to_str
+1012 - d3fffff7 - jmp its_fill140 - rt:rt_int_to_str
+its_int_min134:
+1013 - 02080000 - add R16, R8, R0 - rt:rt_int_to_str
+1014 - 4160000c - addi R11, R0, 12 - rt:rt_int_to_str
+1015 - 01085800 - add R8, R8, R11 - rt:rt_int_to_str
+1016 - 1d624000 - slt R11, R2, R8 - rt:rt_int_to_str
+1017 - c1600001 - beq R11, R0, its_min_mem_ok144 - rt:rt_int_to_str
+1018 - f8000003 - trap 3 - rt:rt_int_to_str
+its_min_mem_ok144:
+1019 - 4160002d - addi R11, R0, 45 - rt:rt_int_to_str
+1020 - 85700000 - sb R11, 0(R16) - rt:rt_int_to_str
+1021 - 41400018 - addi R10, R0, 24 - rt:rt_int_to_str
+1022 - 01f00000 - add R15, R16, R0 - rt:rt_int_to_str
+1023 - 41ef0001 - addi R15, R15, 1 - rt:rt_int_to_str
+its_min_copy135:
+1024 - 556a0000 - lbu R11, 0(R10) - rt:rt_int_to_str
+1025 - c1600004 - beq R11, R0, its_min_copy_done136 - rt:rt_int_to_str
+1026 - 856f0000 - sb R11, 0(R15) - rt:rt_int_to_str
+1027 - 414a0001 - addi R10, R10, 1 - rt:rt_int_to_str
+1028 - 41ef0001 - addi R15, R15, 1 - rt:rt_int_to_str
+1029 - d3fffffa - jmp its_min_copy135 - rt:rt_int_to_str
+its_min_copy_done136:
+1030 - 840f0000 - sb R0, 0(R15) - rt:rt_int_to_str
+1031 - d0000000 - jmp its_fill_done141 - rt:rt_int_to_str
+its_fill_done141:
+1032 - 00900000 - add R4, R16, R0 - rt:rt_int_to_str
+1033 - 4c23fffc - lw R1, -4(R3) - rt:rt_int_to_str
+1034 - 4d230000 - lw R9, 0(R3) - rt:rt_int_to_str
+1035 - 40430004 - addi R2, R3, 4 - rt:rt_int_to_str
+1036 - 00690000 - add R3, R9, R0 - rt:rt_int_to_str
+1037 - 58010000 - jr R1 - rt:rt_int_to_str

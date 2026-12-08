@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = "Hi\n"
+
+[output]
+data = "Hi\n"
+
+[results]
+stop = "input exhausted"
+exit_code = 0
+ticks = 80
+ticks_pipeline = 56

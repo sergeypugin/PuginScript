@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = "a*c\nabbbc\n"
+
+[output]
+data = "1\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 7697
+ticks_pipeline = 5436

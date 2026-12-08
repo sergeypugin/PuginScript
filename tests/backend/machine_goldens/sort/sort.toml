@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = "3\n3\n1\n2\n"
+
+[output]
+data = "1\n2\n3\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 2254
+ticks_pipeline = 1542

@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = "1\n2147483647\n0\n1\n"
+
+[output]
+data = "64-bit arithmetic example\n\n32-bit range: -2_147_483_648 to 2_147_483_647\n64-bit range: -9_223_372_036_854_775_808 to 9_223_372_036_854_775_807\n\nEnter A (high then low):\nEnter B (high then low):\nSum: 1 -2147483648\nDiff: 1 2147483646\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 9193
+ticks_pipeline = 6561

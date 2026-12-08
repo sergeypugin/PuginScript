@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = "Alice\n"
+
+[output]
+data = "What is your name?\n> Hello, Alice!\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 1770
+ticks_pipeline = 1277

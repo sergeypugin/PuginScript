@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = ""
+
+[output]
+data = "Seconds in a day: 86400\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 1401
+ticks_pipeline = 1022

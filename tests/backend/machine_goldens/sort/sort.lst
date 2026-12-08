@@ -1,0 +1,533 @@
+static 40
+00000000 74727565 00000000 66616c73 65000000 00000080 32313437 34383336
+34380000 cccccc0c
+---
+0 - 41000028 - addi R8, R0, 40 - gen
+1 - d4000125 - jal func_main - gen
+2 - fc000000 - halt - gen
+func_read_numbers:
+3 - 4042fff8 - addi R2, R2, -8 - gen
+4 - 80620004 - sw R3, 4(R2) - gen
+5 - 80220000 - sw R1, 0(R2) - gen
+6 - 40620004 - addi R3, R2, 4 - gen
+7 - 4042fff4 - addi R2, R2, -12 - gen
+8 - d4000183 - jal rt_input_int - sort.ps:11
+9 - 01240000 - add R9, R4, R0 - sort.ps:11
+10 - 8123fff8 - sw R9, -8(R3) - sort.ps:11
+11 - 4d23fff8 - lw R9, -8(R3) - sort.ps:12
+12 - 41400000 - addi R10, R0, 0 - sort.ps:12
+13 - 1d6a4800 - slt R11, R10, R9 - sort.ps:12
+14 - 41800001 - addi R12, R0, 1 - sort.ps:12
+15 - 056c5800 - sub R11, R12, R11 - sort.ps:12
+16 - c1600021 - beq R11, R0, else2 - sort.ps:12
+17 - 41200000 - addi R9, R0, 0 - sort.ps:13
+18 - 01480000 - add R10, R8, R0 - sort.ps:13
+19 - 1d890000 - slt R12, R9, R0 - sort.ps:13
+20 - c1800001 - beq R12, R0, new_ok4 - sort.ps:13
+21 - f800000a - trap 10 - sort.ps:13
+new_ok4:
+22 - 45a00003 - lui R13, 3 - sort.ps:13
+23 - 49adffff - ori R13, 65535 - sort.ps:13
+24 - 1d6d4800 - slt R11, R13, R9 - sort.ps:13
+25 - c5600007 - bne R11, R0, new_too_large5 - sort.ps:13
+26 - 41600004 - addi R11, R0, 4 - sort.ps:13
+27 - 096b4800 - mul R11, R11, R9 - sort.ps:13
+28 - 416b0004 - addi R11, R11, 4 - sort.ps:13
+29 - 01085800 - add R8, R8, R11 - sort.ps:13
+30 - 1d685000 - slt R11, R8, R10 - sort.ps:13
+31 - c5600002 - bne R11, R0, new_wrapped6 - sort.ps:13
+32 - d0000002 - jmp new_allocation_ok7 - sort.ps:13
+new_too_large5:
+33 - f8000003 - trap 3 - sort.ps:13
+new_wrapped6:
+34 - f8000003 - trap 3 - sort.ps:13
+new_allocation_ok7:
+35 - 1dc24000 - slt R14, R2, R8 - sort.ps:13
+36 - c1c00001 - beq R14, R0, heap_safe8 - sort.ps:13
+37 - f8000003 - trap 3 - sort.ps:13
+heap_safe8:
+38 - 812a0000 - sw R9, 0(R10) - sort.ps:13
+39 - 41e00000 - addi R15, R0, 0 - sort.ps:13
+40 - 420a0004 - addi R16, R10, 4 - sort.ps:13
+new_zero_loop9:
+41 - 1d6f4800 - slt R11, R15, R9 - sort.ps:13
+42 - c1600004 - beq R11, R0, new_zero_done10 - sort.ps:13
+43 - 80100000 - sw R0, 0(R16) - sort.ps:13
+44 - 42100004 - addi R16, R16, 4 - sort.ps:13
+45 - 41ef0001 - addi R15, R15, 1 - sort.ps:13
+46 - d3fffffa - jmp new_zero_loop9 - sort.ps:13
+new_zero_done10:
+47 - 008a0000 - add R4, R10, R0 - sort.ps:13
+48 - d000003c - jmp return_read_numbers1 - sort.ps:13
+49 - d0000000 - jmp endif3 - sort.ps:12
+else2:
+endif3:
+50 - 4d23fff8 - lw R9, -8(R3) - sort.ps:15
+51 - 01480000 - add R10, R8, R0 - sort.ps:15
+52 - 1d890000 - slt R12, R9, R0 - sort.ps:15
+53 - c1800001 - beq R12, R0, new_ok11 - sort.ps:15
+54 - f800000a - trap 10 - sort.ps:15
+new_ok11:
+55 - 45a00003 - lui R13, 3 - sort.ps:15
+56 - 49adffff - ori R13, 65535 - sort.ps:15
+57 - 1d6d4800 - slt R11, R13, R9 - sort.ps:15
+58 - c5600007 - bne R11, R0, new_too_large12 - sort.ps:15
+59 - 41600004 - addi R11, R0, 4 - sort.ps:15
+60 - 096b4800 - mul R11, R11, R9 - sort.ps:15
+61 - 416b0004 - addi R11, R11, 4 - sort.ps:15
+62 - 01085800 - add R8, R8, R11 - sort.ps:15
+63 - 1d685000 - slt R11, R8, R10 - sort.ps:15
+64 - c5600002 - bne R11, R0, new_wrapped13 - sort.ps:15
+65 - d0000002 - jmp new_allocation_ok14 - sort.ps:15
+new_too_large12:
+66 - f8000003 - trap 3 - sort.ps:15
+new_wrapped13:
+67 - f8000003 - trap 3 - sort.ps:15
+new_allocation_ok14:
+68 - 1dc24000 - slt R14, R2, R8 - sort.ps:15
+69 - c1c00001 - beq R14, R0, heap_safe15 - sort.ps:15
+70 - f8000003 - trap 3 - sort.ps:15
+heap_safe15:
+71 - 812a0000 - sw R9, 0(R10) - sort.ps:15
+72 - 41e00000 - addi R15, R0, 0 - sort.ps:15
+73 - 420a0004 - addi R16, R10, 4 - sort.ps:15
+new_zero_loop16:
+74 - 1d6f4800 - slt R11, R15, R9 - sort.ps:15
+75 - c1600004 - beq R11, R0, new_zero_done17 - sort.ps:15
+76 - 80100000 - sw R0, 0(R16) - sort.ps:15
+77 - 42100004 - addi R16, R16, 4 - sort.ps:15
+78 - 41ef0001 - addi R15, R15, 1 - sort.ps:15
+79 - d3fffffa - jmp new_zero_loop16 - sort.ps:15
+new_zero_done17:
+80 - 8143fff4 - sw R10, -12(R3) - sort.ps:15
+81 - 41200000 - addi R9, R0, 0 - sort.ps:16
+82 - 8123fff0 - sw R9, -16(R3) - sort.ps:16
+while18:
+83 - 4d23fff0 - lw R9, -16(R3) - sort.ps:17
+84 - 4d43fff8 - lw R10, -8(R3) - sort.ps:17
+85 - 1d695000 - slt R11, R9, R10 - sort.ps:17
+86 - c1600013 - beq R11, R0, endwhile19 - sort.ps:17
+87 - d4000134 - jal rt_input_int - sort.ps:18
+88 - 01240000 - add R9, R4, R0 - sort.ps:18
+89 - 4d43fff0 - lw R10, -16(R3) - sort.ps:18
+90 - 4d63fff4 - lw R11, -12(R3) - sort.ps:18
+91 - 4d8b0000 - lw R12, 0(R11) - sort.ps:18
+92 - 1daa0000 - slt R13, R10, R0 - sort.ps:18
+93 - c5a00002 - bne R13, R0, index_trap21 - sort.ps:18
+94 - 1dca6000 - slt R14, R10, R12 - sort.ps:18
+95 - c5c00001 - bne R14, R0, index_ok20 - sort.ps:18
+index_trap21:
+96 - f8000004 - trap 4 - sort.ps:18
+index_ok20:
+97 - 41a00004 - addi R13, R0, 4 - sort.ps:18
+98 - 09ad5000 - mul R13, R13, R10 - sort.ps:18
+99 - 01ab6800 - add R13, R11, R13 - sort.ps:18
+100 - 812d0004 - sw R9, 4(R13) - sort.ps:18
+101 - 41200001 - addi R9, R0, 1 - sort.ps:19
+102 - 4d43fff0 - lw R10, -16(R3) - sort.ps:19
+103 - 016a4800 - add R11, R10, R9 - sort.ps:19
+104 - 8163fff0 - sw R11, -16(R3) - sort.ps:19
+105 - d3ffffe9 - jmp while18 - sort.ps:17
+endwhile19:
+106 - 4d23fff4 - lw R9, -12(R3) - sort.ps:21
+107 - 00890000 - add R4, R9, R0 - sort.ps:21
+108 - d0000000 - jmp return_read_numbers1 - sort.ps:21
+return_read_numbers1:
+109 - 4c23fffc - lw R1, -4(R3) - gen
+110 - 4d230000 - lw R9, 0(R3) - gen
+111 - 40430004 - addi R2, R3, 4 - gen
+112 - 00690000 - add R3, R9, R0 - gen
+113 - 58010000 - jr R1 - gen
+func_bubble_sort:
+114 - 4042fff8 - addi R2, R2, -8 - gen
+115 - 80620004 - sw R3, 4(R2) - gen
+116 - 80220000 - sw R1, 0(R2) - gen
+117 - 40620004 - addi R3, R2, 4 - gen
+118 - 4042ffec - addi R2, R2, -20 - gen
+119 - 8083fff8 - sw R4, -8(R3) - gen
+120 - 4d23fff8 - lw R9, -8(R3) - sort.ps:25
+121 - 00890000 - add R4, R9, R0 - sort.ps:25
+122 - 4042fffc - addi R2, R2, -4 - sort.ps:25
+123 - 81220000 - sw R9, 0(R2) - sort.ps:25
+124 - d4000105 - jal rt_len - sort.ps:25
+125 - 4d220000 - lw R9, 0(R2) - sort.ps:25
+126 - 40420004 - addi R2, R2, 4 - sort.ps:25
+127 - 01240000 - add R9, R4, R0 - sort.ps:25
+128 - 8123fff4 - sw R9, -12(R3) - sort.ps:25
+129 - 41200000 - addi R9, R0, 0 - sort.ps:26
+130 - 8123fff0 - sw R9, -16(R3) - sort.ps:26
+while23:
+131 - 4d23fff0 - lw R9, -16(R3) - sort.ps:27
+132 - 4d43fff4 - lw R10, -12(R3) - sort.ps:27
+133 - 1d695000 - slt R11, R9, R10 - sort.ps:27
+134 - c1600067 - beq R11, R0, endwhile24 - sort.ps:27
+135 - 41200000 - addi R9, R0, 0 - sort.ps:28
+136 - 8123ffec - sw R9, -20(R3) - sort.ps:28
+while25:
+137 - 4d23ffec - lw R9, -20(R3) - sort.ps:29
+138 - 4d43fff4 - lw R10, -12(R3) - sort.ps:29
+139 - 41600001 - addi R11, R0, 1 - sort.ps:29
+140 - 058a5800 - sub R12, R10, R11 - sort.ps:29
+141 - 4d43fff0 - lw R10, -16(R3) - sort.ps:29
+142 - 056c5000 - sub R11, R12, R10 - sort.ps:29
+143 - 1d495800 - slt R10, R9, R11 - sort.ps:29
+144 - c1400058 - beq R10, R0, endwhile26 - sort.ps:29
+145 - 4d23fff8 - lw R9, -8(R3) - sort.ps:30
+146 - 4d43ffec - lw R10, -20(R3) - sort.ps:30
+147 - 4d890000 - lw R12, 0(R9) - sort.ps:30
+148 - 1daa0000 - slt R13, R10, R0 - sort.ps:30
+149 - c5a00002 - bne R13, R0, index_trap28 - sort.ps:30
+150 - 1dca6000 - slt R14, R10, R12 - sort.ps:30
+151 - c5c00001 - bne R14, R0, index_ok27 - sort.ps:30
+index_trap28:
+152 - f8000004 - trap 4 - sort.ps:30
+index_ok27:
+153 - 41800004 - addi R12, R0, 4 - sort.ps:30
+154 - 098c5000 - mul R12, R12, R10 - sort.ps:30
+155 - 01a96000 - add R13, R9, R12 - sort.ps:30
+156 - 4d6d0004 - lw R11, 4(R13) - sort.ps:30
+157 - 4d23fff8 - lw R9, -8(R3) - sort.ps:30
+158 - 4d43ffec - lw R10, -20(R3) - sort.ps:30
+159 - 41800001 - addi R12, R0, 1 - sort.ps:30
+160 - 01aa6000 - add R13, R10, R12 - sort.ps:30
+161 - 4d890000 - lw R12, 0(R9) - sort.ps:30
+162 - 1dcd0000 - slt R14, R13, R0 - sort.ps:30
+163 - c5c00002 - bne R14, R0, index_trap30 - sort.ps:30
+164 - 1ded6000 - slt R15, R13, R12 - sort.ps:30
+165 - c5e00001 - bne R15, R0, index_ok29 - sort.ps:30
+index_trap30:
+166 - f8000004 - trap 4 - sort.ps:30
+index_ok29:
+167 - 41800004 - addi R12, R0, 4 - sort.ps:30
+168 - 098c6800 - mul R12, R12, R13 - sort.ps:30
+169 - 01c96000 - add R14, R9, R12 - sort.ps:30
+170 - 4d4e0004 - lw R10, 4(R14) - sort.ps:30
+171 - 1d2a5800 - slt R9, R10, R11 - sort.ps:30
+172 - c1200037 - beq R9, R0, else31 - sort.ps:30
+173 - 4d23fff8 - lw R9, -8(R3) - sort.ps:31
+174 - 4d43ffec - lw R10, -20(R3) - sort.ps:31
+175 - 4d890000 - lw R12, 0(R9) - sort.ps:31
+176 - 1daa0000 - slt R13, R10, R0 - sort.ps:31
+177 - c5a00002 - bne R13, R0, index_trap34 - sort.ps:31
+178 - 1dca6000 - slt R14, R10, R12 - sort.ps:31
+179 - c5c00001 - bne R14, R0, index_ok33 - sort.ps:31
+index_trap34:
+180 - f8000004 - trap 4 - sort.ps:31
+index_ok33:
+181 - 41800004 - addi R12, R0, 4 - sort.ps:31
+182 - 098c5000 - mul R12, R12, R10 - sort.ps:31
+183 - 01a96000 - add R13, R9, R12 - sort.ps:31
+184 - 4d6d0004 - lw R11, 4(R13) - sort.ps:31
+185 - 8163ffe8 - sw R11, -24(R3) - sort.ps:31
+186 - 4d23fff8 - lw R9, -8(R3) - sort.ps:32
+187 - 4d43ffec - lw R10, -20(R3) - sort.ps:32
+188 - 41600001 - addi R11, R0, 1 - sort.ps:32
+189 - 018a5800 - add R12, R10, R11 - sort.ps:32
+190 - 4d690000 - lw R11, 0(R9) - sort.ps:32
+191 - 1dac0000 - slt R13, R12, R0 - sort.ps:32
+192 - c5a00002 - bne R13, R0, index_trap36 - sort.ps:32
+193 - 1dcc5800 - slt R14, R12, R11 - sort.ps:32
+194 - c5c00001 - bne R14, R0, index_ok35 - sort.ps:32
+index_trap36:
+195 - f8000004 - trap 4 - sort.ps:32
+index_ok35:
+196 - 41600004 - addi R11, R0, 4 - sort.ps:32
+197 - 096b6000 - mul R11, R11, R12 - sort.ps:32
+198 - 01a95800 - add R13, R9, R11 - sort.ps:32
+199 - 4d4d0004 - lw R10, 4(R13) - sort.ps:32
+200 - 4d23ffec - lw R9, -20(R3) - sort.ps:32
+201 - 4d63fff8 - lw R11, -8(R3) - sort.ps:32
+202 - 4d8b0000 - lw R12, 0(R11) - sort.ps:32
+203 - 1da90000 - slt R13, R9, R0 - sort.ps:32
+204 - c5a00002 - bne R13, R0, index_trap38 - sort.ps:32
+205 - 1dc96000 - slt R14, R9, R12 - sort.ps:32
+206 - c5c00001 - bne R14, R0, index_ok37 - sort.ps:32
+index_trap38:
+207 - f8000004 - trap 4 - sort.ps:32
+index_ok37:
+208 - 41a00004 - addi R13, R0, 4 - sort.ps:32
+209 - 09ad4800 - mul R13, R13, R9 - sort.ps:32
+210 - 01ab6800 - add R13, R11, R13 - sort.ps:32
+211 - 814d0004 - sw R10, 4(R13) - sort.ps:32
+212 - 4d23ffe8 - lw R9, -24(R3) - sort.ps:33
+213 - 4d43ffec - lw R10, -20(R3) - sort.ps:33
+214 - 41600001 - addi R11, R0, 1 - sort.ps:33
+215 - 018a5800 - add R12, R10, R11 - sort.ps:33
+216 - 4d43fff8 - lw R10, -8(R3) - sort.ps:33
+217 - 4d6a0000 - lw R11, 0(R10) - sort.ps:33
+218 - 1dac0000 - slt R13, R12, R0 - sort.ps:33
+219 - c5a00002 - bne R13, R0, index_trap40 - sort.ps:33
+220 - 1dcc5800 - slt R14, R12, R11 - sort.ps:33
+221 - c5c00001 - bne R14, R0, index_ok39 - sort.ps:33
+index_trap40:
+222 - f8000004 - trap 4 - sort.ps:33
+index_ok39:
+223 - 41a00004 - addi R13, R0, 4 - sort.ps:33
+224 - 09ad6000 - mul R13, R13, R12 - sort.ps:33
+225 - 01aa6800 - add R13, R10, R13 - sort.ps:33
+226 - 812d0004 - sw R9, 4(R13) - sort.ps:33
+227 - d0000000 - jmp endif32 - sort.ps:30
+else31:
+endif32:
+228 - 41200001 - addi R9, R0, 1 - sort.ps:35
+229 - 4d43ffec - lw R10, -20(R3) - sort.ps:35
+230 - 016a4800 - add R11, R10, R9 - sort.ps:35
+231 - 8163ffec - sw R11, -20(R3) - sort.ps:35
+232 - d3ffffa0 - jmp while25 - sort.ps:29
+endwhile26:
+233 - 41200001 - addi R9, R0, 1 - sort.ps:37
+234 - 4d43fff0 - lw R10, -16(R3) - sort.ps:37
+235 - 016a4800 - add R11, R10, R9 - sort.ps:37
+236 - 8163fff0 - sw R11, -16(R3) - sort.ps:37
+237 - d3ffff95 - jmp while23 - sort.ps:27
+endwhile24:
+238 - 00800000 - add R4, R0, R0 - gen
+return_bubble_sort22:
+239 - 4c23fffc - lw R1, -4(R3) - gen
+240 - 4d230000 - lw R9, 0(R3) - gen
+241 - 40430004 - addi R2, R3, 4 - gen
+242 - 00690000 - add R3, R9, R0 - gen
+243 - 58010000 - jr R1 - gen
+func_print_numbers:
+244 - 4042fff8 - addi R2, R2, -8 - gen
+245 - 80620004 - sw R3, 4(R2) - gen
+246 - 80220000 - sw R1, 0(R2) - gen
+247 - 40620004 - addi R3, R2, 4 - gen
+248 - 4042fff4 - addi R2, R2, -12 - gen
+249 - 8083fff8 - sw R4, -8(R3) - gen
+250 - 4d23fff8 - lw R9, -8(R3) - sort.ps:42
+251 - 00890000 - add R4, R9, R0 - sort.ps:42
+252 - 4042fffc - addi R2, R2, -4 - sort.ps:42
+253 - 81220000 - sw R9, 0(R2) - sort.ps:42
+254 - d4000083 - jal rt_len - sort.ps:42
+255 - 4d220000 - lw R9, 0(R2) - sort.ps:42
+256 - 40420004 - addi R2, R2, 4 - sort.ps:42
+257 - 01240000 - add R9, R4, R0 - sort.ps:42
+258 - 8123fff4 - sw R9, -12(R3) - sort.ps:42
+259 - 41200000 - addi R9, R0, 0 - sort.ps:43
+260 - 8123fff0 - sw R9, -16(R3) - sort.ps:43
+while42:
+261 - 4d23fff0 - lw R9, -16(R3) - sort.ps:44
+262 - 4d43fff4 - lw R10, -12(R3) - sort.ps:44
+263 - 1d695000 - slt R11, R9, R10 - sort.ps:44
+264 - c1600018 - beq R11, R0, endwhile43 - sort.ps:44
+265 - 4d23fff8 - lw R9, -8(R3) - sort.ps:45
+266 - 4d43fff0 - lw R10, -16(R3) - sort.ps:45
+267 - 4d890000 - lw R12, 0(R9) - sort.ps:45
+268 - 1daa0000 - slt R13, R10, R0 - sort.ps:45
+269 - c5a00002 - bne R13, R0, index_trap45 - sort.ps:45
+270 - 1dca6000 - slt R14, R10, R12 - sort.ps:45
+271 - c5c00001 - bne R14, R0, index_ok44 - sort.ps:45
+index_trap45:
+272 - f8000004 - trap 4 - sort.ps:45
+index_ok44:
+273 - 41800004 - addi R12, R0, 4 - sort.ps:45
+274 - 098c5000 - mul R12, R12, R10 - sort.ps:45
+275 - 01a96000 - add R13, R9, R12 - sort.ps:45
+276 - 4d6d0004 - lw R11, 4(R13) - sort.ps:45
+277 - 008b0000 - add R4, R11, R0 - sort.ps:45
+278 - 4042fffc - addi R2, R2, -4 - sort.ps:45
+279 - 81620000 - sw R11, 0(R2) - sort.ps:45
+280 - d400005c - jal rt_println_int - sort.ps:45
+281 - 4d620000 - lw R11, 0(R2) - sort.ps:45
+282 - 40420004 - addi R2, R2, 4 - sort.ps:45
+283 - 01200000 - add R9, R0, R0 - sort.ps:45
+284 - 41200001 - addi R9, R0, 1 - sort.ps:46
+285 - 4d43fff0 - lw R10, -16(R3) - sort.ps:46
+286 - 016a4800 - add R11, R10, R9 - sort.ps:46
+287 - 8163fff0 - sw R11, -16(R3) - sort.ps:46
+288 - d3ffffe4 - jmp while42 - sort.ps:44
+endwhile43:
+289 - 00800000 - add R4, R0, R0 - gen
+return_print_numbers41:
+290 - 4c23fffc - lw R1, -4(R3) - gen
+291 - 4d230000 - lw R9, 0(R3) - gen
+292 - 40430004 - addi R2, R3, 4 - gen
+293 - 00690000 - add R3, R9, R0 - gen
+294 - 58010000 - jr R1 - gen
+func_main:
+295 - 4042fff8 - addi R2, R2, -8 - gen
+296 - 80620004 - sw R3, 4(R2) - gen
+297 - 80220000 - sw R1, 0(R2) - gen
+298 - 40620004 - addi R3, R2, 4 - gen
+299 - 4042fffc - addi R2, R2, -4 - gen
+300 - d7fffed6 - jal func_read_numbers - sort.ps:51
+301 - 01240000 - add R9, R4, R0 - sort.ps:51
+302 - 8123fff8 - sw R9, -8(R3) - sort.ps:51
+303 - 4d23fff8 - lw R9, -8(R3) - sort.ps:52
+304 - 4042fffc - addi R2, R2, -4 - sort.ps:52
+305 - 81220000 - sw R9, 0(R2) - sort.ps:52
+306 - 00890000 - add R4, R9, R0 - sort.ps:52
+307 - d7ffff3e - jal func_bubble_sort - sort.ps:52
+308 - 4d220000 - lw R9, 0(R2) - sort.ps:52
+309 - 40420004 - addi R2, R2, 4 - sort.ps:52
+310 - 01240000 - add R9, R4, R0 - sort.ps:52
+311 - 4d23fff8 - lw R9, -8(R3) - sort.ps:53
+312 - 4042fffc - addi R2, R2, -4 - sort.ps:53
+313 - 81220000 - sw R9, 0(R2) - sort.ps:53
+314 - 00890000 - add R4, R9, R0 - sort.ps:53
+315 - d7ffffb8 - jal func_print_numbers - sort.ps:53
+316 - 4d220000 - lw R9, 0(R2) - sort.ps:53
+317 - 40420004 - addi R2, R2, 4 - sort.ps:53
+318 - 01240000 - add R9, R4, R0 - sort.ps:53
+319 - 41200000 - addi R9, R0, 0 - sort.ps:54
+320 - 00890000 - add R4, R9, R0 - sort.ps:54
+321 - d0000000 - jmp return_main46 - sort.ps:54
+return_main46:
+322 - 4c23fffc - lw R1, -4(R3) - gen
+323 - 4d230000 - lw R9, 0(R3) - gen
+324 - 40430004 - addi R2, R3, 4 - gen
+325 - 00690000 - add R3, R9, R0 - gen
+326 - 58010000 - jr R1 - gen
+rt_print_int:
+327 - 4042fff8 - addi R2, R2, -8 - rt:rt_print_int
+328 - 80620004 - sw R3, 4(R2) - rt:rt_print_int
+329 - 80220000 - sw R1, 0(R2) - rt:rt_print_int
+330 - 40620004 - addi R3, R2, 4 - rt:rt_print_int
+331 - 01240000 - add R9, R4, R0 - rt:rt_print_int
+332 - 41600000 - addi R11, R0, 0 - rt:rt_print_int
+333 - 4180000a - addi R12, R0, 10 - rt:rt_print_int
+334 - 1d490000 - slt R10, R9, R0 - rt:rt_print_int
+335 - c140000f - beq R10, R0, pi_nonneg47 - rt:rt_print_int
+336 - 4140002d - addi R10, R0, 45 - rt:rt_print_int
+337 - 89400001 - out R10, 1 - rt:rt_print_int
+338 - 41c00014 - addi R14, R0, 20 - rt:rt_print_int
+339 - 4dce0000 - lw R14, 0(R14) - rt:rt_print_int
+340 - 21e97000 - seq R15, R9, R14 - rt:rt_print_int
+341 - c1e00008 - beq R15, R0, pi_notintmin51 - rt:rt_print_int
+342 - 41400018 - addi R10, R0, 24 - rt:rt_print_int
+343 - 01ca0000 - add R14, R10, R0 - rt:rt_print_int
+pi_min_loop52:
+344 - 55ee0000 - lbu R15, 0(R14) - rt:rt_print_int
+345 - c1e00003 - beq R15, R0, pi_min_done53 - rt:rt_print_int
+346 - 89e00001 - out R15, 1 - rt:rt_print_int
+347 - 41ce0001 - addi R14, R14, 1 - rt:rt_print_int
+348 - d3fffffb - jmp pi_min_loop52 - rt:rt_print_int
+pi_min_done53:
+349 - d0000011 - jmp pi_done49 - rt:rt_print_int
+pi_notintmin51:
+350 - 05204800 - sub R9, R0, R9 - rt:rt_print_int
+pi_nonneg47:
+351 - c5200003 - bne R9, R0, pi_div48 - rt:rt_print_int
+pi_zero50:
+352 - 41400030 - addi R10, R0, 48 - rt:rt_print_int
+353 - 89400001 - out R10, 1 - rt:rt_print_int
+354 - d000000c - jmp pi_done49 - rt:rt_print_int
+pi_div48:
+355 - 11a96000 - mod R13, R9, R12 - rt:rt_print_int
+356 - 4042fffc - addi R2, R2, -4 - rt:rt_print_int
+357 - 81a20000 - sw R13, 0(R2) - rt:rt_print_int
+358 - 416b0001 - addi R11, R11, 1 - rt:rt_print_int
+359 - 0d296000 - div R9, R9, R12 - rt:rt_print_int
+360 - c520fffa - bne R9, R0, pi_div48 - rt:rt_print_int
+pi_out54:
+361 - 4da20000 - lw R13, 0(R2) - rt:rt_print_int
+362 - 40420004 - addi R2, R2, 4 - rt:rt_print_int
+363 - 41ad0030 - addi R13, R13, 48 - rt:rt_print_int
+364 - 89a00001 - out R13, 1 - rt:rt_print_int
+365 - 416bffff - addi R11, R11, -1 - rt:rt_print_int
+366 - c560fffa - bne R11, R0, pi_out54 - rt:rt_print_int
+pi_done49:
+367 - 00800000 - add R4, R0, R0 - rt:rt_print_int
+368 - 4c23fffc - lw R1, -4(R3) - rt:rt_print_int
+369 - 4d230000 - lw R9, 0(R3) - rt:rt_print_int
+370 - 40430004 - addi R2, R3, 4 - rt:rt_print_int
+371 - 00690000 - add R3, R9, R0 - rt:rt_print_int
+372 - 58010000 - jr R1 - rt:rt_print_int
+rt_println_int:
+373 - 4042fff8 - addi R2, R2, -8 - rt:rt_println_int
+374 - 80620004 - sw R3, 4(R2) - rt:rt_println_int
+375 - 80220000 - sw R1, 0(R2) - rt:rt_println_int
+376 - 40620004 - addi R3, R2, 4 - rt:rt_println_int
+377 - d7ffffcd - jal rt_print_int - rt:rt_println_int
+378 - 4120000a - addi R9, R0, 10 - rt:rt_println_int
+379 - 89200001 - out R9, 1 - rt:rt_println_int
+380 - 00800000 - add R4, R0, R0 - rt:rt_println_int
+381 - 4c23fffc - lw R1, -4(R3) - rt:rt_println_int
+382 - 4d230000 - lw R9, 0(R3) - rt:rt_println_int
+383 - 40430004 - addi R2, R3, 4 - rt:rt_println_int
+384 - 00690000 - add R3, R9, R0 - rt:rt_println_int
+385 - 58010000 - jr R1 - rt:rt_println_int
+rt_len:
+386 - 4042fff8 - addi R2, R2, -8 - rt:rt_len
+387 - 80620004 - sw R3, 4(R2) - rt:rt_len
+388 - 80220000 - sw R1, 0(R2) - rt:rt_len
+389 - 40620004 - addi R3, R2, 4 - rt:rt_len
+390 - 4c840000 - lw R4, 0(R4) - rt:rt_len
+391 - 4c23fffc - lw R1, -4(R3) - rt:rt_len
+392 - 4d230000 - lw R9, 0(R3) - rt:rt_len
+393 - 40430004 - addi R2, R3, 4 - rt:rt_len
+394 - 00690000 - add R3, R9, R0 - rt:rt_len
+395 - 58010000 - jr R1 - rt:rt_len
+rt_input_int:
+396 - 4042fff8 - addi R2, R2, -8 - rt:rt_input_int
+397 - 80620004 - sw R3, 4(R2) - rt:rt_input_int
+398 - 80220000 - sw R1, 0(R2) - rt:rt_input_int
+399 - 40620004 - addi R3, R2, 4 - rt:rt_input_int
+400 - 41200000 - addi R9, R0, 0 - rt:rt_input_int
+401 - 41400001 - addi R10, R0, 1 - rt:rt_input_int
+402 - 4180000a - addi R12, R0, 10 - rt:rt_input_int
+403 - 41e00000 - addi R15, R0, 0 - rt:rt_input_int
+404 - 5d600000 - in R11, 0 - rt:rt_input_int
+405 - 41c0002d - addi R14, R0, 45 - rt:rt_input_int
+406 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+407 - c1c00002 - beq R14, R0, ii_notneg57 - rt:rt_input_int
+408 - 4140ffff - addi R10, R0, -1 - rt:rt_input_int
+409 - 5d600000 - in R11, 0 - rt:rt_input_int
+ii_notneg57:
+ii_loop56:
+410 - 41c0000a - addi R14, R0, 10 - rt:rt_input_int
+411 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+412 - c5c00022 - bne R14, R0, ii_done55 - rt:rt_input_int
+413 - 41c0000d - addi R14, R0, 13 - rt:rt_input_int
+414 - 21cb7000 - seq R14, R11, R14 - rt:rt_input_int
+415 - c5c0001f - bne R14, R0, ii_done55 - rt:rt_input_int
+416 - 41c00030 - addi R14, R0, 48 - rt:rt_input_int
+417 - 1dab7000 - slt R13, R11, R14 - rt:rt_input_int
+418 - c5a0001a - bne R13, R0, ii_bad58 - rt:rt_input_int
+419 - 41c0003a - addi R14, R0, 58 - rt:rt_input_int
+420 - 1dab7000 - slt R13, R11, R14 - rt:rt_input_int
+421 - c1a00017 - beq R13, R0, ii_bad58 - rt:rt_input_int
+422 - 41e00001 - addi R15, R0, 1 - rt:rt_input_int
+423 - 41c00030 - addi R14, R0, 48 - rt:rt_input_int
+424 - 05ab7000 - sub R13, R11, R14 - rt:rt_input_int
+425 - 1dc90000 - slt R14, R9, R0 - rt:rt_input_int
+426 - c5c00013 - bne R14, R0, ii_trap59 - rt:rt_input_int
+427 - 42000024 - addi R16, R0, 36 - rt:rt_input_int
+428 - 4e100000 - lw R16, 0(R16) - rt:rt_input_int
+429 - 1dd04800 - slt R14, R16, R9 - rt:rt_input_int
+430 - c5c0000f - bne R14, R0, ii_trap59 - rt:rt_input_int
+431 - 21c98000 - seq R14, R9, R16 - rt:rt_input_int
+432 - c1c00008 - beq R14, R0, ii_below_limit60 - rt:rt_input_int
+433 - 41c00001 - addi R14, R0, 1 - rt:rt_input_int
+434 - 21ca7000 - seq R14, R10, R14 - rt:rt_input_int
+435 - c5c00002 - bne R14, R0, ii_positive61 - rt:rt_input_int
+436 - 41c00008 - addi R14, R0, 8 - rt:rt_input_int
+437 - d0000001 - jmp ii_threshold62 - rt:rt_input_int
+ii_positive61:
+438 - 41c00007 - addi R14, R0, 7 - rt:rt_input_int
+ii_threshold62:
+439 - 1dce6800 - slt R14, R14, R13 - rt:rt_input_int
+440 - c5c00005 - bne R14, R0, ii_trap59 - rt:rt_input_int
+ii_below_limit60:
+441 - 09296000 - mul R9, R9, R12 - rt:rt_input_int
+442 - 01296800 - add R9, R9, R13 - rt:rt_input_int
+443 - 5d600000 - in R11, 0 - rt:rt_input_int
+444 - d3ffffdd - jmp ii_loop56 - rt:rt_input_int
+ii_bad58:
+445 - d0000000 - jmp ii_trap59 - rt:rt_input_int
+ii_trap59:
+446 - f8000007 - trap 7 - rt:rt_input_int
+ii_done55:
+447 - c1e0fffe - beq R15, R0, ii_trap59 - rt:rt_input_int
+448 - 41c00001 - addi R14, R0, 1 - rt:rt_input_int
+449 - 21ca7000 - seq R14, R10, R14 - rt:rt_input_int
+450 - c5c00001 - bne R14, R0, ii_pos63 - rt:rt_input_int
+451 - 05204800 - sub R9, R0, R9 - rt:rt_input_int
+ii_pos63:
+452 - 00890000 - add R4, R9, R0 - rt:rt_input_int
+453 - 4c23fffc - lw R1, -4(R3) - rt:rt_input_int
+454 - 4d230000 - lw R9, 0(R3) - rt:rt_input_int
+455 - 40430004 - addi R2, R3, 4 - rt:rt_input_int
+456 - 00690000 - add R3, R9, R0 - rt:rt_input_int
+457 - 58010000 - jr R1 - rt:rt_input_int

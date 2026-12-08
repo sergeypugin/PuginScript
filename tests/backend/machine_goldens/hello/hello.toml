@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = ""
+
+[output]
+data = "Hello, World!\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 266
+ticks_pipeline = 196
