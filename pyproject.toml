@@ -11,6 +11,9 @@ description = "Compiler and processor model for the PuginScript language"
 requires-python = ">=3.14"
 dependencies = []
 
+[project.scripts]
+puginscript = "src.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pyright>=1.1.414,<1.2",
