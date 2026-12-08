@@ -138,7 +138,7 @@
             <mxPoint x="370" y="190" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="YCHWA0aXH80L7_U3G475-88" connectable="0" parent="YCHWA0aXH80L7_U3G475-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="trap / halt" vertex="1">
+        <mxCell id="YCHWA0aXH80L7_U3G475-88" connectable="0" parent="YCHWA0aXH80L7_U3G475-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="trap instruction" vertex="1">
           <mxGeometry relative="1" x="0.1474" y="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
