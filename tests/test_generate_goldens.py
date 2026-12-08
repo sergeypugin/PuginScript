@@ -82,6 +82,24 @@ def test_write_toml_skips_none_fields(tmp_path: Path) -> None:
     ]
 
 
+def test_journal_excerpt_keeps_small_whole() -> None:
+    rows = [{"pc": index} for index in range(700)]
+    head, tail, skipped = _gg.journal_excerpt(rows)
+
+    assert head == rows
+    assert tail == []
+    assert skipped == 0
+
+
+def test_journal_excerpt_cuts_middle() -> None:
+    rows = [{"pc": index} for index in range(1000)]
+    head, tail, skipped = _gg.journal_excerpt(rows)
+
+    assert [row["pc"] for row in head] == list(range(500))
+    assert [row["pc"] for row in tail] == list(range(800, 1000))
+    assert skipped == 300
+
+
 def test_write_journal_one_line_per_command(tmp_path: Path) -> None:
     target = tmp_path / "sample.toml"
     _gg._write_journal(target, [{"pc": 0, "mnemonic": "li R1, 7", "chg": {"R1": 7}}])

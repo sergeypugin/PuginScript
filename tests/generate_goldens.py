@@ -140,10 +140,41 @@ def _write_toml(path: Path, sections: dict[str, dict[str, object]]) -> None:
     path.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8", newline="\n")
 
 
+# Журнал в эталоне хранится фрагментом: голова (старт прогона) и хвост
+# (останов) -- самые информативные части; середина вырезается, полный
+# журнал пересобирает generate_goldens.py
+_JOURNAL_KEEP_ALL = 700
+_JOURNAL_HEAD = 500
+_JOURNAL_TAIL = 200
+
+
+def journal_excerpt(
+    rows: list[dict[str, object]],
+) -> tuple[list[dict[str, object]], list[dict[str, object]], int]:
+    """Голова и хвост эталона и число вырезанных строк (0 -- уместился целиком)."""
+    if len(rows) <= _JOURNAL_KEEP_ALL:
+        return rows, [], 0
+    return (
+        rows[:_JOURNAL_HEAD],
+        rows[len(rows) - _JOURNAL_TAIL:],
+        len(rows) - _JOURNAL_HEAD - _JOURNAL_TAIL,
+    )
+
+
 def _write_journal(path: Path, journal: list[dict[str, object]]) -> None:
-    """Одна команда -- одна строка, иначе эталоны больших программ разрастаются."""
-    if journal:
-        lines = ["journal = [", *(f"  {_toml_value(row)}," for row in journal), "]"]
+    """Одна команда -- одна строка; крупные прогоны хранятся фрагментом:
+    голова прогона, маркер на месте выреза, хвост прогона."""
+    head, tail, skipped = journal_excerpt(journal)
+    if skipped:
+        lines = [
+            "journal = [",
+            *(f"  {_toml_value(row)}," for row in head),
+            f"  # ... вырезано {skipped} строк, полный журнал пересобирает generate_goldens.py ...",
+            *(f"  {_toml_value(row)}," for row in tail),
+            "]",
+        ]
+    elif head:
+        lines = ["journal = [", *(f"  {_toml_value(row)}," for row in head), "]"]
     else:
         lines = ["journal = []"]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

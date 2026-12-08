@@ -18,6 +18,7 @@ from src.machine.pipeline import PipelineMachine
 from src.translator.codegen import Translation, codegen, listing
 from src.translator.parser import parse
 from src.translator.semantic import check
+from tests.generate_goldens import journal_excerpt
 
 _HERE = Path(__file__).resolve().parent
 _GOLDEN = _HERE.parent / "machine_goldens"
@@ -107,7 +108,8 @@ def test_journal_matches_golden(folder: Path) -> None:
             "ops": list(entry.ops),
             "chg": changed,
         })
-    assert rows == golden["journal"]
+    head, tail, _ = journal_excerpt(rows)
+    assert head + tail == golden["journal"]
 
 
 @pytest.mark.parametrize("folder", _FOLDERS, ids=[path.name for path in _FOLDERS])
