@@ -4,7 +4,7 @@ codegen() возвращает Translation:
 - static -- байтовый образ секции данных (Little Endian, слово 0 = 0)
 - code -- список Instruction для памяти команд (PC = 0)
 - listing -- текстовый листинг с именами меток (render_listing)
-- binary -- загрузочный `.bin` (pack_bin из src/machine/isa.py)
+- binary -- загрузочный `.bin` (pack_bin из src/isa.py)
 
 Следует соглашению из docs/ISA.md:
 - R0 -- ноль
@@ -25,8 +25,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.machine.config import MAX_ARRAY_ELEMENTS, MAX_STATIC_SIZE
-from src.machine.isa import (
+from src.isa import (
     ARG_REGISTERS as ARG_REGS,
     FP_REGISTER as FP,
     HP_REGISTER as HP,
@@ -56,6 +55,7 @@ from src.machine.isa import (
     listing_line,
     pack_bin,
 )
+from src.machine.config import MAX_ARRAY_ELEMENTS, MAX_STATIC_SIZE
 from src.translator.runtime_helpers import NEWLINE_CODE, RuntimeEmitter, RuntimeHelpers
 from src.translator.semantic import ConstSymbol, FuncSymbol, SemResult, VarSymbol
 from src.translator.syntax_tree import (

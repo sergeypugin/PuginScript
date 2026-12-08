@@ -3,8 +3,7 @@
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
-from src.machine.config import INPUT_BUFFER_SIZE
-from src.machine.isa import (
+from src.isa import (
     ARG_REGISTERS as ARG_REGS,
     FP_REGISTER as FP,
     HP_REGISTER as HP,
@@ -20,6 +19,7 @@ from src.machine.isa import (
     TRAP_NEGATIVE_POWER,
     ZERO_REGISTER as ZERO,
 )
+from src.machine.config import INPUT_BUFFER_SIZE
 
 NEWLINE_CODE = 10  # байт перевода строки в выходном потоке
 CARRIAGE_RETURN_CODE = 13  # байт возврата каретки: тоже заканчивает строку ввода
@@ -550,7 +550,7 @@ class RuntimeEmitter:
         self._emit_mv(RESULT_REG, ZERO)
         self._emit_jmp("str_eq_return")
         self._define_label(done)
-        self._emit_mv(RESULT_REG, 1)
+        self._emit_mvi(RESULT_REG, 1)
         self._define_label("str_eq_return")
         self._free_temp(left)
         self._free_temp(right)
@@ -629,6 +629,11 @@ class RuntimeEmitter:
         self._emit_lui(tval, 0xFFFF)
         self._emit_ori(tval, tval, 0xFFFC)
         self._emit_and(HP, HP, tval)
+        mem_ok = self._new_label("its_mem_ok")
+        self._emit_slt(tmp, SP, HP)
+        self._emit_beq(tmp, ZERO, mem_ok)
+        self._emit_trap(TRAP_HEAP)
+        self._define_label(mem_ok)
 
         # '\0' в конце
         self._emit_mv(ptr, str_start)
@@ -674,6 +679,11 @@ class RuntimeEmitter:
         self._emit_mv(str_start, HP)
         self._emit_addi(tmp, ZERO, 12)
         self._emit_add(HP, HP, tmp)
+        min_mem_ok = self._new_label("its_min_mem_ok")
+        self._emit_slt(tmp, SP, HP)
+        self._emit_beq(tmp, ZERO, min_mem_ok)
+        self._emit_trap(TRAP_HEAP)
+        self._define_label(min_mem_ok)
         self._emit_addi(tmp, ZERO, 45)
         self._emit_sb(tmp, str_start, 0)
         self._load_const(tval, self._add_string(str(INT32_MIN_WORD)))

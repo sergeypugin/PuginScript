@@ -50,6 +50,6 @@ select = ["E", "F", "I", "UP", "B", "W"]
 combine-as-imports = true
 
 [tool.ruff.lint.per-file-ignores]
-# для [isa.py](src/machine/isa.py) отключено правило, т.к.
+# для [isa.py](src/isa.py) отключено правило, т.к.
 # классы `R`, `I`, `S`, `B` -- имена форматов инструкций
-"src/machine/isa.py" = ["E742"]
+"src/isa.py" = ["E742"]

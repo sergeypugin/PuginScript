@@ -79,10 +79,12 @@ class ISAError(Exception):
     """Ошибка кодирования инструкции ISA (регистр, immediate или смещение за диапазоном)."""
 
 
-def _opcode(mnemonic: str) -> int:
+def _opcode(mnemonic: str, allowed: frozenset[str] | None = None) -> int:
     op = OPCODE.get(mnemonic)
     if op is None:
         raise ISAError(f"неизвестная мнемоника инструкции: {mnemonic}")
+    if allowed is not None and mnemonic not in allowed:
+        raise ISAError(f"мнемоника {mnemonic} не поддерживается этим форматом")
     return op
 
 
@@ -195,7 +197,9 @@ def encode(ins: Instruction) -> int:
     if isinstance(ins, int):
         raise ISAError("encode получает инструкцию, а не закодированное слово")
     if isinstance(ins, R):
-        op = _opcode(ins.mnemonic)
+        op = _opcode(ins.mnemonic, frozenset((
+            "add", "sub", "mul", "div", "mod", "and", "or", "slt", "seq",
+        )))
         return (
             (op << OPCODE_SHIFT)
             | (_reg(ins.rd) << 21)
@@ -203,7 +207,11 @@ def encode(ins: Instruction) -> int:
             | (_reg(ins.rs2) << 11)
         )
     if isinstance(ins, I):
-        op = _opcode(ins.mnemonic)
+        op = _opcode(ins.mnemonic, frozenset((
+            "addi", "lui", "ori", "lw", "lb", "lbu",
+        )))
+        if ins.mnemonic == "lui" and ins.rs1 != 0:
+            raise ISAError("lui требует нулевого Rs1")
         imm = _imm16(ins.imm, unsigned=ins.mnemonic in ("lui", "ori"))
         return (
             (op << OPCODE_SHIFT)
@@ -212,7 +220,7 @@ def encode(ins: Instruction) -> int:
             | imm
         )
     if isinstance(ins, S):
-        op = _opcode(ins.mnemonic)
+        op = _opcode(ins.mnemonic, frozenset(("sw", "sb")))
         off = _imm16(ins.off, unsigned=ins.mnemonic == "out")
         return (
             (op << OPCODE_SHIFT)
@@ -221,7 +229,7 @@ def encode(ins: Instruction) -> int:
             | off
         )
     if isinstance(ins, B):
-        op = _opcode(ins.mnemonic)
+        op = _opcode(ins.mnemonic, frozenset(("beq", "bne")))
         return (
             (op << OPCODE_SHIFT)
             | (_reg(ins.rs1) << 21)
@@ -229,7 +237,7 @@ def encode(ins: Instruction) -> int:
             | _imm16(ins.disp)
         )
     if isinstance(ins, J):
-        return (_opcode(ins.mnemonic) << OPCODE_SHIFT) | _imm26(ins.disp)
+        return (_opcode(ins.mnemonic, frozenset(("jmp", "jal"))) << OPCODE_SHIFT) | _imm26(ins.disp)
     if isinstance(ins, Jr):
         return (OPCODE["jr"] << OPCODE_SHIFT) | (_reg(ins.rs) << 16)
     if isinstance(ins, In):
@@ -348,6 +356,8 @@ def pack_bin(static: bytes, code: list[Instruction]) -> bytes:
     4 байта static_size, затем static_size байт образа
     статики, затем слова инструкций.
     """
+    if len(static) % 4 != 0:
+        raise ISAError(f"static_size не кратен 4: {len(static)}")
     out = bytearray(len(static).to_bytes(4, "little"))
     out += static
     for ins in code:
