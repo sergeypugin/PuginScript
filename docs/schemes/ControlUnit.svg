@@ -85,9 +85,9 @@
 </g>
 <g data-cell-id="YCHWA0aXH80L7_U3G475-51">
 <g transform="translate(0.5,0.5)">
-<path d="M 0 63 L 0 40 L 330 40 L 330 63" fill="#f8cecc" stroke="#b85450" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(248, 206, 204), rgb(81, 45, 43)); stroke: light-dark(rgb(184, 84, 80), rgb(215, 129, 126));"/>
-<path d="M 0 63 L 0 300 L 330 300 L 330 63" fill="none" stroke="#b85450" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(184, 84, 80), rgb(215, 129, 126));"/>
-<path d="M 0 63 L 330 63" fill="none" stroke="#b85450" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(184, 84, 80), rgb(215, 129, 126));"/>
+<path d="M 0 63 L 0 40 L 330 40 L 330 63" fill="#ffffff" stroke="#000000" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+<path d="M 0 63 L 0 300 L 330 300 L 330 63" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+<path d="M 0 63 L 330 63" fill="none" stroke="#000000" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
@@ -363,9 +363,9 @@
 </g>
 <g data-cell-id="YCHWA0aXH80L7_U3G475-52">
 <g transform="translate(0.5,0.5)">
-<path d="M 380 63 L 380 40 L 700 40 L 700 63" fill="#d0cee2" stroke="#56517e" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(208, 206, 226), rgb(59, 57, 74)); stroke: light-dark(rgb(86, 81, 126), rgb(164, 160, 198));"/>
-<path d="M 380 63 L 380 300 L 700 300 L 700 63" fill="none" stroke="#56517e" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(86, 81, 126), rgb(164, 160, 198));"/>
-<path d="M 380 63 L 700 63" fill="none" stroke="#56517e" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(86, 81, 126), rgb(164, 160, 198));"/>
+<path d="M 380 63 L 380 40 L 700 40 L 700 63" fill="none" stroke="default" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+<path d="M 380 63 L 380 300 L 700 300 L 700 63" fill="none" stroke="default" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
+<path d="M 380 63 L 700 63" fill="none" stroke="default" stroke-miterlimit="10" pointer-events="none" style="stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
@@ -634,7 +634,7 @@
 </g>
 <g data-cell-id="YCHWA0aXH80L7_U3G475-85">
 <g transform="translate(0.5,0.5)">
-<rect x="305" y="0" width="100" height="30" fill="#d5e8d4" stroke="#82b366" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+<rect x="305" y="0" width="100" height="30" fill="none" stroke="default" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>

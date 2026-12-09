@@ -25,7 +25,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="YCHWA0aXH80L7_U3G475-51" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ControlUnit" vertex="1">
+        <mxCell id="YCHWA0aXH80L7_U3G475-51" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="ControlUnit" vertex="1">
           <mxGeometry height="260" width="330" x="320" y="130" as="geometry">
             <mxRectangle height="30" width="110" x="320" y="130" as="alternateBounds" />
           </mxGeometry>
@@ -143,7 +143,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="YCHWA0aXH80L7_U3G475-52" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=#d0cee2;strokeColor=#56517e;" value="DataPath.IF" vertex="1">
+        <mxCell id="YCHWA0aXH80L7_U3G475-52" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=default;" value="DataPath.IF" vertex="1">
           <mxGeometry height="260" width="320" x="700" y="130" as="geometry">
             <mxRectangle height="30" width="90" x="720" y="130" as="alternateBounds" />
           </mxGeometry>
@@ -228,7 +228,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="YCHWA0aXH80L7_U3G475-85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Pipeline.hazard" vertex="1">
+        <mxCell id="YCHWA0aXH80L7_U3G475-85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=default;" value="Pipeline.hazard" vertex="1">
           <mxGeometry height="30" width="100" x="625" y="90" as="geometry" />
         </mxCell>
         <mxCell id="YCHWA0aXH80L7_U3G475-39" edge="1" parent="1" source="YCHWA0aXH80L7_U3G475-65" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;jumpStyle=gap;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23445d;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=classic;dashed=1;fillColor=#bac8d3;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="YCHWA0aXH80L7_U3G475-5">

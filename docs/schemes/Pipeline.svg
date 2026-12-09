@@ -167,7 +167,7 @@
 </g>
 <g data-cell-id="82EQmnUYZyu3342rF63R-13">
 <g transform="translate(0.5,0.5)">
-<rect x="160" y="60" width="40" height="210" fill="#d5e8d4" stroke="#82b366" transform="rotate(180,180,165)" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+<rect x="160" y="60" width="40" height="210" fill="none" stroke="default" transform="rotate(180,180,165)" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
@@ -244,7 +244,7 @@
 </g>
 <g data-cell-id="82EQmnUYZyu3342rF63R-32">
 <g transform="translate(0.5,0.5)">
-<rect x="360" y="60" width="40" height="210" fill="#d5e8d4" stroke="#82b366" transform="rotate(180,380,165)" pointer-events="all" style="fill: light-dark(rgb(213, 232, 212), rgb(31, 47, 30)); stroke: light-dark(rgb(130, 179, 102), rgb(68, 110, 44));"/>
+<rect x="360" y="60" width="40" height="210" fill="none" stroke="default" transform="rotate(180,380,165)" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
@@ -504,7 +504,7 @@
 </g>
 <g data-cell-id="82EQmnUYZyu3342rF63R-65">
 <g transform="translate(0.5,0.5)">
-<rect x="540" y="200" width="120" height="80" fill="#f8cecc" stroke="#b85450" pointer-events="all" style="fill: light-dark(rgb(248, 206, 204), rgb(81, 45, 43)); stroke: light-dark(rgb(184, 84, 80), rgb(215, 129, 126));"/>
+<rect x="540" y="200" width="120" height="80" fill="#ffffff" stroke="#000000" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
@@ -608,7 +608,7 @@
 </g>
 <g data-cell-id="82EQmnUYZyu3342rF63R-102">
 <g transform="translate(0.5,0.5)">
-<rect x="420" y="290" width="110" height="50" fill="#f8cecc" stroke="#b85450" pointer-events="all" style="fill: light-dark(rgb(248, 206, 204), rgb(81, 45, 43)); stroke: light-dark(rgb(184, 84, 80), rgb(215, 129, 126));"/>
+<rect x="420" y="290" width="110" height="50" fill="#ffffff" stroke="#000000" pointer-events="all" style="fill: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); stroke: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"/>
 </g>
 <g>
 <g>
