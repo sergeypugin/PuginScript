@@ -10,9 +10,9 @@
 
 ## Data Path
 
-[DataPath.drawio](DataPath.drawio) | [DataPath.svg](DataPath.svg)
+[DataPath.drawio](schemes/DataPath.drawio) | [DataPath.svg](schemes/DataPath.svg)
 
-![](DataPath.svg)
+![](schemes/DataPath.svg)
 
 > [!note]
 > - Подписи ёмкости на схеме максимальные: размер RAM задаётся в [src/machine/config.py](../src/machine/config.py)), а PMIO обрабатывается всегда как два порта (`0` -- ввод, `1` -- вывод; обращение к другим портам -- `trap 5`)
@@ -52,9 +52,9 @@
 
 ## Control Unit
 
-[ControlUnit.drawio](ControlUnit.drawio) | [ControlUnit.svg](ControlUnit.svg)
+[ControlUnit.drawio](schemes/ControlUnit.drawio) | [ControlUnit.svg](schemes/ControlUnit.svg)
 
-![](ControlUnit.svg)
+![](schemes/ControlUnit.svg)
 
 > [!note]
 > - Схема состоит из двух элементов: микроуровень + командный уровень (PC-кольцо в датапасе). Также есть вывод сигналов в блок *hazard*.
@@ -65,11 +65,11 @@
 
 ## Pipeline
 
-[Pipeline.drawio](Pipeline.drawio) | [Pipeline.svg](Pipeline.svg)
+[Pipeline.drawio](schemes/Pipeline.drawio) | [Pipeline.svg](schemes/Pipeline.svg)
 
-> Очень полезно было изучить MIPS. Немало в pipeline было взято именно оттуда. [Скачанный svg архитектуры MIPS](MIPS_Architecture_(Pipelined).svg)
+> Очень полезно было изучить MIPS. Немало в pipeline было взято именно оттуда. [Скачанный svg архитектуры MIPS](schemes/MIPS_Architecture_(Pipelined).svg)
 
-![](Pipeline.svg)
+![](schemes/Pipeline.svg)
 
 > [!note]
 > - Три стадии: IF, ID, EX, где EX вобрал MEM и WB
