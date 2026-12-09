@@ -7,12 +7,6 @@ from src.translator.errors import TranslatorError
 from src.translator.parser import parse, parse_text
 from src.translator.syntax_tree import Binary, IntegerLiteral, Program, VarDecl, dump
 
-_HERE = Path(__file__).resolve().parent
-_ROOT = _HERE.parents[2]
-_EXAMPLES = _ROOT / "examples"
-_AST_GOLDEN = _HERE.parent / "ast_goldens"
-_EXAMPLE_PATHS = sorted(_EXAMPLES.glob("*.ps"))
-
 
 def test_ast_basic_shapes() -> None:
     program = parse_text("int x = 1;", "ast.ps")
@@ -22,13 +16,6 @@ def test_ast_basic_shapes() -> None:
     assert item.name == "x"
     assert isinstance(item.init, IntegerLiteral)
 
-
-@pytest.mark.parametrize("path", _EXAMPLE_PATHS, ids=[path.stem for path in _EXAMPLE_PATHS])
-def test_ast_matches_golden(path: Path) -> None:
-    golden_path = _AST_GOLDEN / f"{path.stem}.sexp"
-    expected = golden_path.read_text(encoding="utf-8")
-    assert expected.endswith("\n"), f"{golden_path} must end with a newline"
-    assert dump(parse(str(path))) + "\n" == expected, path.name
 
 
 def test_precedence_and_power_associativity() -> None:

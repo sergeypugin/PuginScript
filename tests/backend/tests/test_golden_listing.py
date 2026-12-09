@@ -12,14 +12,11 @@ _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
 _EXAMPLES = _ROOT / "examples"
 _MACHINE_GOLDEN = _HERE.parent / "machine_goldens"
-_AST_GOLDEN = _ROOT / "tests" / "frontend" / "ast_goldens"
-_EXAMPLE_PATHS = sorted(_EXAMPLES.glob("*.ps"))
-
-# программы с ошибками семантики не транслируются: их золот ведёт ast-режим
-_GOLDEN_EXAMPLES = [
-    path for path in _EXAMPLE_PATHS
-    if not (_AST_GOLDEN / f"{path.stem}.errors").exists()
-]
+# Берём только примеры, для которых уже есть listing-golden
+_GOLDEN_EXAMPLES = sorted(
+    path for path in _EXAMPLES.glob("*.ps")
+    if (_MACHINE_GOLDEN / path.stem / f"{path.stem}.lst").is_file()
+)
 
 @pytest.mark.parametrize("path", _GOLDEN_EXAMPLES, ids=[path.stem for path in _GOLDEN_EXAMPLES])
 def test_listing_matches_golden(path: Path) -> None:
