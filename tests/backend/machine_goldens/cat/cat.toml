@@ -10,5 +10,5 @@ data = "Hi\n"
 [results]
 stop = "input exhausted"
 exit_code = 0
-ticks = 80
-ticks_pipeline = 56
+ticks = 60
+ticks_pipeline = 43
