@@ -13,6 +13,7 @@
 - [Не Python](#не-python)
   - [.editorconfig](#editorconfig)
   - [GitHub Actions](#github-actions)
+- [Запуск](#запуск)
 
 ## Конфигурация
 
@@ -43,7 +44,7 @@ python -m pip install -e ".[dev]"
 
 ### Python 3.14
 
-Проект требует Python 3.14.
+Проект требует Python 3.14 или новее.
 
 > Причина -- [PEP 649](https://peps.python.org/pep-0649/). PEP (Python Enhancement Proposal) -- официальный процесс предложений по развитию Python: каждый PEP описывает одно изменение языка или инфраструктуры. PEP 649 предлагает вычислять аннотации отложенно, и с Python 3.14 это поведение стало стандартным: выражения в аннотациях не вычисляются при объявлении класса или функции, а вычисляются только тогда, когда их кто-то запросил. В 3.13 и старше аннотации вычислялись сразу, поэтому ссылка на класс, объявленный ниже по файлу, роняла импорт с `NameError`.
 
@@ -55,16 +56,16 @@ python -m pytest
 ```
 
 Тесты лежат в [tests/](../tests/):
-- [tests/frontend/](../tests/frontend/): лексер, парсер, семантика и golden-тесты AST
-- [tests/backend/](../tests/backend/): кодоген, кодирование ISA и модель процессора
+- [tests/frontend/tests/](../tests/frontend/tests/): лексер, парсер, семантика и golden-тесты AST
+- [tests/backend/tests/](../tests/backend/tests/): кодоген, кодирование ISA и модель процессора
 
 > Файлы из [examples/](../examples/) используются одновременно и как примеры, и как входы golden-тестов.
 
 ### Golden-файлы
 
 Эталоны -- зафиксированные в репозитории файлы, с которыми тесты сверяют вывод транслятора и модели:
-- [AST](../tests/frontend/golden/ast/)
-- [машинные прогоны](../tests/backend/golden/machine/) -- папка на программу: исходник (+ включаемые `.h`), `.bin`, `.lst` и `.toml` с прогоном
+- [AST](../tests/frontend/ast_goldens/)
+- [машинные прогоны](../tests/backend/machine_goldens/) -- папка на программу: исходник (+ включаемые `.h`), `.bin`, `.lst` и `.journal.toml` с прогоном; сводка прогона -- в `.toml`
 
 Пересобирает их один скрипт -- [tests/generate_goldens.py](../tests/generate_goldens.py), запуск вручную с корня проекта.
 
@@ -133,3 +134,12 @@ python -m ruff check . --fix
 ### GitHub Actions
 
 Workflow [python.yml](../.github/workflows/python.yml) на каждый push и PR ставит Python 3.14 и по порядку запускает три проверки: `ruff check .`, `pytest -q`, `pyright`. Упавшая проверка краснит коммит.
+
+## Запуск
+
+Три точки входа: `puginscript` из `[project.scripts]`, `python -m src.translator` и `python -m src.machine`:
+```bash
+puginscript program.ps               # трансляция + модель
+python -m src.translator program.ps  # только трансляция
+python -m src.machine program.bin    # только модель
+```

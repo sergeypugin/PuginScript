@@ -18,6 +18,7 @@
 - [Ошибки](#ошибки)
 
 ## Общая схема
+
 ```mermaid
 flowchart TD
     src["текст программы: файлы .ps и .h"]
@@ -26,11 +27,11 @@ flowchart TD
     ast["AST: Program из узлов (syntax_tree.py)"]
     sem["SemResult: проверки, main, const"]
     err["ошибки: файл:строка:колонка"]
-    bin["код: static_bytes + list[Instruction] (codegen.py)"]
+    bin["код: Translation (codegen.py)"]
     art["артефакты: .bin и .lst"]
     cpu["модель процессора"]
     src -- "lexer.py: вырезаем куски" --> lexemes
-    lexemes -- "lexer.py: KEYWORDS и таблицы операций" --> toks
+    lexemes -- "lexer.py: словари KEYWORDS, TWO_CHAR_OPS, ONE_CHAR_OPS" --> toks
     toks -- "parser.py: рекурсивный спуск" --> ast
     ast -- "semantic.py: check()" --> sem
     toks -. "parser.py: первая ошибка -- стоп" .-> err
@@ -50,7 +51,7 @@ flowchart LR
     src -- "parse(file_path)" --> ast["Program"]
     ast -. "dump(program)" .-> sexp["S-выражение"]
     ast -- "check(program)" --> sem["SemResult"]
-    sem -- "codegen(program, result)" --> bin["static_bytes + list[Instruction]"]
+    sem -- "codegen(program, result)" --> bin["Translation"]
 ```
 
 `parse(file_path)` сам читает файл и запускает лексер, поэтому его вход -- путь, а не готовые токены. По отдельности этапы вызываемы, но обычно работают под CLI -- [CLI: точка входа](#cli-точка-входа)
@@ -84,13 +85,7 @@ flowchart TD
     nodes2 --> prog
 ```
 
-Проверки пути в `_include()`: не пустой, без NUL-символа, не абсолютный и без диска (`os.path.isabs`, `os.path.splitdrive`), без `..`, расширение только `.ps` или `.h`. Повторное включение и циклы отсекаются множеством уже включённых путей после `os.path.normcase(os.path.abspath(...))`. Рекурсивный хвост ([src/translator/parser.py](../src/translator/parser.py)):
-```python
-self._included.add(target)
-text = _read_source(target, path_token.location)
-nested = _FileParser(lex(text, target), target, self._included)
-return nested.parse_program().items
-```
+Проверки пути в `_include()`: не пустой, без NUL-символа, не абсолютный и без диска, без `..`, а расширение только `.ps` или `.h`.
 
 ### syntax_tree.py: узлы дерева
 
@@ -99,14 +94,10 @@ return nested.parse_program().items
 ### semantic.py: семантика
 
 Семантическая проверка проходит по готовому дереву в несколько этапов: сначала объявляются `const` и функции, затем проверяется верхний уровень, после этого -- тела функций. Проверяются имена и области видимости, типы выражений и вызовов, чтение переменных только после инициализации, `return` на всех путях у функций с типом, наличие и единственность `main`, вычисление compile-time-констант. В отличие от лексера и парсера, ошибки не останавливают проверку: они копятся в `SemResult.errors` и выводятся все разом
-```python
-def check(program: Program) -> SemResult:
-    return _Checker().run(program)
-```
 
 ### codegen.py: кодоген
 
-Кодогенерация идёт по уже проверенному дереву: `codegen(program, result)` принимает `Program` и `SemResult` и возвращает `(static_bytes, code_instructions)` -- байтовый образ секции данных и список инструкций для памяти команд. При семантических ошибках генерация не запускается, поэтому кодоген не повторяет проверки типов. Вместо этого он выпускает проверки времени исполнения, которые семантика сделать не может: границы массива, переполнение в `input_int`, размер и переполнение кучи в `new` -- всё это условные переходы на `trap`
+Кодогенерация идёт по уже проверенному дереву: `codegen(program, result)` принимает `Program` и `SemResult` и возвращает `Translation` -- структуру с байтовым образом секции данных (`static`), списком инструкций для памяти команд (`code`), листингом и картой исходников. При семантических ошибках генерация не запускается, поэтому кодоген не повторяет проверки типов. Вместо этого он выпускает проверки времени исполнения, которые семантика сделать не может: границы массива, переполнение в `input_int`, размер и переполнение кучи в `new` -- всё это условные переходы на `trap`
 
 Соглашение о регистрах и пролог/эпилог функций описаны в [разделе «Регистры» спецификации ISA](ISA.md#регистры): локальные переменные лежат в кадре со смещениями от `FP`, вызов -- `jal`, возврат -- `jr R1`
 
@@ -129,7 +120,7 @@ flowchart TD
     cg["codegen.py: Codegen"]
     rt["runtime_helpers.py: RuntimeEmitter + RuntimeHelpers"]
     cfg["machine/config.py: параметры памяти и буфера"]
-    out["static_bytes + list[Instruction]"]
+    out["Translation"]
     ast --> cg
     cfg --> cg
     cg --> rt
@@ -195,11 +186,11 @@ flowchart LR
     hazard -- "redirect: flush, PC <- цель" --> imem
 ```
 
-Запуск -- CLI модели ([README](../README.md#модель-процессора)): `python -m src.machine prog.bin` (по умолчанию -- конвейерная машина, `--no-pipeline` переключает на классическую); журнал и эталонные прогоны -- в golden-папках [tests/backend/golden/machine](../tests/backend/golden/machine)
+Запуск -- CLI модели ([README](../README.md#модель-процессора)): `python -m src.machine prog.bin` (по умолчанию -- конвейерная машина, `--no-pipeline` переключает на классическую); журнал и эталонные прогоны -- в golden-папках [tests/backend/machine_goldens](../tests/backend/machine_goldens)
 
 ## Сквозной пример
 
-Файлы из [examples/](../examples/) используются и как примеры, и как входы golden-тестов: ожидаемое AST каждого примера хранится S-выражением в [tests/frontend/golden/ast/](../tests/frontend/golden/ast/).
+Файлы из [examples/](../examples/) используются и как примеры, и как входы golden-тестов: ожидаемое AST каждого примера хранится S-выражением в [tests/frontend/ast_goldens/](../tests/frontend/ast_goldens/)
 
 Токены [constants_demo.ps](../examples/constants_demo.ps). Формат строки: сорт токена, лексема в кавычках, место в исходнике `файл:строка:колонка`:
 ```text
