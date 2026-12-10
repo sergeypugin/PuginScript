@@ -787,7 +787,7 @@ class Codegen:
             return Type("int")
         if isinstance(expr, Index):
             base_t = self._expr_type(expr.base)
-            if base_t.base == "str":
+            if not base_t.is_array and base_t.base == "str":
                 return Type("int")
             return Type(base_t.base, False)
         if isinstance(expr, Call):
@@ -895,7 +895,7 @@ class Codegen:
         result = self._alloc_temp()
 
         base_t = self._expr_type(e.base)
-        if base_t.base == "str":
+        if base_t.base == "str" and not base_t.is_array:
             length_reg = self._alloc_temp()
             self._emit_mv(RESULT_REG, base_val)
             saved = self._save_temps()
@@ -996,7 +996,7 @@ class Codegen:
             reg = self._compile_expr(args[0])
             self._emit_mv(RESULT_REG, reg)
             saved = self._save_temps()
-            if arg_type.base == "str":
+            if arg_type.base == "str" and not arg_type.is_array:
                 self._emit_jal("rt_len_str")
             else:
                 self._emit_jal("rt_len")
