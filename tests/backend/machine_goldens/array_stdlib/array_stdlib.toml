@@ -1,0 +1,14 @@
+[config]
+mode = "base"
+
+[input]
+data = ""
+
+[output]
+data = "true\n[9, 2, 3]\n[1, 2, 3]\n[1, 2, 3]\ntrue\n[false, false]\n[true, false]\n[true, false]\n[alpha, beta]\n"
+
+[results]
+stop = "halt"
+exit_code = 0
+ticks = 10000
+ticks_pipeline = 6948

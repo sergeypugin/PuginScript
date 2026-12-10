@@ -28,8 +28,8 @@ def test_array_assignment_aliases_same_storage() -> None:
     ) == b"1\n"
 
 
-def test_system_array_copy_example() -> None:
-    source = _ROOT / "examples" / "array_copy.ps"
+def test_system_array_stdlib_example() -> None:
+    source = _ROOT / "examples" / "array_stdlib.ps"
     program = parse(str(source))
     result = check(program)
     assert not result.errors, result.errors
@@ -37,7 +37,17 @@ def test_system_array_copy_example() -> None:
     machine = Machine.from_bin(codegen(program, result).binary)
     machine.run()
 
-    assert machine.output == b"true\n9\n1\n1\ntrue\ntrue\ntrue\n"
+    assert machine.output == (
+        b"true\n"
+        b"[9, 2, 3]\n"
+        b"[1, 2, 3]\n"
+        b"[1, 2, 3]\n"
+        b"true\n"
+        b"[false, false]\n"
+        b"[true, false]\n"
+        b"[true, false]\n"
+        b"[alpha, beta]\n"
+    )
 
 
 def test_array_copy_requires_equal_lengths_and_preserves_destination() -> None:

@@ -37,7 +37,7 @@ def test_collect_includes_finds_nested() -> None:
     root = Path(__file__).resolve().parents[1]
     assert _gg._collect_includes(root / "examples" / "constants_demo.ps") == ["constants.h"]
     assert _gg._collect_includes(root / "examples" / "hello.ps") == []
-    assert _gg._collect_includes(root / "examples" / "array_copy.ps") == []
+    assert _gg._collect_includes(root / "examples" / "array_stdlib.ps") == []
 
 
 def test_collect_includes_walks_nested(tmp_path: Path) -> None:
