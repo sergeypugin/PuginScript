@@ -295,6 +295,8 @@ python -m src.translator program.ps [-o OUTDIR] [--listing]
 - без конвейера -- машинный цикл: fetch + микропрограмма
 - конвейер -- 3 стадии IF, ID, EX
 
+Схема датапаса и сигналов управления -- в [docs/schemes.md](docs/schemes.md)
+
 Запуск модели:
 ```bash
 python -m src.machine prog.bin [--input FILE] [--no-pipeline] [--max-ticks N] [--journal FILE]

@@ -133,7 +133,7 @@ python -m ruff check . --fix
 
 ### GitHub Actions
 
-Workflow [python.yml](../.github/workflows/python.yml) на каждый push и PR ставит Python 3.14 и по порядку запускает три проверки: `ruff check .`, `pytest -q`, `pyright`. Упавшая проверка краснит коммит.
+Workflow [python.yml](../.github/workflows/python.yml) на каждый push и PR ставит Python 3.14 и по порядку запускает три проверки: `ruff check .`, `pytest`, `pyright`. Упавшая проверка краснит коммит.
 
 ## Запуск
 
