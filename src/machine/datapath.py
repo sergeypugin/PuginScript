@@ -1,6 +1,6 @@
 """Дата-пас процессора
 
-Компоненты повторяют схему docs/DataPath.drawio, контракты сигналов -- в
+Компоненты повторяют схему docs/schemes/DataPath.svg, контракты сигналов -- в
 docs/schemes.md (Data Path и "Сигналы управления от CU"). Модель тактируется
 целиком: один вызов tick() -- один такт; комбинационная логика считается от
 "старых" значений регистров, защёлкивание происходит в конце такта.
@@ -229,12 +229,10 @@ class Ext:
 
 
 class Ext8to32:
-    """Адаптер ширины между RAM и трактом данных (Ext 8/32>32 на схеме).
+    """Адаптер ширины на пути RAM -> тракт данных (Ext 8/32>32 на схеме).
 
-    К регистрам:
-        слово проходит целиком, байт расширяется нулевым (lbu) или знаковым (lb) образом.
-    К памяти:
-        для sb уходит младший байт значения, для sw -- полное слово (провода /8 и /32 на схеме).
+    Слово проходит целиком, байт расширяется нулевым (lbu) или знаковым (lb) образом.
+    Запись в RAM адаптера не требует: маску до слова/байта накладывает сама Ram.write.
     """
 
     @staticmethod
@@ -245,12 +243,6 @@ class Ext8to32:
         if size is MemSize.BYTE:
             return byte
         return sext(byte, 8)
-
-    @staticmethod
-    def to_mem(size: MemSize, value: int) -> int:
-        if size is MemSize.WORD:
-            return value & WORD_MASK
-        return value & 0xFF
 
 
 class Ram:
@@ -277,13 +269,17 @@ class Ram:
             return int.from_bytes(self._data[addr:addr + 4], "little")
         return self._data[addr]
 
-    def write(self, addr: int, value: int, size: MemSize) -> None:
+    def write(self, addr: int, value: int, size: MemSize) -> int:
+        """Пишет слово или байт; возвращает записанное значение."""
         if not self._check(addr, size):
-            return
+            return 0
         if size is MemSize.WORD:
-            self._data[addr:addr + 4] = (value & WORD_MASK).to_bytes(4, "little")
+            stored = value & WORD_MASK
+            self._data[addr:addr + 4] = stored.to_bytes(4, "little")
         else:
-            self._data[addr] = value & 0xFF
+            stored = value & 0xFF
+            self._data[addr] = stored
+        return stored
 
     def as_bytes(self) -> bytes:
         """Полный образ памяти: для сравнения состояний двух машин."""
@@ -479,8 +475,7 @@ class DataPath:
                 else:
                     self.trace.append(f"PMIO[{OUTPUT_PORT}] <- 0x{reg_25_21 & 0xFF:02x}")
             else:
-                stored = self.ext8to32.to_mem(s.size, dr_out)
-                self.ram.write(self.ar, stored, s.size)
+                stored = self.ram.write(self.ar, dr_out, s.size)
                 self._trap_if(self.ram.fault, TRAP_RAM)
                 if self.ram.fault:
                     self.trace.append(f"RAM[{self.ar}] запись мимо памяти")

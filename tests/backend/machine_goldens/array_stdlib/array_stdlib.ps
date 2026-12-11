@@ -7,14 +7,18 @@ int[] independent = new int[len(original)];
 println(copy_int_array(original, independent));
 int[] cloned = clone_int_array(original);
 alias[0] = 9;
-println(original[0]);
-println(independent[0]);
-println(cloned[0]);
+println_int_array(original);
+println_int_array(independent);
+println_int_array(cloned);
 
 bool[] flags = [true, false];
 bool[] flags_copy = new bool[len(flags)];
 println(copy_bool_array(flags, flags_copy));
 bool[] flags_clone = clone_bool_array(flags);
 flags[0] = false;
-println(flags_copy[0]);
-println(flags_clone[0]);
+println_bool_array(flags);
+println_bool_array(flags_copy);
+println_bool_array(flags_clone);
+
+str[] words = ["alpha", "beta"];
+println_str_array(words);

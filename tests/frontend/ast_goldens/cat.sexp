@@ -1,5 +1,4 @@
 (program
   (while true
     (block
-      (var_decl int char (call input_char))
-      (expr (call print_char (identifier char))))))
+      (expr (call print_char (call input_char))))))

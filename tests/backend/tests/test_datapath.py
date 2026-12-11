@@ -230,12 +230,6 @@ def test_ext832_to_reg(size: MemSize, value: int, expected: int) -> None:
     assert Ext8to32.to_reg(size, value) == expected
 
 
-def test_ext832_to_mem() -> None:
-    assert Ext8to32.to_mem(MemSize.WORD, 0x11223344) == 0x11223344
-    assert Ext8to32.to_mem(MemSize.BYTE, 0x11223344) == 0x44
-    assert Ext8to32.to_mem(MemSize.SBYTE, 0x11223344) == 0x44
-
-
 def test_ram_word_little_endian_and_load() -> None:
     ram = Ram(size=64)
     ram.write(8, 0x11223344, MemSize.WORD)

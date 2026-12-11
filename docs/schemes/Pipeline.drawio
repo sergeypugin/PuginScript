@@ -65,7 +65,7 @@
         <mxCell id="82EQmnUYZyu3342rF63R-23" edge="1" parent="1" source="82EQmnUYZyu3342rF63R-4" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;jumpStyle=gap;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=classic;" target="82EQmnUYZyu3342rF63R-22">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="82EQmnUYZyu3342rF63R-13" parent="1" style="text;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=vertical-lr;verticalAlign=middle;align=center;labelBorderColor=none;textShadow=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Instruction Fetch / Instruction Decoder" vertex="1">
+        <mxCell id="82EQmnUYZyu3342rF63R-13" parent="1" style="text;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=vertical-lr;verticalAlign=middle;align=center;labelBorderColor=none;textShadow=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=default;" value="Instruction Fetch / Instruction Decoder" vertex="1">
           <mxGeometry height="210" width="40" x="540" y="140" as="geometry" />
         </mxCell>
         <mxCell id="82EQmnUYZyu3342rF63R-14" edge="1" parent="1" source="82EQmnUYZyu3342rF63R-4" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;jumpStyle=gap;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.238;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=classic;entryPerimeter=0;" target="82EQmnUYZyu3342rF63R-13">
@@ -88,7 +88,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="82EQmnUYZyu3342rF63R-32" parent="1" style="text;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=vertical-lr;verticalAlign=middle;align=center;labelBorderColor=none;textShadow=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Instruction Decoder / Execution" vertex="1">
+        <mxCell id="82EQmnUYZyu3342rF63R-32" parent="1" style="text;flipV=1;legacyAnchorPoints=0;flipH=1;textDirection=vertical-lr;verticalAlign=middle;align=center;labelBorderColor=none;textShadow=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=default;" value="Instruction Decoder / Execution" vertex="1">
           <mxGeometry height="210" width="40" x="740" y="140" as="geometry" />
         </mxCell>
         <mxCell id="82EQmnUYZyu3342rF63R-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Instruction Decoder&lt;/font&gt;" vertex="1">
@@ -187,7 +187,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="82EQmnUYZyu3342rF63R-65" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;autosizeText=1;fontSize=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Execution Logic&lt;/font&gt;&lt;/h1&gt;&lt;p&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;This logic is already explained in schemes of DataPath and ControlUnit&lt;/font&gt;&lt;/p&gt;" vertex="1">
+        <mxCell id="82EQmnUYZyu3342rF63R-65" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;autosizeText=1;fontSize=6;fillColor=#ffffff;strokeColor=#000000;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Execution Logic&lt;/font&gt;&lt;/h1&gt;&lt;p&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;This logic is already explained in schemes of DataPath and ControlUnit&lt;/font&gt;&lt;/p&gt;" vertex="1">
           <mxGeometry height="80" width="120" x="920" y="280" as="geometry" />
         </mxCell>
         <mxCell id="82EQmnUYZyu3342rF63R-70" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;jumpStyle=gap;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1.015;entryY=0.913;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=classic;">
@@ -294,7 +294,7 @@
             <mxPoint x="740" y="220" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="82EQmnUYZyu3342rF63R-102" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="hazard" vertex="1">
+        <mxCell id="82EQmnUYZyu3342rF63R-102" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" value="hazard" vertex="1">
           <mxGeometry height="50" width="110" x="800" y="370" as="geometry" />
         </mxCell>
         <mxCell id="82EQmnUYZyu3342rF63R-111" edge="1" parent="1" source="82EQmnUYZyu3342rF63R-65" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;jumpStyle=gap;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#23445d;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=classic;dashed=1;fillColor=#bac8d3;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.75;exitY=1;exitDx=0;exitDy=0;" target="82EQmnUYZyu3342rF63R-102">
