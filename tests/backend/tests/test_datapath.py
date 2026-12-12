@@ -288,6 +288,25 @@ def test_pmio_fifo_input_and_exhaustion() -> None:
     assert not pmio.fault
 
 
+def test_pmio_lazy_input_and_exhaustion() -> None:
+    # источник может быть ленивым (stdin в терминале): исчерпание -- StopIteration
+    pmio = PMIO(iter([65, 66]))
+    assert pmio.read(0) == 65
+    assert pmio.read(0) == 66
+    assert pmio.read(0) == 0
+    assert pmio.input_exhausted
+
+
+def test_pmio_output_sink_called_per_write() -> None:
+    seen: list[int] = []
+    pmio = PMIO([65])
+    pmio.output_sink = seen.append  # назначается после конструирования: так делает CLI
+    pmio.write(1, 0x141)
+    pmio.write(1, 10)
+    assert pmio.output == [0x41, 10]
+    assert seen == [0x41, 10]  # sink получает те же младшие байты, что и буфер
+
+
 def test_pmio_output_low_bytes_and_wrong_port() -> None:
     pmio = PMIO()
     pmio.write(1, 0x141)

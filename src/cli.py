@@ -1,10 +1,10 @@
 """Общая точка входа цепочки: трансляция и запуск программы одной командой.
 
-ТЗ определяет транслятор и модель как отдельные консольные приложения;
+Транслятор и модель -- отдельные консольные приложения;
 этот вход -- обёртка над ними для быстрого прогона: бинарник собирается
-во временном каталоге и сразу подаётся модели. Вывод модели в stderr
-(дамп, подсказка про stdin) показывается только при аварийном коде
-выхода: успешный прогон печатает ровно вывод программы.
+во временном каталоге и сразу подаётся модели. При пайпе вывод модели в stderr
+(дамп) показывается только при аварийном коде выхода: успешный прогон печатает
+ровно вывод программы; в интерактиве stderr идёт вживую
 """
 
 import argparse
@@ -57,10 +57,15 @@ def main(argv: list[str] | None = None) -> int:
         if options.journal is not None:
             machine_args += ["--journal", str(options.journal)]
         stderr = io.StringIO()
-        with contextlib.redirect_stderr(stderr):
+        if options.input is None and sys.stdin.isatty():
+            # интерактив: stderr не перехватываем, иначе подсказка про stdin
+            # и дамп приезжают только в конце прогона
             code = machine_cli.main(machine_args)
-        if code != 0:
-            sys.stderr.write(stderr.getvalue())
+        else:
+            with contextlib.redirect_stderr(stderr):
+                code = machine_cli.main(machine_args)
+            if code != 0:
+                sys.stderr.write(stderr.getvalue())
         return code
 
 

@@ -6,8 +6,7 @@ docs/schemes.md (Data Path и "Сигналы управления от CU"). М
 "старых" значений регистров, защёлкивание происходит в конце такта.
 """
 
-from collections import deque
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from enum import Enum
 
@@ -306,8 +305,10 @@ class PMIO:
     """
 
     def __init__(self, input_tokens: Iterable[int] = ()) -> None:
-        self._input: deque[int] = deque(input_tokens)
+        # итератор, а не deque: источник может быть ленивым (stdin в терминале)
+        self._input = iter(input_tokens)
         self.output: list[int] = []
+        self.output_sink: Callable[[int], None] | None = None
         self.input_exhausted = False
         self.fault = False
 
@@ -315,15 +316,19 @@ class PMIO:
         self.fault = port != INPUT_PORT
         if self.fault:
             return 0
-        if not self._input:
+        try:
+            return next(self._input) & 0xFF
+        except StopIteration:
             self.input_exhausted = True
             return 0
-        return self._input.popleft() & 0xFF
 
     def write(self, port: int, value: int) -> None:
         self.fault = port != OUTPUT_PORT
         if not self.fault:
-            self.output.append(value & 0xFF)
+            token = value & 0xFF
+            self.output.append(token)
+            if self.output_sink is not None:
+                self.output_sink(token)
 
 
 class InstrMemory:

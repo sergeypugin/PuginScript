@@ -135,6 +135,11 @@ ESCAPES: dict[str, str] = {
 # модуль INT_MIN; допустим только как операнд унарного минуса (стиль Java), это проверит parser
 INT_ABS_MIN = 2**31
 
+# литералы хранятся по байту на символ (latin-1 в статике), поэтому только ASCII
+_BAD_LITERAL_CHAR = (
+    "{what} допустимы только печатаемые ASCII-символы (32-126), здесь код {code}"
+)
+
 
 @dataclass(frozen=True)
 class Token:
@@ -265,7 +270,7 @@ class Lexer:
                 value.append(decoded)
             else:
                 if not (" " <= ch <= "~"):  # В ASCII меньше только непечатаемые символы, а больше -- только DEL
-                    self._error(f"недопустимый символ в строке: код {ord(ch)}")
+                    self._error(_BAD_LITERAL_CHAR.format(what="в строке", code=ord(ch)))
                 self._step()
                 raw.append(ch)
                 value.append(ch)
@@ -276,14 +281,14 @@ class Lexer:
         self._step()
         ch = self._peek()
         if ch == "" or ch in ("\n", "\r"):
-            raise TranslatorError(location, "char-литерал не закрыт")
+            raise TranslatorError(location, "символьный литерал не закрыт")
         if ch == "'":
-            self._error("пустой char-литерал")
+            self._error("пустой символьный литерал")
         if ch == "\\":
             self._step()
             esc = self._peek()
             if esc == "" or esc in ("\n", "\r"):
-                raise TranslatorError(location, "char-литерал не закрыт")
+                raise TranslatorError(location, "символьный литерал не закрыт")
             decoded = ESCAPES.get(esc)
             if decoded is None:
                 self._error(f"неизвестная escape-последовательность \\{esc}")
@@ -292,14 +297,14 @@ class Lexer:
             self._step()
         else:
             if not (" " <= ch <= "~"):
-                self._error(f"недопустимый символ в char-литерале: код {ord(ch)}")
+                self._error(_BAD_LITERAL_CHAR.format(what="в символьном литерале", code=ord(ch)))
             code = ord(ch)
             raw = ch
             self._step()
         if self._peek() == "":
-            self._error("char-литерал не закрыт")
+            self._error("символьный литерал не закрыт")
         if self._peek() != "'":
-            self._error("лишние символы в char-литерале")
+            self._error("лишние символы в символьном литерале")
         self._step()
         return Token(TokenKind.CHAR_LIT, "'" + raw + "'", code, location)
 

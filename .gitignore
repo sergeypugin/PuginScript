@@ -7,3 +7,6 @@ __pycache__/
 
 # MetaData
 *.egg-info/
+
+# drawio editor artifacts
+*.bkp

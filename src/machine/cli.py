@@ -2,23 +2,25 @@
 
 import argparse
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 from src.isa import OPCODE, OPCODE_SHIFT, REGISTER_COUNT, SP_REGISTER, unpack_bin
 from src.machine.config import RAM_SIZE
+from src.machine.console import ConsoleSink, console_input
 from src.machine.machine import Machine, StopKind
 from src.machine.pipeline import PipelineMachine
 
 _TICK_LIMIT_REACHED = 124  # пауза по --max-ticks
 _USAGE_ERROR = 2  # неверные флаги
+_INTERRUPTED = 130  # Ctrl+C во время ввода или прогона (128 + SIGINT)
 _PC_OUT_OF_PROGRAM = 255  # верх байта: вне диапазона trap-кодов
 _EXIT_CODE_MASK = 0xFF  # код процесса -- байт, поэтому R4 и trap-код надо усекать
 
 _JOURNAL_ROW = "{pc:>6} - {ticks:>4} - {mnemonic}{ops}{chg}"
 
 
-def _build_machine(data: bytes, tokens: list[int], pipeline: bool) -> Machine | PipelineMachine:
+def _build_machine(data: bytes, tokens: Iterable[int], pipeline: bool) -> Machine | PipelineMachine:
     cls: type[Machine] | type[PipelineMachine] = PipelineMachine if pipeline else Machine
     return cls.from_bin(data, tokens)
 
@@ -75,6 +77,15 @@ def _write_journal(machine: Machine | PipelineMachine, path: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Прогон с чистой обработкой Ctrl+C: без обёртки KeyboardInterrupt даёт трейсбек."""
+    try:
+        return _main(argv)
+    except KeyboardInterrupt:
+        print("прервано пользователем (Ctrl+C)", file=sys.stderr)
+        return _INTERRUPTED
+
+
+def _main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m src.machine",
         description="Модель процессора PuginScript: образ .bin -> прогон, вывод, дамп",
@@ -116,21 +127,21 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as error:  # битый .bin: разбор образа или граница статики
         print(f"не удалось загрузить образ: {error}", file=sys.stderr)
         return _USAGE_ERROR
+    interactive_input = options.input is None and sys.stdin.isatty()
+    # sink только при консольном выводе: при перенаправленном stdout байты
+    # должны писаться в исходном виде, без текстового перекодирования
+    sink = ConsoleSink() if interactive_input and sys.stdout.isatty() else None
     try:
         if options.input is not None:
-            stream = options.input.read_bytes()
+            tokens: Iterable[int] = options.input.read_bytes()
         elif _reads_input(code):
-            if sys.stdin.isatty():
-                print(
-                    "ожидание ввода с stdin: завершите ввод Ctrl+Z и Enter (Windows) "
-                    "или Ctrl+D (unix), либо подайте файл --input",
-                    file=sys.stderr,
-                )
-            stream = sys.stdin.buffer.read()
+            if interactive_input:
+                tokens = console_input()
+            else:
+                tokens = sys.stdin.buffer.read()
         else:
             # в коде нет команды in: программе ввод недоступен, stdin не читаем
-            stream = b""
-        tokens = list(stream)
+            tokens = b""
     except OSError as error:
         print(f"не удалось прочитать вход: {error}", file=sys.stderr)
         return _USAGE_ERROR
@@ -140,10 +151,20 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as error:  # битый .bin: разбор образа или граница статики
         print(f"не удалось загрузить образ: {error}", file=sys.stderr)
         return _USAGE_ERROR
-    paused = _run_to_stop(machine, options.max_ticks)
+    if sink is not None:  # sink назначается после конструирования: PMIO доступен напрямую
+        machine.dp.pmio.output_sink = sink.write
 
-    sys.stdout.buffer.write(machine.output)
-    sys.stdout.buffer.flush()
+    try:
+        paused = _run_to_stop(machine, options.max_ticks)
+    except OSError as error:  # ленивый stdin читается во время прогона
+        print(f"не удалось прочитать вход: {error}", file=sys.stderr)
+        return _USAGE_ERROR
+
+    if sink is None:  # в интерактивном режиме вывод уже напечатан по мере out
+        sys.stdout.buffer.write(machine.output)
+        sys.stdout.buffer.flush()
+    else:
+        sink.flush()
 
     if options.journal is not None:
         try:
@@ -152,7 +173,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"не удалось записать журнал: {error}", file=sys.stderr)
             return _USAGE_ERROR
 
-    print(machine.dump(paused=paused), file=sys.stderr)
+    # чистый останов (halt, исчерпание входа) не печатает ничего: stdout уже содержит
+    # вывод программы, код выхода -- итог; полный дамп -- только на аварийный останов
+    clean = machine.stop_kind in (StopKind.HALT, StopKind.INPUT_EXHAUSTED) and not paused
+    if not clean:
+        print(machine.dump(paused=paused), file=sys.stderr)
 
     if paused:
         return _TICK_LIMIT_REACHED

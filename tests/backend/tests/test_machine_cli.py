@@ -1,7 +1,9 @@
 """Тесты консольного интерфейса модели: запуск .bin, ввод, лимит тактов, журнал."""
 
+import io
 import subprocess
 import sys
+import unittest.mock
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,7 @@ from src.isa import (
     Trap,
     pack_bin,
 )
+from src.machine import cli as machine_cli
 from src.machine.cli import main
 from src.machine.machine import Machine, StopKind
 
@@ -35,9 +38,6 @@ def _run(
     input_bytes: bytes = b"",
 ) -> int:
     """main() с подменённым stdin: чтение входа по умолчанию идёт из него."""
-    import io
-    import unittest.mock
-
     with unittest.mock.patch.object(sys, "stdin", io.TextIOWrapper(io.BytesIO(input_bytes))):
         return main([str(image), *args])
 
@@ -247,6 +247,111 @@ def test_no_pipeline_flag_ticks_in_journal(tmp_path: Path) -> None:
     lines = (tmp_path / "j.txt").read_text(encoding="utf-8").splitlines()
     # базовая машина: у каждой команды 2 такта (fetch + строка)
     assert lines[1].startswith("     0 -    2 - add")
+
+
+def test_keyboard_interrupt_exit_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Ctrl+C во время ввода или прогона: чистый выход вместо трейсбека
+    image = tmp_path / "halt.bin"
+    image.write_bytes(_image(Halt()))
+
+    def interrupt(argv: list[str] | None) -> int:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(machine_cli, "_main", interrupt)
+    assert machine_cli.main([str(image)]) == 130
+
+
+class _Tty(io.TextIOWrapper):
+    def isatty(self) -> bool:
+        return True
+
+
+def test_interactive_tty_streams_output_per_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # tty без --input: вывод печатается в момент out, финальной записи нет
+    image = tmp_path / "echo.bin"
+    image.write_bytes(_image(
+        In(rd=4, port=0),
+        Out(rs=4, port=1),
+        Halt(),
+    ))
+
+    out_buffer = io.BytesIO()
+    monkeypatch.setattr(sys, "stdin", _Tty(io.BytesIO(b"ab")))
+    monkeypatch.setattr(sys, "stdout", _Tty(out_buffer))
+
+    assert main([str(image)]) == ord("a")  # код выхода halt -- R4
+    assert out_buffer.getvalue() == b"a"  # "b" программа не читала
+
+
+def test_interactive_tty_without_input_program(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # программа без in: stdin не читается, но потоковый вывод работает
+    image = tmp_path / "halt.bin"
+    image.write_bytes(_image(
+        I(mnemonic="addi", rd=4, rs1=0, imm=65),
+        Out(rs=4, port=1),
+        Halt(),
+    ))
+
+    out_buffer = io.BytesIO()
+    monkeypatch.setattr(sys, "stdin", _Tty(io.BytesIO(b"zzz")))
+    monkeypatch.setattr(sys, "stdout", _Tty(out_buffer))
+
+    assert main([str(image)]) == ord("A")
+    assert out_buffer.getvalue() == b"A"
+
+
+def test_console_sink_decodes_utf8_incrementally(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # одиночный байт многобайтового символа консольный слой Windows не принимает:
+    # sink держит неполную последовательность и печатает при её завершении
+    from src.machine.console import ConsoleSink
+
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+    sink = ConsoleSink(decode_utf8=True)
+
+    sink.write(ord("H"))
+    assert out.getvalue() == "H"
+    for byte in "С".encode()[:-1]:
+        sink.write(byte)
+    assert out.getvalue() == "H"  # неполная последовательность держится
+    sink.write("С".encode()[-1])
+    assert out.getvalue() == "HС"
+
+
+def test_console_sink_flush_replaces_dangling_byte(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from src.machine.console import ConsoleSink
+
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+    sink = ConsoleSink(decode_utf8=True)
+    sink.write(0xD0)  # начало двухбайтового символа без продолжения
+    sink.flush()
+    assert out.getvalue() == "\ufffd"
+
+
+def test_console_sink_raw_path_writes_exact_bytes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # unix-путь: байты идут в stdout как есть, без декодирования и U+FFFD
+    from src.machine.console import ConsoleSink
+
+    out_buffer = io.BytesIO()
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(out_buffer))
+    sink = ConsoleSink(decode_utf8=False)
+
+    sink.write(0xD0)  # невалидный UTF-8 -- но сырой путь его не интерпретирует
+    sink.flush()
+    assert out_buffer.getvalue() == b"\xd0"
 
 
 def test_cli_module_entry_point(tmp_path: Path) -> None:
