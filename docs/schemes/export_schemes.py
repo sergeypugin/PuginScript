@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 # pyright: reportMissingTypeStubs=false, reportUnknownVariableType=false
 # pyright: reportUnknownMemberType=false, reportUnknownArgumentType=false
 # pyright: reportAttributeAccessIssue=false
@@ -13,7 +11,6 @@ import tempfile
 from pathlib import Path
 
 from lxml import etree
-
 
 SCHEMES_DIR = Path(__file__).resolve().parent
 DEFAULT_DRAWIO = Path(r"C:\Program Files\draw.io\draw.io.exe")
