@@ -56,23 +56,35 @@ class PcSource(Enum):
 
     INC = 0
     ALU = 1  # цель перехода
-    REG = 2  # jr: регистр из поля 20-16
+    REG = 2  # jr: значение порта A; поле задаёт r_a_sel (по умолчанию 20-16)
 
 
 class LSource(Enum):
     """l_sel: левый операнд ALU."""
 
-    REG_20_16 = 0
-    REG_25_21 = 1
-    INC = 2
+    REG_A = 0
+    INC = 1
 
 
 class RSource(Enum):
     """r_sel: правый операнд ALU."""
 
+    REG_B = 0
+    EXT = 1  # imm от Ext 16/26>32
+
+
+class RaSource(Enum):
+    """r_a_sel: адрес чтения порта A."""
+
+    REG_20_16 = 0  # Rs1/Base, Rs у jr
+    REG_25_21 = 1  # Rd; Rs1 у B-формата
+
+
+class RbSource(Enum):
+    """r_b_sel: адрес чтения порта B."""
+
     REG_15_11 = 0  # Rs2 у R-формата
-    EXT = 1  # imm от Ext 16>32
-    REG_20_16 = 2  # Rs2 у B-формата
+    REG_20_16 = 1  # Rs2 у B-формата
 
 
 class WrSource(Enum):
@@ -102,7 +114,7 @@ class DrSource(Enum):
 
     ALU = 0
     RAM = 1
-    RF = 2  # регистр из поля 25-21: значение для записи в RAM (sw/sb)
+    REG_A = 2  # порт A: значение для записи в RAM (sw/sb)
 
 
 class MemSize(Enum):
@@ -122,8 +134,10 @@ class Signals:
     """
 
     ps_sel: PcSource = PcSource.INC
-    l_sel: LSource = LSource.REG_20_16
-    r_sel: RSource = RSource.REG_15_11
+    r_a_sel: RaSource = RaSource.REG_20_16
+    r_b_sel: RbSource = RbSource.REG_15_11
+    l_sel: LSource = LSource.REG_A
+    r_sel: RSource = RSource.REG_B
     alu_op: AluOp = AluOp.ADD
     ext_op: ExtOp = ExtOp.SIGNED
     wr_sel: WrSource = WrSource.DR
@@ -403,23 +417,26 @@ class DataPath:
             raise ValueError("RAM однопортовая: mem_we и mem_re несовместимы в одном такте")
         self.trap_code = None
 
-        reg_20_16 = self.registers.read(self._rs1_field)
-        reg_15_11 = self.registers.read(self._rs2_field)
-        reg_25_21 = self.registers.read(self._rd_field)
+        reg_a = self.registers.read(
+            self._rd_field
+            if s.r_a_sel is RaSource.REG_25_21
+            else self._rs1_field
+        )
+        reg_b = self.registers.read(
+            self._rs1_field
+            if s.r_b_sel is RbSource.REG_20_16
+            else self._rs2_field
+        )
         inc = (self.pc + 1) & PC_MASK
 
         if s.l_sel is LSource.INC:
             l_val = inc
-        elif s.l_sel is LSource.REG_25_21:
-            l_val = reg_25_21
         else:
-            l_val = reg_20_16
+            l_val = reg_a
         if s.r_sel is RSource.EXT:
             r_val = self.ext.convert(s.ext_op, self.ir)
-        elif s.r_sel is RSource.REG_20_16:
-            r_val = reg_20_16
         else:
-            r_val = reg_15_11
+            r_val = reg_b
 
         alu_out, self.zero_flag, div_zero = self.alu.execute(s.alu_op, l_val, r_val)
         if div_zero:
@@ -451,7 +468,7 @@ class DataPath:
         elif s.dr_sel is DrSource.RAM:
             dr_out = mem_val
         else:
-            dr_out = reg_25_21
+            dr_out = reg_a
         if s.wr_sel is WrSource.DR:
             wr_data = dr_out
         elif s.wr_sel is WrSource.PMIO:
@@ -467,12 +484,12 @@ class DataPath:
 
         if s.mem_we:
             if s.mem_target is MemTarget.PMIO:
-                self.pmio.write(self._port, reg_25_21)
+                self.pmio.write(self._port, reg_a)
                 self._trap_if(self.pmio.fault, TRAP_PORT)
                 if self.pmio.fault:
                     self.trace.append(f"PMIO[{self._port}] порт недоступен")
                 else:
-                    self.trace.append(f"PMIO[{OUTPUT_PORT}] <- 0x{reg_25_21 & 0xFF:02x}")
+                    self.trace.append(f"PMIO[{OUTPUT_PORT}] <- 0x{reg_a & 0xFF:02x}")
             else:
                 stored = self.ram.write(self.ar, dr_out, s.size)
                 self._trap_if(self.ram.fault, TRAP_RAM)
@@ -486,7 +503,7 @@ class DataPath:
         elif s.ps_sel is PcSource.ALU:
             pc_next = alu_out & PC_MASK
         else:
-            pc_next = reg_20_16 & PC_MASK
+            pc_next = reg_a & PC_MASK
         # trap в такте подавляет коммит архитектурного состояния:
         # PC, AR и регистры не защёлкиваются; память при fault игнорирует
         # обращение сама, поэтому mem-записи вне commit -- но ir_we под ним:

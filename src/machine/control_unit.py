@@ -33,6 +33,8 @@ from src.machine.datapath import (
     MemSize,
     MemTarget,
     PcSource,
+    RaSource,
+    RbSource,
     RSource,
     Signals,
     WrAddrSource,
@@ -204,7 +206,8 @@ class ControlUnit:
             program(OPCODE[name], mem_addr(), row(Signals(
                 mem_we=True,
                 mem_target=MemTarget.RAM,
-                dr_sel=DrSource.RF,
+                dr_sel=DrSource.REG_A,
+                r_a_sel=RaSource.REG_25_21,
                 size=size,
             )))
 
@@ -215,11 +218,13 @@ class ControlUnit:
         skip_addr = self._nop_addr
 
         def compare(op: AluOp) -> MicroWord:
-            # B-формат: Rs1 в поле 25-21, Rs2 в поле 20-16; beq сравнивает
-            # через SEQ: zero_flag = "не равно", поэтому и там, и там jz ведёт
-            # на skip-строку (not-taken), а провал -- на строку перехода
+            # B-формат: Rs1 в поле 25-21 (порт A), Rs2 в поле 20-16 (порт B);
+            # beq сравнивает через SEQ: zero_flag = "не равно", поэтому и там,
+            # и там jz ведёт на skip-строку (not-taken), а провал -- на строку перехода
             return MicroWord(
-                signals=Signals(l_sel=LSource.REG_25_21, r_sel=RSource.REG_20_16, alu_op=op),
+                signals=Signals(
+                    r_a_sel=RaSource.REG_25_21, r_b_sel=RbSource.REG_20_16, alu_op=op,
+                ),
                 transition=Transition.JZ,
                 jz_addr=skip_addr,
             )
@@ -251,6 +256,7 @@ class ControlUnit:
         program(OPCODE["out"], row(Signals(
             mem_we=True,
             mem_target=MemTarget.PMIO,
+            r_a_sel=RaSource.REG_25_21,
         )))
         program(OPCODE["trap"], row(Signals()))  # код поднимет Trap logic
         program(OPCODE["halt"], row(Signals()))

@@ -39,6 +39,8 @@ from src.machine.datapath import (
     MemTarget,
     PcSource,
     Ram,
+    RaSource,
+    RbSource,
     Registers,
     RSource,
     Signals,
@@ -90,18 +92,23 @@ def load_row(size: MemSize) -> Signals:
 
 
 def store_row(size: MemSize) -> Signals:
-    """Значение -- регистр из поля 25-21 через MUX DR (dr_sel=RF)."""
+    """Значение -- регистр из поля 25-21 через порт A (dr_sel=REG_A)."""
     return Signals(
         mem_we=True,
         mem_target=MemTarget.RAM,
-        dr_sel=DrSource.RF,
+        dr_sel=DrSource.REG_A,
+        r_a_sel=RaSource.REG_25_21,
         size=size,
     )
 
 
 def compare_row(op: AluOp) -> Signals:
-    """Строка сравнения beq/bne: у B-формата Rs1 в поле 25-21, Rs2 в поле 20-16."""
-    return Signals(l_sel=LSource.REG_25_21, r_sel=RSource.REG_20_16, alu_op=op)
+    """Строка сравнения beq/bne: у B-формата Rs1 в поле 25-21 (порт A), Rs2 в поле 20-16 (порт B)."""
+    return Signals(
+        r_a_sel=RaSource.REG_25_21,
+        r_b_sel=RbSource.REG_20_16,
+        alu_op=op,
+    )
 
 
 def branch_row() -> Signals:
@@ -142,7 +149,7 @@ def in_row() -> Signals:
 
 
 def out_row() -> Signals:
-    return Signals(mem_we=True, mem_target=MemTarget.PMIO)
+    return Signals(mem_we=True, mem_target=MemTarget.PMIO, r_a_sel=RaSource.REG_25_21)
 
 
 def test_registers_basic() -> None:
