@@ -161,18 +161,6 @@ def test_registers_basic() -> None:
         rf.write(-1, 1)
 
 
-@pytest.mark.parametrize(("addr", "write_addr", "rf_we", "expected"), [
-    (7, 7, True, 99),  # RAW-байпас: читается то, что пишется в этот такт
-    (7, 7, False, 1),  # без rf_we байпаса нет
-    (8, 7, True, 0),   # чужой регистр читает старое
-    (0, 0, True, 0),   # на R0 байпас не действует
-])
-def test_register_bypass(addr: int, write_addr: int, rf_we: bool, expected: int) -> None:
-    rf = Registers()
-    rf.write(7, 1)
-    assert rf.read_bypassed(addr, write_addr, 99, rf_we) == expected
-
-
 @pytest.mark.parametrize(("op", "lhs", "rhs", "result", "zero", "div_zero"), [
     (AluOp.ADD, 1, 2, 3, False, False),
     (AluOp.ADD, 0xFFFFFFFF, 1, 0, True, False),  # арифметика заворачивается

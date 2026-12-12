@@ -151,9 +151,8 @@ def _divmod_word(op: AluOp, lhs: int, rhs: int) -> int:
 class Registers:
     """Регистровый файл: 32 слова; R0 -- константный ноль, запись в него игнорируется.
 
-    read_bypassed -- байпас внутри RF: когда EX пишет регистр, ID в тот же
-    такт читает новое значение (RAW в конвейере); на R0 не действует.
-    В бесконвейерной машине каждая строка читает до записи -- использует read().
+    Байпаса при чтении нет: busy/stall гарантирует, что запись предыдущей
+    команды завершена до чтения (docs/schemes.md).
     """
 
     def __init__(self) -> None:
@@ -168,11 +167,6 @@ class Registers:
             return 0
         self._check_addr(addr)
         return self._regs[addr]
-
-    def read_bypassed(self, addr: int, write_addr: int, write_data: int, rf_we: bool) -> int:
-        if rf_we and addr != 0 and addr == write_addr:
-            return write_data & WORD_MASK
-        return self.read(addr)
 
     def write(self, addr: int, value: int) -> None:
         if addr == 0:
