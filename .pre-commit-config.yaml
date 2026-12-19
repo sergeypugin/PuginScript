@@ -1,0 +1,50 @@
+# https://pre-commit.com/
+
+default_install_hook_types:
+  - pre-commit
+  - pre-push
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: python -m ruff check .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: rumdl
+        name: rumdl
+        entry: rumdl check .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: editorconfig-checker
+        name: editorconfig-checker
+        entry: go run github.com/editorconfig-checker/editorconfig-checker/v4/cmd/editorconfig-checker@v4.0.2 --format github-actions
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: pytest
+        name: pytest
+        entry: python -m pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: pyright
+        name: pyright
+        entry: python -m pyright
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: lychee
+        name: lychee
+        entry: lychee --verbose --no-progress .
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

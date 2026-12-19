@@ -14,6 +14,7 @@
   - [.editorconfig](#editorconfig)
   - [rumdl](#rumdl)
   - [lychee](#lychee)
+  - [pre-commit](#pre-commit)
   - [GitHub Actions](#github-actions)
 - [Запуск](#запуск)
 
@@ -25,6 +26,7 @@
 - [.editorconfig](../.editorconfig) -- конфигурация редактора
 - [.rumdl.toml](../.rumdl.toml) -- конфигурация линтера markdown
 - [lychee.toml](../lychee.toml) -- проверки ссылок
+- [.pre-commit-config.yaml](../.pre-commit-config.yaml) -- локальные проверки перед коммитом и push
 - [.github/workflows/](../.github/workflows/) -- конфигурация GitHub Actions
 
 ## Python
@@ -44,7 +46,7 @@ python -m pip install -e ".[dev]"
 Непонятные флаги:
 - `-e` -- editable-режим: вместо копии кода в site-packages pip оставляет ссылку на исходники, поэтому инструменты видят правки без переустановки
 - `.` -- источником берётся текущая папка: pip читает её [pyproject.toml](../pyproject.toml) и делает модуль `src` импортируемым из этого окружения
-- `[dev]` -- дополнительная группа зависимостей из `[project.optional-dependencies]`: pytest, pyright, ruff и rumdl
+- `[dev]` -- дополнительная группа зависимостей из `[project.optional-dependencies]`: pre-commit, pytest, pyright, ruff и rumdl
 
 Отдельного файла зависимостей (по типу `requirements.txt`) у проекта нет. `pip` сам читает [pyproject.toml проекта](../pyproject.toml) и осуществляет сборку; подробности -- в [документации pip](https://pip.pypa.io/en/stable/reference/build-system/) и [документации по pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
@@ -169,7 +171,7 @@ rumdl check . --fix
 
 [lychee](https://github.com/lycheeverse/lychee) -- асинхронный проверяльщик ссылок. Он извлекает ссылки из Markdown, HTML, CSS, XML и текстовых файлов, проверяет локальные пути и внешние URL. Для внешнего URL он проверяет фактический HTTP-ответ, а не только ссылки на GitHub; по умолчанию принимаются успешные ответы 2xx. Фрагменты `#section` проверяются как якоря, если целевой документ отдаёт такой заголовок. JavaScript lychee не выполняет, поэтому docsify-роуты вроде `#/configuration` из HTML проверить нельзя.
 
-Ставится отдельно, в pip-зависимостях его нет. Список команд для установки есть на [странице установки](https://github.com/lycheeverse/lychee#installation), либо можно скачать конкретный файл со [страницы релизов](https://github.com/lycheeverse/lychee/releases).
+Ставится отдельно, в pip-зависимостях его нет. Для совпадения с CI локально нужен lychee v0.24.2. Список команд для установки есть на [странице установки](https://github.com/lycheeverse/lychee#installation), либо можно скачать конкретный файл со [страницы релизов](https://github.com/lycheeverse/lychee/releases).
 
 Запуск из корня проекта:
 ```bash
@@ -183,6 +185,30 @@ lychee --format json --no-progress . > lychee-report.json # JSON-отчёт
 ```
 
 `-vv` выводит результат по каждой ссылке и детали редиректов. JSON-отчёт группирует неуспешные результаты в `error_map`, `timeout_map`, `excluded_map` и другие поля, что удобно фильтровать.
+
+### pre-commit
+
+Настройки -- в [.pre-commit-config.yaml](../.pre-commit-config.yaml).
+
+[pre-commit](https://pre-commit.com/) -- фреймворк для запуска локальных проверок из Git-хуков. Конфигурация повторяет инструменты из GitHub Actions, но разделяет их по времени запуска:
+- перед каждым коммитом запускаются ruff, rumdl и editorconfig-checker
+- перед `git push` запускаются pytest, pyright и lychee
+
+Так быстрые проверки не задерживают каждый коммит, а тесты, строгая проверка типов и сетевые запросы выполняются перед отправкой изменений. GitHub Actions всё равно запускаются после push и остаются обязательной проверкой: локальные хуки можно пропустить через `--no-verify`, а результат lychee зависит от доступности внешних сайтов.
+
+Установка вместе с остальными dev-зависимостями:
+```bash
+python -m pip install -e "[dev]"
+python -m pre_commit install
+```
+
+`pre-commit install` устанавливает оба типа хуков, потому что они перечислены в `default_install_hook_types`. Для ручного запуска:
+```bash
+python -m pre_commit run --all-files
+python -m pre_commit run --hook-stage pre-push --all-files
+```
+
+Хуки выполняют проверки без `--fix`, как и CI. Автоисправления остаются отдельными командами ruff и rumdl. Для локального запуска должны быть доступны `lychee` в `PATH` и `go`, который нужен хуку editorconfig-checker; сам editorconfig-checker запускается в закреплённой версии через `go run`.
 
 ### GitHub Actions
 
