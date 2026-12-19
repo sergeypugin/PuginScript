@@ -1,0 +1,28 @@
+name: Markdown
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check Markdown
+        uses: rvben/rumdl@v0
+        with:
+          version: "0.4.2"
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress .
+          lycheeVersion: v0.24.2

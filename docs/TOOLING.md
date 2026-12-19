@@ -176,9 +176,18 @@ rumdl check . --fix
 lychee .
 ```
 
+Для подробного отчёта:
+```bash
+lychee -vv --no-progress . # подробный вывод
+lychee --format json --no-progress . > lychee-report.json # JSON-отчёт
+```
+
+`-vv` выводит результат по каждой ссылке и детали редиректов. JSON-отчёт группирует неуспешные результаты в `error_map`, `timeout_map`, `excluded_map` и другие поля, что удобно фильтровать.
+
 ### GitHub Actions
 
-Workflow [python.yml](../.github/workflows/python.yml) на каждый push и PR ставит Python 3.14 и по порядку запускает три проверки: `ruff check .`, `pytest`, `pyright`. Упавшая проверка краснит коммит.
+- Workflow [python.yml](../.github/workflows/python.yml) на каждый push и PR ставит Python 3.14 и по порядку запускает три проверки: `ruff check .`, `pytest`, `pyright`.
+- Workflow [markdown.yml](../.github/workflows/markdown.yml) проверяет Markdown через rumdl и ссылки через lychee.
 
 ## Запуск
 
