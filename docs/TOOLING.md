@@ -118,7 +118,7 @@ python -m ruff check . --fix
 | --- | --- | --- |
 | E | [pycodestyle](https://pycodestyle.pycqa.org/) | стиль по PEP 8 |
 | W | [pycodestyle](https://pycodestyle.pycqa.org/) | стилевые предупреждения: пробелы в конце строк, лишние пустые строки |
-| F | [pyflakes](https://pyflakes.pycqa.org/) | вероятные баги |
+| F | [pyflakes](https://github.com/PyCQA/pyflakes) | вероятные баги |
 | I | [isort](https://pycqa.github.io/isort/) | порядок импортов |
 | UP | [pyupgrade](https://github.com/asottile/pyupgrade) | устаревший синтаксис |
 | B | [flake8-bugbear](https://github.com/PyCQA/flake8-bugbear) | частые грабли |
@@ -130,6 +130,12 @@ python -m ruff check . --fix
 ### .editorconfig
 
 [.editorconfig](../.editorconfig) задаёт базовые соглашения редактора для всех файлов: UTF-8, перевод строки в конце файла, без пробелов в конце строк, в коде отступ в 4 пробела. CI проверяет его отдельным workflow [editorconfig.yml](../.github/workflows/editorconfig.yml).
+
+Локально всё проверяет (и по возможности исправляет) тот же [editorconfig-checker](https://github.com/editorconfig-checker/editorconfig-checker), что и в CI; версия -- та же, что закреплена в workflow. `go run` скачивает и собирает инструмент на лету, отдельно ставить его не нужно. Запуск из корня проекта:
+```bash
+go run github.com/editorconfig-checker/editorconfig-checker/v4/cmd/editorconfig-checker@v4.0.2 --fix
+```
+Без `--fix` останется только проверка. Правит он сам немного: конечные пробелы, переводы строк и перевод строки в конце файла; отступы, длину строк и кодировку он только находит, их правят вручную.
 
 ### GitHub Actions
 
