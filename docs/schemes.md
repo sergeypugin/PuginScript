@@ -17,7 +17,7 @@
 
 [DataPath.drawio](schemes/DataPath.drawio) | [DataPath.svg](schemes/DataPath.svg)
 
-![](schemes/DataPath.svg)
+![DataPath](schemes/DataPath.svg)
 
 > [!note]
 > - Подписи ёмкости на схеме максимальные: размер RAM задаётся в [src/machine/config.py](../src/machine/config.py), а PMIO обрабатывает только два порта (`0` -- ввод, `1` -- вывод; другие порты вызывают `trap 5`)
@@ -83,7 +83,7 @@
 
 [ControlUnit.drawio](schemes/ControlUnit.drawio) | [ControlUnit.svg](schemes/ControlUnit.svg)
 
-![](schemes/ControlUnit.svg)
+![ControlUnit](schemes/ControlUnit.svg)
 
 > [!note]
 > - Схема состоит из двух элементов: микроуровень + командный уровень (PC-кольцо в датапасе). Также есть вывод сигналов в блок *hazard*
@@ -98,7 +98,7 @@
 
 > Очень полезно было изучить MIPS. Немало в pipeline было взято именно оттуда. [Скачанный svg архитектуры MIPS](schemes/MIPS_Architecture_(Pipelined).svg)
 
-![](schemes/Pipeline.svg)
+![Pipeline](schemes/Pipeline.svg)
 
 > [!note]
 > - Фаза ID -- буферная: декодирование и чтение операндов отнесены в EX (CU диспетчеризует по опкоду IR в начале EX), поэтому сам ID логики не содержит. ID держит регистр IF/ID и задаёт глубину 2 стадии перед EX, то есть штраф 2 такта у взятых переходов; NOP после flush как раз проходит через IF и ID прежде чем попадёт в EX

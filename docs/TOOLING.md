@@ -12,18 +12,24 @@
   - [ruff](#ruff)
 - [Не Python](#не-python)
   - [.editorconfig](#editorconfig)
+  - [rumdl](#rumdl)
+  - [lychee](#lychee)
   - [GitHub Actions](#github-actions)
 - [Запуск](#запуск)
 
 ## Конфигурация
 
-Центр настройки -- [pyproject.toml](../pyproject.toml): помимо сборки пакета, он содержит секции всех компонентов проверки -- pytest, pyright и ruff.
+Центр настройки Python-проекта -- [pyproject.toml](../pyproject.toml): помимо сборки пакета, он содержит секции pytest, pyright и ruff.
 
 Помимо этого:
 - [.editorconfig](../.editorconfig) -- конфигурация редактора
+- [.rumdl.toml](../.rumdl.toml) -- конфигурация линтера markdown
+- [lychee.toml](../lychee.toml) -- проверки ссылок
 - [.github/workflows/](../.github/workflows/) -- конфигурация GitHub Actions
 
 ## Python
+
+Настройки -- в [pyproject.toml](../pyproject.toml).
 
 ### Установка зависимостей
 
@@ -38,7 +44,7 @@ python -m pip install -e ".[dev]"
 Непонятные флаги:
 - `-e` -- editable-режим: вместо копии кода в site-packages pip оставляет ссылку на исходники, поэтому инструменты видят правки без переустановки
 - `.` -- источником берётся текущая папка: pip читает её [pyproject.toml](../pyproject.toml) и делает модуль `src` импортируемым из этого окружения
-- `[dev]` -- дополнительная группа зависимостей из `[project.optional-dependencies]`: pytest, pyright и ruff
+- `[dev]` -- дополнительная группа зависимостей из `[project.optional-dependencies]`: pytest, pyright, ruff и rumdl
 
 Отдельного файла зависимостей (по типу `requirements.txt`) у проекта нет. `pip` сам читает [pyproject.toml проекта](../pyproject.toml) и осуществляет сборку; подробности -- в [документации pip](https://pip.pypa.io/en/stable/reference/build-system/) и [документации по pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
@@ -104,7 +110,7 @@ python -m pytest
 
 ### ruff
 
-Линтер, статический анализатор исходников. Настройки -- в [pyproject.toml](../pyproject.toml).
+Линтер, статический анализатор исходников.
 
 Запуск:
 ```bash
@@ -129,13 +135,46 @@ python -m ruff check . --fix
 
 ### .editorconfig
 
-[.editorconfig](../.editorconfig) задаёт базовые соглашения редактора для всех файлов: UTF-8, перевод строки в конце файла, без пробелов в конце строк, в коде отступ в 4 пробела. CI проверяет его отдельным workflow [editorconfig.yml](../.github/workflows/editorconfig.yml).
+Настройки -- в [.editorconfig](../.editorconfig).
+
+Файл задаёт базовые соглашения редактора для всех файлов: UTF-8, перевод строки в конце файла, без пробелов в конце строк, в коде отступ в 4 пробела. CI проверяет его отдельным workflow [editorconfig.yml](../.github/workflows/editorconfig.yml).
 
 Локально всё проверяет (и по возможности исправляет) тот же [editorconfig-checker](https://github.com/editorconfig-checker/editorconfig-checker), что и в CI; версия -- та же, что закреплена в workflow. `go run` скачивает и собирает инструмент на лету, отдельно ставить его не нужно. Запуск из корня проекта:
 ```bash
 go run github.com/editorconfig-checker/editorconfig-checker/v4/cmd/editorconfig-checker@v4.0.2 --fix
 ```
 Без `--fix` останется только проверка. Правит он сам немного: конечные пробелы, переводы строк и перевод строки в конце файла; отступы, длину строк и кодировку он только находит, их правят вручную.
+
+### rumdl
+
+Настройки -- в [.rumdl.toml](../.rumdl.toml).
+
+[rumdl](https://github.com/rvben/rumdl) -- линтер и форматтер Markdown. Он проверяет Markdown-файлы и совместимые расширения, но не Python, YAML или произвольные текстовые файлы. Ставится вместе с остальными зависимостями -- входит в группу `[dev]` в [pyproject.toml](../pyproject.toml), хотя сам написан на Rust и к Python отношения не имеет.
+
+В конфиге отключены MD007, MD013, MD031 и MD032; причины и примеры оставлены комментариями рядом с настройками. MD076 не отключён: он требует tight-стиль между пунктами списка и разрешает пустые строки между абзацами одного пункта. MD060 здесь не включён: это opt-in-правило для форматирования таблиц, поэтому оно выключено самим rumdl по умолчанию.
+
+Идентификаторы правил не образуют последовательность от 1: rumdl сохраняет нумерацию семейства markdownlint, где правила добавлялись в разное время, а некоторые номера не заняты. Номер -- это стабильное имя правила, а не позиция в списке.
+
+Запуск из корня проекта:
+```bash
+rumdl check .
+rumdl check . --fix
+```
+
+`--fix` исправляет только нарушения, для которых у rumdl есть автофикс. Например, MD040 может добавить язык fenced code block, а alt-текст изображения по содержанию картинки инструмент надёжно вывести не может и его задаёт автор.
+
+### lychee
+
+Настройки -- в [lychee.toml](../lychee.toml).
+
+[lychee](https://github.com/lycheeverse/lychee) -- асинхронный проверяльщик ссылок. Он извлекает ссылки из Markdown, HTML, CSS, XML и текстовых файлов, проверяет локальные пути и внешние URL. Для внешнего URL он проверяет фактический HTTP-ответ, а не только ссылки на GitHub; по умолчанию принимаются успешные ответы 2xx. Фрагменты `#section` проверяются как якоря, если целевой документ отдаёт такой заголовок. JavaScript lychee не выполняет, поэтому docsify-роуты вроде `#/configuration` из HTML проверить нельзя.
+
+Ставится отдельно, в pip-зависимостях его нет. Список команд для установки есть на [странице установки](https://github.com/lycheeverse/lychee#installation), либо можно скачать конкретный файл со [страницы релизов](https://github.com/lycheeverse/lychee/releases).
+
+Запуск из корня проекта:
+```bash
+lychee .
+```
 
 ### GitHub Actions
 

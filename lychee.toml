@@ -1,0 +1,7 @@
+# https://lychee.cli.rs/guides/config/
+
+include_fragments = "anchor-only"
+# `#/configuration` в pyright-доках -- это docsify-роут,
+# а не id элемента в полученном HTML.
+# Исключаем только такие URL, а обычные ссылки на сайт проверяем.
+exclude = ['microsoft\.github\.io/pyright/#']
