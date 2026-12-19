@@ -1292,9 +1292,9 @@ def render_listing(
 def listing(translation: Translation) -> str:
     """Полный листинг трансляции: секция статики, разделитель, листинг кода.
 
-    Единственный источник формата для golden-файлов и CLI: золотые
-    тесты сравнивают listing(translation) + "\n", CLI пишет тот же
-    текст в .lst.
+    Единственный источник формата для golden-файлов и CLI:
+    golden-тесты сравнивают listing(translation) + "\n",
+    CLI пишет тот же текст в .lst.
     """
     words = [
         translation.static[i : i + 4].hex()

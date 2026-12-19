@@ -70,7 +70,7 @@ def _collect_includes(path: Path) -> list[str]:
         for raw in _include_names(file.read_text(encoding="utf-8"), file):
             if raw == "stdlib.h":
                 continue
-            if Path(raw).name != raw:  # золот-папка плоская: include без подпапок
+            if Path(raw).name != raw:  # golden-папка плоская: include без подпапок
                 raise AssertionError(f"include {raw!r} в {file.name}: ожидается плоский путь")
             found.append(raw)
             walk(file.parent / raw)
@@ -216,7 +216,7 @@ def _initial_registers(ram_size: int) -> tuple[int, ...]:
 
 
 def error_line(error: TranslatorError) -> str:
-    """Строка золот-файла: путь относительно examples, позиция, текст."""
+    """Строка golden-файла: путь относительно examples, позиция, текст."""
     file = Path(error.location.file)
     try:
         where = file.relative_to(_EXAMPLES)
@@ -262,7 +262,7 @@ def _write_machine(paths: list[Path]) -> None:
         program = parse(str(path))
         result = check(program)
         if result.errors:
-            print("skip    ", path.stem, "-- ошибки семантики, золот ведёт ast-режим")
+            print("skip    ", path.stem, "-- ошибки семантики, golden-ы ведут ast-режим")
             continue
         translation = codegen(program, result)
 
@@ -332,7 +332,7 @@ def _write_machine(paths: list[Path]) -> None:
 
     _write_summary(stats)
 
-    # состав золот-папок должен совпадать с примерами; расхождение --
+    # состав golden-папок должен совпадать с примерами; расхождение --
     # ручная чистка, генератор ничего не удаляет
     live = {path.stem for path in paths} | {"summary.md"}
     if _MACHINE_GOLDEN.is_dir():

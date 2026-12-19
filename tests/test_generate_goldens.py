@@ -1,4 +1,4 @@
-"""Юнит-проверки сериализатора TOML в генераторе золот (сам скрипт эталоны не гоняет)."""
+"""Юнит-проверки сериализатора TOML в генераторе golden-ов (сам скрипт эталоны не использует)."""
 
 import importlib.util
 from pathlib import Path
@@ -116,4 +116,3 @@ def test_write_journal_empty(tmp_path: Path) -> None:
     _gg._write_journal(target, [])
 
     assert target.read_text(encoding="utf-8") == "journal = []\n"
-
