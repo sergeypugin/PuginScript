@@ -19,6 +19,7 @@ dev = [
     "pyright>=1.1.414,<1.2",
     "pytest>=9.1.1,<10",
     "ruff>=0.17.6,<0.18",
+    "rumdl>=0.4.2,<0.5",
 ]
 
 [tool.setuptools.packages.find]
